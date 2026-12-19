@@ -43,12 +43,14 @@
     <div id="risultati"></div>
 
     <p class="nota">Tempi <b>stimati</b>: gli orari della nuova rete non sono disponibili, quindi si assumono
-      velocità medie (BRT 20 km/h, altre linee 16 km/h) e un'attesa media alla fermata (BRT 5 min, altre linee 8 min).
-      Percorsi a piedi in linea d'aria maggiorata del 30%. Ricerca indirizzi: © OpenStreetMap / Nominatim.</p>
+      velocità medie (BRT 20 km/h, altre linee 16 km/h) e un'attesa media pari a metà della frequenza di punta annunciata dal Comune (BRT ogni 6 min → 3 min, altre linee ogni 15 min → 8 min).
+      Percorsi a piedi calcolati sulle strade e i percorsi pedonali di OpenStreetMap. Ricerca indirizzi: © OpenStreetMap / Nominatim.</p>
   </aside>
   <div id="mappa"></div>
 </div>
 <script src="rete.js"></script>
+<script src="pedoni.js"></script>
+<script src="piedi.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
