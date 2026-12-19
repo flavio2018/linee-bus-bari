@@ -262,7 +262,11 @@ function imposta(chi, pos, testo) {
   } else marcatori[chi].setLatLng(pos);
   const input = document.getElementById("in-" + chi);
   if (testo) input.value = testo;
-  else { input.value = "…"; indirizzoDi(pos).then(t => { if (punti[chi] === pos) input.value = t; }); }
+  else { input.value = "…"; indirizzoDi(pos).then(t => {
+    if (punti[chi] !== pos) return;
+    input.value = t;
+    if (soluzioni.length) mostra();   // il nome compare anche nella sequenza delle tappe
+  }); }
   aggiornaUrl();
   calcola();
 }
@@ -285,7 +289,6 @@ const fmt = min => {
 };
 const fmtM = m => m < 1000 ? `${Math.round(m / 10) * 10} m` : `${(m / 1000).toFixed(1).replace(".", ",")} km`;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const chip = v => `<span class="chip" style="background:${VAR[v].colore}">${esc(VAR[v].nome)}</span>`;
 
 let soluzioni = [], scelta = 0;
 
@@ -312,40 +315,60 @@ function mostra() {
   soluzioni.forEach((s, i) => {
     const el = document.createElement("div");
     el.className = "opz" + (i === scelta ? " sel" : "");
-    const catena = s.tratti.map(t => t.tipo === "bus" ? chip(t.v) : `<span class="piedi">🚶 ${fmtM(t.m)}</span>`).join(" › ");
+    const catena = s.tratti.map(pillola).join('<span class="sep">›</span>');
     const meta = s.firma === "piedi" ? "solo a piedi" :
       `${s.cambi === 0 ? "nessun cambio" : s.cambi === 1 ? "1 cambio" : s.cambi + " cambi"} · ${fmtM(s.piedi)} a piedi`;
     el.innerHTML = `<div class="riga"><span class="durata">${fmt(s.min)}</span><span class="meta">${meta}</span></div>
       <div class="catena">${catena}</div>`;
     if (i === scelta) el.appendChild(dettaglio(s));
-    el.onclick = ev => { if (ev.target.closest(".passi")) return; scelta = i; mostra(); };
+    el.onclick = ev => { if (ev.target.closest(".tappe")) return; scelta = i; mostra(); };
     box.appendChild(el);
   });
   disegna(soluzioni[scelta]);
 }
 
-const nomeFermata = u => `fermata <b>${esc(FERMATE[u].nome)}</b>`;
+// icone Material Design (Apache 2.0)
+const svg = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+const ICONA = {
+  piedi: svg("M13.5 5.5c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zM9.8 8.9 7 23h2.1l1.8-8 2.1 2v6h2v-7.5l-2.1-2 .6-3C14.8 12 16.8 13 19 13v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1L6 8.3V13h2V9.6l1.8-.7"),
+  bus: svg("M4 16c0 .88.39 1.67 1 2.22V20c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h8v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1.78c.61-.55 1-1.34 1-2.22V6c0-3.5-3.58-4-8-4s-8 .5-8 4v10zm3.5 1c-.83 0-1.5-.67-1.5-1.5S6.67 14 7.5 14s1.5.67 1.5 1.5S8.33 17 7.5 17zm9 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm1.5-6H6V6h12v5z"),
+};
+const minuti = min => `${Math.max(1, Math.round(min))}′`;
 
+// riepilogo compatto di una tratta: icona del mezzo e tempo
+function pillola(t) {
+  if (t.tipo === "piedi") return `<span class="pill piedi" title="A piedi, ${fmtM(t.m)}">${ICONA.piedi}<b>${minuti(t.min)}</b></span>`;
+  const v = VAR[t.v];
+  return `<span class="pill bus" style="--c:${v.colore}" title="Linea ${esc(v.nome)} → ${esc(t.verso)}">${ICONA.bus}` +
+    `<span class="nome">${esc(v.nome)}</span><b>${minuti(t.min)}</b></span>`;
+}
+
+// sequenza verticale: luoghi (in secondo piano) alternati a tratte (icona e tempo in evidenza)
 function dettaglio(s) {
   const ol = document.createElement("ol");
-  ol.className = "passi";
+  ol.className = "tappe";
+  const luogo = (nome, cls = "") => `<li class="luogo ${cls}"><span class="nodo"></span><span>${nome}</span></li>`;
+  const nomeIn = chi => esc(document.getElementById("in-" + chi).value || (chi === "a" ? "Partenza" : "Arrivo"));
+  let html = luogo(nomeIn("a"), "capo");
   for (const t of s.tratti) {
-    const li = document.createElement("li");
     if (t.tipo === "piedi") {
-      li.className = "cammina";
-      li.innerHTML = `🚶 Cammina ${fmtM(t.m)} ${t.a === D ? "fino a destinazione" : "fino alla " + nomeFermata(t.a)} <span class="t">· ${fmt(t.min)}</span>`;
+      html += `<li class="tratta piedi"><span class="ico">${ICONA.piedi}</span><div class="corpo">
+        <div class="prima"><b class="tempo">${fmt(t.min)}</b><span class="modo">a piedi</span></div>
+        <div class="seconda">${fmtM(t.m)}</div></div></li>`;
+      if (t.a !== D) html += luogo(esc(FERMATE[t.a].nome));
     } else {
       const v = VAR[t.v], n = t.fermate.length - 1;
-      li.style.setProperty("--c", v.colore);
       const intermedie = t.fermate.slice(1, -1).map(f => `<li>${esc(FERMATE[f].nome)}</li>`).join("");
-      li.innerHTML = `Prendi la <b class="linea">linea ${esc(v.nome)}</b> direzione <b>${esc(t.verso)}</b>
-        alla ${nomeFermata(t.fermate[0])}<br>Scendi alla ${nomeFermata(t.fermate[n])}
-        <span class="t">· ${n} ${n === 1 ? "fermata" : "fermate"} · ${fmt(t.viaggio)} + ~${t.attesa} min di attesa</span>
-        ${intermedie ? `<details class="elenco"><summary>fermate intermedie</summary><ol>${intermedie}</ol></details>` : ""}`;
+      html += `<li class="tratta bus" style="--c:${v.colore}"><span class="ico">${ICONA.bus}</span><div class="corpo">
+        <div class="prima"><b class="tempo">${fmt(t.min)}</b><span class="badge">${esc(v.nome)}</span><span class="verso">→ ${esc(t.verso)}</span></div>
+        <div class="seconda">${n} ${n === 1 ? "fermata" : "fermate"} · attesa ~${t.attesa} min inclusa</div>
+        ${intermedie ? `<details class="elenco"><summary>fermate intermedie</summary><ol>${intermedie}</ol></details>` : ""}
+        </div></li>`;
+      html += luogo(esc(FERMATE[t.fermate[n]].nome));
     }
-    ol.appendChild(li);
   }
-  ol.insertAdjacentHTML("beforeend", `<li>🏁 Arrivo <span class="t">· ${fmt(s.min)} in tutto</span></li>`);
+  html += luogo(nomeIn("b"), "capo fine");
+  ol.innerHTML = html;
   return ol;
 }
 

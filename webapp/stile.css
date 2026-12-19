@@ -37,19 +37,43 @@ details select { font: inherit; }
 .opz .riga { display: flex; justify-content: space-between; align-items: baseline; }
 .opz .durata { font-size: 18px; font-weight: 700; }
 .opz .meta { font-size: 12px; color: var(--tenue); }
-.catena { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-top: 6px; font-size: 12px; }
-.chip { color: #fff; font-weight: 700; padding: 2px 7px; border-radius: 5px; font-size: 12px; text-shadow: 0 0 2px rgba(0,0,0,.35); }
-.piedi { color: var(--tenue); }
+.catena { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-top: 8px; }
+.catena .sep { color: #b0b6bf; font-size: 13px; }
+.pill { display: inline-flex; align-items: center; gap: 3px; height: 26px; padding: 0 7px 0 5px; border-radius: 13px; font-size: 13px; }
+.pill svg { width: 17px; height: 17px; fill: currentColor; flex: none; }
+.pill b { font-weight: 700; }
+.pill.piedi { color: #4b5563; background: #f0f2f5; }
+.pill.bus { color: #fff; background: var(--c); text-shadow: 0 0 2px rgba(0,0,0,.35); }
+.pill.bus .nome { font-weight: 800; padding-right: 4px; margin-right: 2px; border-right: 1px solid rgba(255,255,255,.55); }
 
-.passi { list-style: none; margin: 10px 0 0; padding: 0; border-top: 1px solid var(--bordo); }
-.passi li { position: relative; padding: 8px 0 8px 26px; font-size: 13px; line-height: 1.4; }
-.passi li::before { content: ""; position: absolute; left: 8px; top: 0; bottom: 0; width: 4px; border-radius: 2px; background: var(--c, #c4c9d1); }
-.passi li.cammina::before { background: repeating-linear-gradient(#9aa3ae 0 4px, transparent 4px 8px); }
-.passi .t { color: var(--tenue); font-size: 12px; }
-.passi b.linea { color: var(--c); }
-.passi .elenco { color: var(--tenue); font-size: 12px; margin-top: 2px; }
-.passi .elenco summary { color: var(--tenue); font-size: 12px; }
-.passi .elenco ol { margin: 4px 0 0; padding-left: 18px; }
+/* sequenza verticale: binario a sinistra, tratte in evidenza, luoghi in secondo piano */
+.tappe { list-style: none; margin: 12px 0 2px; padding: 0; border-top: 1px solid var(--bordo); padding-top: 8px; }
+.tappe > li { position: relative; padding-left: 40px; }
+.tappe > li::before { content: ""; position: absolute; left: 17px; top: 0; bottom: 0; width: 4px; border-radius: 2px; }
+.tratta.bus::before { background: var(--c); }
+.tratta.piedi::before { background: repeating-linear-gradient(#a3abb6 0 4px, transparent 4px 8px); }
+.tratta { padding-top: 8px; padding-bottom: 8px; min-height: 44px; }
+.tratta .ico { position: absolute; left: 5px; top: 9px; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; z-index: 1; }
+.tratta .ico svg { width: 18px; height: 18px; fill: #fff; }
+.tratta.bus .ico { background: var(--c); }
+.tratta.piedi .ico { background: #fff; border: 2px solid #a3abb6; }
+.tratta.piedi .ico svg { fill: #6b7280; }
+.tratta .prima { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; min-height: 28px; }
+.tratta .tempo { font-size: 17px; font-weight: 700; color: var(--testo); }
+.tratta .modo { font-size: 13px; color: #4b5563; }
+.tratta .badge { background: var(--c); color: #fff; font-weight: 800; font-size: 12px; padding: 2px 7px; border-radius: 5px; text-shadow: 0 0 2px rgba(0,0,0,.35); }
+.tratta .verso { font-size: 12px; color: #4b5563; font-weight: 600; }
+.tratta .seconda { font-size: 12px; color: var(--tenue); margin-top: 1px; }
+.tratta .elenco { color: var(--tenue); font-size: 12px; margin: 2px 0 0; }
+.tratta .elenco summary { color: var(--tenue); font-size: 12px; }
+.tratta .elenco ol { margin: 4px 0 0; padding-left: 18px; }
+.luogo { font-size: 12px; color: var(--tenue); padding-top: 3px; padding-bottom: 3px; min-height: 22px; display: flex; align-items: center; }
+.luogo::before { display: none; }
+.luogo .nodo { position: absolute; left: 13px; top: 50%; width: 8px; height: 8px; margin-top: -6px; border-radius: 50%;
+  background: #fff; border: 2px solid #9aa3ae; z-index: 1; }
+.luogo.capo { color: var(--testo); font-weight: 600; font-size: 13px; }
+.luogo.capo .nodo { border-color: #2e7d32; background: #2e7d32; }
+.luogo.capo.fine .nodo { border-color: #c62828; background: #c62828; }
 
 .nota { font-size: 11px; color: var(--tenue); margin-top: 16px; line-height: 1.45; }
 .pop button { display: block; width: 100%; margin: 4px 0; font: inherit; font-size: 13px; padding: 5px 8px; cursor: pointer;
