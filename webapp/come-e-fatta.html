@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Com'è fatta – Come ci arrivo?</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="stile.css">
+</head>
+<body class="articolo">
+<main>
+  <p class="torna"><a href="index.html">← Torna al calcolo dei percorsi</a></p>
+  <h1>Com'è fatta</h1>
+  <p class="sotto">Da dove vengono i dati e come si calcolano i percorsi sulla nuova rete BRT e TPL di Bari</p>
+
+  <p>La webapp suggerisce come andare da un punto all'altro di Bari con le linee della nuova rete,
+    camminando dove serve. Non esistono ancora orari né dati ufficiali in formato aperto della nuova rete:
+    tutto è ricostruito dal documento pubblicato dal Comune, e i tempi sono <b>stime</b>.
+    Il calcolo avviene interamente nel browser, senza un server.</p>
+
+  <h2>1. Le linee, ricavate da un PDF</h2>
+  <p>La fonte è il PDF <i>«Il nuovo sistema integrato di TPL»</i> (15/12/2026), che ha una pagina per ogni linea
+    con il percorso disegnato e le fermate numerate. Le pagine sono disegni vettoriali senza coordinate geografiche,
+    quindi vanno <b>georeferenziate</b>:</p>
+  <ol>
+    <li>la pagina «La Rete», che mostra tutta la città, viene sovrapposta alle strade di
+      <a href="https://www.openstreetmap.org">OpenStreetMap</a>: il suo stradario viene fatto combaciare con quello OSM,
+      prima per correlazione e poi con un affinamento punto a punto (ICP). Lo scarto mediano è di circa 2,4 m;</li>
+    <li>ogni pagina-linea viene collocata confrontandola con la panoramica, poi rifinita sulle strade OSM;</li>
+    <li>i simboli di fermata vengono letti, corretti di un piccolo errore costante del disegno e agganciati al percorso.</li>
+  </ol>
+  <p>Il risultato sono 39 percorsi (29 linee, alcune con andata e ritorno separati) e circa 1.250 fermate.</p>
+
+  <h2>2. Dalle linee a una rete</h2>
+  <ul>
+    <li><b>Fermate condivise.</b> Le fermate di linee diverse a meno di 30 m l'una dall'altra diventano un'unica
+      fermata fisica, dove si può cambiare linea: in tutto sono 690. Il PDF non riporta i nomi delle fermate,
+      quindi ognuna prende il nome della strada OSM più vicina.</li>
+    <li><b>Linee TPL.</b> Andata e ritorno sono due linee distinte, ciascuna percorsa in un solo senso;
+      le circolari ripartono dalla prima fermata dopo l'ultima.</li>
+    <li><b>Linee BRT.</b> Sono giri da un capolinea all'altro e ritorno (A › B › A), in parte sulle stesse strade
+      con una fermata per lato, in parte su anelli a senso unico. Ogni fermata viene assegnata al passaggio
+      del giro che la lascia sulla <b>destra</b>, così si sale sempre dal lato giusto della strada.
+      La direzione annunciata («→ capolinea») cambia a metà giro; i due capolinea si riconoscono dai nomi
+      delle strade vicine. Fa eccezione la BLU, disegnata una sola volta e percorribile nei due sensi.</li>
+    <li><b>Strade a piedi.</b> Dalle strade OSM si tengono quelle percorribili a piedi (marciapiedi, scale,
+      vialetti; esclusi autostrade e superstrade): circa 140.000 incroci e 155.000 tratti.
+      Su questo grafo si calcolano tutti i tragitti a piedi, che quindi seguono le strade e non la linea d'aria.</li>
+  </ul>
+
+  <h2>3. Come si cerca il percorso</h2>
+  <p>La rete diventa un unico grafo con quattro tipi di passi, ciascuno con il suo tempo:</p>
+  <table>
+    <tr><th>Passo</th><th>Tempo stimato</th></tr>
+    <tr><td>a piedi fino a una fermata, fra due fermate (cambio) o dall'ultima fermata all'arrivo</td><td>distanza sulle strade ÷ andatura (normale 4,5 km/h)</td></tr>
+    <tr><td>salire su una linea</td><td>attesa media pari a metà della frequenza nell'ora in cui si arriva alla fermata (vedi sotto)</td></tr>
+    <tr><td>viaggiare fino alla fermata successiva</td><td>distanza lungo il percorso ÷ velocità media (BRT 20 km/h, altre 16 km/h), più circa 20 s di sosta a ogni fermata</td></tr>
+    <tr><td>scendere</td><td>nessuno</td></tr>
+  </table>
+  <p>L'attesa dipende dall'<b>ora di partenza</b> scelta e da quanto si è già viaggiato: chi parte alle 9:50 e cambia
+    alle 10:10 aspetta il secondo bus con la frequenza fuori punta. Le linee si possono prendere solo nell'orario
+    di servizio: se si arriva alla fermata dopo la fine del servizio, quella linea non viene proposta.</p>
+  <table>
+    <tr><th></th><th>In punta</th><th>Fuori punta</th><th>Servizio</th></tr>
+    <tr><td>BRT</td><td>ogni 6 min → attesa 3 min</td><td>ogni 10 min → attesa 5 min (stima)</td><td>6–23</td></tr>
+    <tr><td>Altre linee</td><td>ogni 15 min → attesa 7,5 min</td><td>ogni 30 min → attesa 15 min</td><td>6–24</td></tr>
+  </table>
+  <p>Il percorso migliore è quello di costo minimo, trovato con l'<b>algoritmo di Dijkstra</b>. Al tempo si aggiunge
+    una penalità per ogni linea su cui si sale, regolabile dalle opzioni («Cambi»): a parità di minuti, meglio
+    un cambio in meno. Alcuni dettagli:</p>
+  <ul>
+    <li>si considerano solo le fermate raggiungibili a piedi entro la distanza scelta nelle opzioni (1,2 km di base)
+      dalla partenza e dall'arrivo; per i cambi si cammina al massimo 500 m;</li>
+    <li>l'arrivo si può raggiungere solo dopo aver preso almeno un mezzo: altrimenti un tragitto tutto a piedi,
+      di fermata in fermata, potrebbe nascondere le soluzioni con il bus. Il percorso solo a piedi è calcolato a parte
+      e viene mostrato quando è competitivo o breve;</li>
+    <li>le <b>alternative</b> si ottengono ripetendo la ricerca vietando, una alla volta, le linee usate dalla
+      soluzione migliore (e poi tutte insieme). Si tengono le più convenienti, scartando quelle molto peggiori.</li>
+  </ul>
+
+  <h2>4. Perché i tempi sono stime</h2>
+  <p>Gli orari della nuova rete non sono disponibili: si conoscono solo le frequenze annunciate dal Comune.
+    Le attese sono quindi medie, e in un momento preciso si può aspettare molto meno o molto di più. Inoltre:</p>
+  <ul>
+    <li>la frequenza della BRT fuori punta non è dichiarata: ogni 10 minuti è una stima;</li>
+    <li>il Comune indica 9 ore di punta su 18 ma non dice quali: si assumono 7–10, 12–15 e 17–20;</li>
+    <li>le velocità sono medie e non tengono conto del traffico, delle corsie riservate o dell'ora;</li>
+    <li>gli orari di arrivo mostrati sono la somma di queste stime, non quelli di una corsa reale.</li>
+  </ul>
+
+  <h2>5. Limiti noti</h2>
+  <ul>
+    <li>I nomi delle fermate sono quelli della strada più vicina, non i nomi ufficiali.</li>
+    <li>La linea 703 è nell'elenco del Comune ma non ha una pagina nel PDF, quindi manca.</li>
+    <li>Per la linea 802 il tratto con le fermate 1–20 è stato ricostruito in modo approssimato,
+      perché nel PDF è un'immagine e non un disegno vettoriale.</li>
+    <li>Alcune fermate distano più di 15 m dal percorso disegnato e la loro posizione può essere imprecisa.</li>
+  </ul>
+
+  <h2>Fonti e strumenti</h2>
+  <ul>
+    <li>Linee e fermate: Comune di Bari, «Il nuovo sistema integrato di TPL» (15/12/2026).</li>
+    <li>Strade, sentieri e mappa: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL).</li>
+    <li>Ricerca indirizzi: <a href="https://nominatim.org">Nominatim</a>.</li>
+    <li>Mappa: <a href="https://leafletjs.com">Leaflet</a>. Icone: Material Design (Apache 2.0).</li>
+  </ul>
+
+  <p class="torna"><a href="index.html">← Torna al calcolo dei percorsi</a></p>
+</main>
+<script>/* torna al percorso che si stava guardando (partenza e arrivo sono nell'indirizzo) */
+for (const a of document.querySelectorAll(".torna a")) a.href = "index.html" + location.hash;</script>
+</body>
+</html>

@@ -5,7 +5,16 @@
 
 // ---------- parametri ----------
 const VEL = { BRT: 20000 / 60, TPL: 16000 / 60 };   // m/min
-const ATTESA = { BRT: 3, TPL: 8 };                   // min: metà della frequenza di punta annunciata (BRT 6', TPL 15')
+// Frequenze annunciate dal Comune: BRT ogni 6' e altre linee ogni 15' in punta, altre linee
+// ogni 30' fuori punta; la BRT fuori punta non è dichiarata (stima: ogni 10').
+// Le fasce di punta (9 ore su 18) non sono pubblicate: ipotesi 7-10, 12-15, 17-20.
+const FASCE_PUNTA = [[7, 10], [12, 15], [17, 20]];
+const FREQ = { BRT: { punta: 6, morbida: 10 }, TPL: { punta: 15, morbida: 30 } };   // min fra due corse
+const SERVIZIO = { BRT: [6, 23], TPL: [6, 24] };    // ore di inizio e fine servizio
+const oraDelGiorno = min => ((min % 1440) + 1440) % 1440 / 60;
+const inPunta = min => FASCE_PUNTA.some(([a, b]) => oraDelGiorno(min) >= a && oraDelGiorno(min) < b);
+const inServizio = (tipo, min) => oraDelGiorno(min) >= SERVIZIO[tipo][0] && oraDelGiorno(min) < SERVIZIO[tipo][1];
+const attesa = (tipo, min) => FREQ[tipo][inPunta(min) ? "punta" : "morbida"] / 2;   // attesa media: mezza frequenza
 const SOSTA = 0.3;                                   // min persi a ogni fermata intermedia
 const TORTUOSITA = 1.3;                              // percorso / linea d'aria, dove manca la rete stradale
 const MAX_CAMBIO_PIEDI = 500;                        // m a piedi fra due fermate per un cambio
@@ -15,7 +24,10 @@ const opz = () => ({
   piedi: +document.getElementById("opt-piedi").value,
   passo: +document.getElementById("opt-passo").value,
   cambio: +document.getElementById("opt-cambi").value,
+  ora: minutiDi(document.getElementById("opt-ora").value),   // minuti dalla mezzanotte
 });
+const minutiDi = hhmm => { const [h, m] = hhmm.split(":").map(Number); return h * 60 + m; };
+const hhmm = min => { const x = Math.round(((min % 1440) + 1440) % 1440); return `${Math.floor(x / 60)}:${String(x % 60).padStart(2, "0")}`; };
 
 // ---------- geometria ----------
 const KX = 111320 * Math.cos(41.1 * Math.PI / 180), KY = 110950;
@@ -81,10 +93,11 @@ for (let i = 0; i < S; i++) {
 }
 
 // ---------- ricerca ----------
-function tempoArco(e, o) {
+// t = minuti trascorsi dalla partenza quando si percorre l'arco (conta solo per l'attesa)
+function tempoArco(e, o, t = 0) {
   switch (e.k) {
     case "piedi": return e.d / o.passo;
-    case "sali": return ATTESA[VAR[e.v].tipo];
+    case "sali": return attesa(VAR[e.v].tipo, o.ora + t);
     case "viaggio": return VAR[e.v].tratte[e.t].m / VEL[VAR[e.v].tipo] + SOSTA;
     default: return 0;
   }
@@ -126,11 +139,11 @@ function dijkstra(ctx, o, vietate) {
     if (x === D + M) break;
     const u = x % M, salito = x >= M;
     for (const e of archi(u)) {
-      if (e.k === "sali" && vietate.has(e.v)) continue;
+      if (e.k === "sali" && (vietate.has(e.v) || !inServizio(VAR[e.v].tipo, o.ora + c))) continue;
       if (e.to === D && !salito) continue;
       const y = e.to + (salito || e.k === "sali" ? M : 0);
       // cambiare linea costa più del solo tempo: la penalità orienta verso meno cambi
-      const nc = c + tempoArco(e, o) + (e.k === "sali" ? o.cambio : 0);
+      const nc = c + tempoArco(e, o, c) + (e.k === "sali" ? o.cambio : 0);
       if (nc < costo[y]) { costo[y] = nc; prec[y] = { da: u, x, e }; heapPush(heap, [nc, y]); }
     }
   }
@@ -183,8 +196,10 @@ function geoPiedi(c, da, to) {
 // trasforma la sequenza di archi in tratti: a piedi / in bus
 function componi(passi, ctx, o, costo) {
   const tratti = [];
-  let cur = null;
+  let cur = null, t = 0;   // minuti trascorsi dalla partenza
   for (const { da, e } of passi) {
+    const dt = tempoArco(e, o, t);
+    t += dt;
     if (e.k === "piedi") {
       if (!cur || cur.tipo !== "piedi") { cur = { tipo: "piedi", m: 0, punti: [], da }; tratti.push(cur); }
       cur.m += e.d;
@@ -192,12 +207,12 @@ function componi(passi, ctx, o, costo) {
       cur.a = e.to;
     } else if (e.k === "sali") {
       const v = VAR[e.v];
-      cur = { tipo: "bus", v: e.v, da: e.to - BASE[e.v], verso: v.versi[e.to - BASE[e.v]], fermate: [v.fermate[e.to - BASE[e.v]]], punti: [], viaggio: 0, attesa: ATTESA[v.tipo] };
+      cur = { tipo: "bus", v: e.v, da: e.to - BASE[e.v], verso: v.versi[e.to - BASE[e.v]], fermate: [v.fermate[e.to - BASE[e.v]]], punti: [], viaggio: 0, attesa: dt, punta: inPunta(o.ora + t - dt) };
       tratti.push(cur);
     } else if (e.k === "viaggio") {
       const v = VAR[e.v], t = v.tratte[e.t];
       cur.punti.push(...t.g);
-      cur.viaggio += tempoArco(e, o);
+      cur.viaggio += dt;
       cur.fermate.push(v.fermate[(e.t + 1) % v.fermate.length]);
     } else if (e.k === "scendi") {
       cur = null;
@@ -206,7 +221,7 @@ function componi(passi, ctx, o, costo) {
   for (const t of tratti) t.min = t.tipo === "piedi" ? t.m / o.passo : t.attesa + t.viaggio;
   const bus = tratti.filter(t => t.tipo === "bus");
   return {
-    tratti, costo,
+    tratti, costo, partenza: o.ora,
     min: tratti.reduce((s, t) => s + t.min, 0),
     piedi: tratti.filter(t => t.tipo === "piedi").reduce((s, t) => s + t.m, 0),
     cambi: Math.max(0, bus.length - 1),
@@ -217,7 +232,7 @@ function componi(passi, ctx, o, costo) {
 function soloPiedi(ctx, o) {
   const m = ctx.diretto;
   return { tratti: [{ tipo: "piedi", m, punti: geoPiedi(ctx, O, D), da: O, a: D, min: m / o.passo }],
-    min: m / o.passo, costo: m / o.passo, piedi: m, cambi: 0, firma: "piedi" };
+    min: m / o.passo, costo: m / o.passo, piedi: m, cambi: 0, firma: "piedi", partenza: o.ora };
 }
 
 // la soluzione migliore più alternative ottenute vietando, una alla volta, le linee già usate
@@ -317,7 +332,10 @@ function mostra() {
   const box = document.getElementById("risultati");
   box.innerHTML = "";
   if (!soluzioni.some(s => s.firma !== "piedi")) {
-    box.insertAdjacentHTML("beforeend", `<div class="stato">Nessuna linea utile entro ${fmtM(opz().piedi)} a piedi da partenza e arrivo.</div>`);
+    const o = opz();
+    const tardi = !inServizio("TPL", o.ora) || !inServizio("BRT", o.ora + 60);   // bus fermi, o lo saranno a breve
+    box.insertAdjacentHTML("beforeend", `<div class="stato">${tardi ? `Partendo alle ${hhmm(o.ora)} i bus non sono in servizio o terminano prima che il viaggio finisca (BRT 6–23, altre linee 6–24).`
+      : `Nessuna linea utile entro ${fmtM(o.piedi)} a piedi da partenza e arrivo.`}</div>`);
   }
   soluzioni.forEach((s, i) => {
     const el = document.createElement("div");
@@ -326,9 +344,10 @@ function mostra() {
     const meta = s.firma === "piedi" ? "solo a piedi" :
       `${s.cambi === 0 ? "nessun cambio" : s.cambi === 1 ? "1 cambio" : s.cambi + " cambi"} · ${fmtM(s.piedi)} a piedi`;
     el.innerHTML = `<div class="riga"><span class="durata">${fmt(s.min)}</span><span class="meta">${meta}</span></div>
+      <div class="orari">${hhmm(s.partenza)} → ${hhmm(s.partenza + s.min)}</div>
       <div class="catena">${catena}</div>`;
     if (i === scelta) el.appendChild(dettaglio(s));
-    el.onclick = ev => { if (ev.target.closest(".tappe")) return; scelta = i; mostra(); };
+    el.onclick = ev => { if (ev.target.closest(".dettaglio")) return; scelta = i; mostra(); };
     box.appendChild(el);
   });
   disegna(soluzioni[scelta]);
@@ -368,7 +387,7 @@ function dettaglio(s) {
       const intermedie = t.fermate.slice(1, -1).map(f => `<li>${esc(FERMATE[f].nome)}</li>`).join("");
       html += `<li class="tratta bus" style="--c:${v.colore}"><span class="ico">${ICONA.bus}</span><div class="corpo">
         <div class="prima"><b class="tempo">${fmt(t.min)}</b><span class="badge">${esc(v.nome)}</span><span class="verso">→ ${esc(t.verso)}</span></div>
-        <div class="seconda">${n} ${n === 1 ? "fermata" : "fermate"} · attesa ~${t.attesa} min inclusa</div>
+        <div class="seconda">${n} ${n === 1 ? "fermata" : "fermate"} · attesa ~${Math.round(t.attesa)} min inclusa (${t.punta ? "ora di punta" : "fuori punta"})</div>
         ${intermedie ? `<details class="elenco"><summary>fermate intermedie</summary><ol>${intermedie}</ol></details>` : ""}
         </div></li>`;
       html += luogo(esc(FERMATE[t.fermate[n]].nome));
@@ -376,7 +395,11 @@ function dettaglio(s) {
   }
   html += luogo(nomeIn("b"), "capo fine");
   ol.innerHTML = html;
-  return ol;
+  const box = document.createElement("div");
+  box.className = "dettaglio";
+  box.append(ol);
+  box.insertAdjacentHTML("beforeend", `<a class="come" href="come-e-fatta.html${location.hash}">Com'è fatta: dati, calcolo e limiti delle stime →</a>`);
+  return box;
 }
 
 function disegna(s) {
@@ -483,6 +506,18 @@ document.getElementById("scambia").onclick = () => {
   calcola();
 };
 document.getElementById("opzioni").addEventListener("change", calcola);
+{   // ora di partenza: adesso, arrotondata ai 5 minuti
+  const campo = document.getElementById("opt-ora");
+  const adesso = new Date(), m = Math.round((adesso.getHours() * 60 + adesso.getMinutes()) / 5) * 5;
+  campo.value = hhmm(m).padStart(5, "0");
+  const fascia = () => {
+    const x = minutiDi(campo.value);
+    document.getElementById("fascia").textContent =
+      !inServizio("TPL", x) ? "bus fermi" : inPunta(x) ? "ora di punta" : "fuori punta";
+  };
+  fascia();
+  campo.addEventListener("change", () => { fascia(); calcola(); });
+}
 
 // ---------- stato nell'indirizzo della pagina (link condivisibili) ----------
 function aggiornaUrl() {
