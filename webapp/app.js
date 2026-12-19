@@ -1,0 +1,424 @@
+"use strict";
+/* Calcolatore di percorsi sulla nuova rete BRT/TPL di Bari.
+   Dati: RETE (rete.js, generato da script/genera_rete.py). Nessun orario: i tempi sono stime. */
+
+// ---------- parametri ----------
+const VEL = { BRT: 20000 / 60, TPL: 16000 / 60 };   // m/min
+const ATTESA = { BRT: 5, TPL: 8 };                   // min, attesa media alla fermata
+const SOSTA = 0.3;                                   // min persi a ogni fermata intermedia
+const TORTUOSITA = 1.3;                              // percorso a piedi / linea d'aria
+const MAX_CAMBIO_PIEDI = 400;                        // m fra due fermate per un cambio a piedi
+const VIEWBOX = "16.70,41.20,17.05,40.98";           // area di ricerca indirizzi
+
+const opz = () => ({
+  piedi: +document.getElementById("opt-piedi").value,
+  passo: +document.getElementById("opt-passo").value,
+  cambio: +document.getElementById("opt-cambi").value,
+});
+
+// ---------- geometria ----------
+const KX = 111320 * Math.cos(41.1 * Math.PI / 180), KY = 110950;
+const dist = (a, b) => Math.hypot((a[0] - b[0]) * KY, (a[1] - b[1]) * KX);   // [lat,lon] -> m
+
+// ---------- rete: varianti di linea (le BRT si percorrono nei due sensi) ----------
+const FERMATE = RETE.fermate;
+const S = FERMATE.length;
+const VAR = [];
+for (const L of RETE.linee) {
+  const base = { L, tipo: L.tipo, colore: L.colore, nome: L.linea };
+  if (L.bidir) {
+    const nomeUltima = f => "capolinea " + FERMATE[f[f.length - 1]].nome;
+    VAR.push({ ...base, fermate: L.fermate, tratte: L.tratte, verso: nomeUltima(L.fermate) });
+    const fr = [...L.fermate].reverse();
+    const tr = L.tratte.map(t => ({ m: t.m, g: [...t.g].reverse() })).reverse();
+    VAR.push({ ...base, fermate: fr, tratte: tr, verso: nomeUltima(fr) });
+  } else {
+    const verso = L.circolare ? "circolare" : L.descr.split(">").pop().trim();
+    const tratte = [...L.tratte];
+    if (L.circolare) {   // il giro prosegue: dall'ultima fermata si torna alla prima
+      const a = FERMATE[L.fermate[L.fermate.length - 1]].pos, b = FERMATE[L.fermate[0]].pos;
+      tratte.push({ m: Math.round(dist(a, b) * TORTUOSITA), g: [a, b] });
+    }
+    VAR.push({ ...base, fermate: L.fermate, tratte, verso });
+  }
+}
+
+// nodi: 0..S-1 fermate fisiche, poi una per ogni (variante, posizione), infine O e D
+const BASE = [];
+let N = S;
+for (const v of VAR) { BASE.push(N); N += v.fermate.length; }
+const O = N, D = N + 1;
+const ADJ = Array.from({ length: N + 2 }, () => []);
+VAR.forEach((v, vi) => {
+  const n = v.fermate.length;
+  v.fermate.forEach((f, i) => {
+    ADJ[f].push({ to: BASE[vi] + i, k: "sali", v: vi });
+    ADJ[BASE[vi] + i].push({ to: f, k: "scendi" });
+  });
+  v.tratte.forEach((t, i) => ADJ[BASE[vi] + i].push({ to: BASE[vi] + (i + 1) % n, k: "viaggio", v: vi, t: i }));
+});
+for (let i = 0; i < S; i++) for (let j = i + 1; j < S; j++) {
+  const d = dist(FERMATE[i].pos, FERMATE[j].pos);
+  if (d <= MAX_CAMBIO_PIEDI) { ADJ[i].push({ to: j, k: "piedi", d }); ADJ[j].push({ to: i, k: "piedi", d }); }
+}
+
+// ---------- ricerca ----------
+function tempoArco(e, o) {
+  switch (e.k) {
+    case "piedi": return e.d * TORTUOSITA / o.passo;
+    case "sali": return ATTESA[VAR[e.v].tipo];
+    case "viaggio": return VAR[e.v].tratte[e.t].m / VEL[VAR[e.v].tipo] + SOSTA;
+    default: return 0;
+  }
+}
+
+function dijkstra(a, b, o, vietate) {
+  // archi di accesso: dall'origine alle fermate vicine, dalle fermate vicine alla destinazione
+  const accesso = [];
+  const daD = [];
+  for (let i = 0; i < S; i++) {
+    const da = dist(a, FERMATE[i].pos), db = dist(FERMATE[i].pos, b);
+    if (da <= o.piedi) accesso.push({ to: i, k: "piedi", d: da });
+    if (db <= o.piedi) daD[i] = { to: D, k: "piedi", d: db };
+  }
+  const costo = new Float64Array(N + 2).fill(Infinity);
+  const prec = new Array(N + 2);
+  const heap = [[0, O]];
+  costo[O] = 0;
+  const archi = u => u === O ? accesso : (u < S && daD[u] ? [...ADJ[u], daD[u]] : ADJ[u]);
+  while (heap.length) {
+    const [c, u] = heapPop(heap);
+    if (c > costo[u]) continue;
+    if (u === D) break;
+    for (const e of archi(u)) {
+      if (e.k === "sali" && vietate.has(e.v)) continue;
+      // cambiare linea costa più del solo tempo: la penalità orienta verso meno cambi
+      const nc = c + tempoArco(e, o) + (e.k === "sali" ? o.cambio : 0);
+      if (nc < costo[e.to]) { costo[e.to] = nc; prec[e.to] = { da: u, e }; heapPush(heap, [nc, e.to]); }
+    }
+  }
+  if (!prec[D]) return null;
+  const archiPercorso = [];
+  for (let u = D; u !== O; u = prec[u].da) archiPercorso.push(prec[u]);
+  return componi(archiPercorso.reverse(), a, b, o, costo[D]);
+}
+
+function heapPush(h, x) {
+  h.push(x);
+  for (let i = h.length - 1; i > 0;) {
+    const p = (i - 1) >> 1;
+    if (h[p][0] <= h[i][0]) break;
+    [h[p], h[i]] = [h[i], h[p]]; i = p;
+  }
+}
+function heapPop(h) {
+  const top = h[0], last = h.pop();
+  if (h.length) {
+    h[0] = last;
+    for (let i = 0; ;) {
+      const l = 2 * i + 1, r = l + 1;
+      let m = i;
+      if (l < h.length && h[l][0] < h[m][0]) m = l;
+      if (r < h.length && h[r][0] < h[m][0]) m = r;
+      if (m === i) break;
+      [h[m], h[i]] = [h[i], h[m]]; i = m;
+    }
+  }
+  return top;
+}
+
+const posNodo = (u, a, b) => u === O ? a : u === D ? b : FERMATE[u].pos;
+
+// trasforma la sequenza di archi in tratti: a piedi / in bus
+function componi(passi, a, b, o, costo) {
+  const tratti = [];
+  let cur = null;
+  for (const { da, e } of passi) {
+    if (e.k === "piedi") {
+      if (!cur || cur.tipo !== "piedi") { cur = { tipo: "piedi", m: 0, punti: [posNodo(da, a, b)], da }; tratti.push(cur); }
+      cur.m += e.d * TORTUOSITA;
+      cur.punti.push(posNodo(e.to, a, b));
+      cur.a = e.to;
+    } else if (e.k === "sali") {
+      const v = VAR[e.v];
+      cur = { tipo: "bus", v: e.v, da: e.to - BASE[e.v], fermate: [v.fermate[e.to - BASE[e.v]]], punti: [], viaggio: 0, attesa: ATTESA[v.tipo] };
+      tratti.push(cur);
+    } else if (e.k === "viaggio") {
+      const v = VAR[e.v], t = v.tratte[e.t];
+      cur.punti.push(...t.g);
+      cur.viaggio += tempoArco(e, o);
+      cur.fermate.push(v.fermate[(e.t + 1) % v.fermate.length]);
+    } else if (e.k === "scendi") {
+      cur = null;
+    }
+  }
+  for (const t of tratti) t.min = t.tipo === "piedi" ? t.m / o.passo : t.attesa + t.viaggio;
+  const bus = tratti.filter(t => t.tipo === "bus");
+  return {
+    tratti, costo,
+    min: tratti.reduce((s, t) => s + t.min, 0),
+    piedi: tratti.filter(t => t.tipo === "piedi").reduce((s, t) => s + t.m, 0),
+    cambi: Math.max(0, bus.length - 1),
+    firma: bus.map(t => t.v).join(","),
+  };
+}
+
+function soloPiedi(a, b, o) {
+  const m = dist(a, b) * TORTUOSITA;
+  return { tratti: [{ tipo: "piedi", m, punti: [a, b], da: O, a: D, min: m / o.passo }],
+    min: m / o.passo, costo: m / o.passo, piedi: m, cambi: 0, firma: "piedi" };
+}
+
+// la soluzione migliore più alternative ottenute vietando, una alla volta, le linee già usate
+function cerca(a, b) {
+  const o = opz();
+  const trovate = new Map();
+  const aggiungi = r => { if (r && r.firma && !trovate.has(r.firma)) trovate.set(r.firma, r); };
+  const migliore = dijkstra(a, b, o, new Set());
+  aggiungi(migliore);
+  if (migliore) {
+    const usate = migliore.tratti.filter(t => t.tipo === "bus").map(t => t.v);
+    for (const v of usate) aggiungi(dijkstra(a, b, o, new Set([v])));
+    if (usate.length > 1) aggiungi(dijkstra(a, b, o, new Set(usate)));
+  }
+  const piedi = soloPiedi(a, b, o);
+  const bus = [...trovate.values()].sort((x, y) => x.costo - y.costo).slice(0, 3)
+    .filter(r => r.costo <= (migliore ? migliore.costo : 0) * 1.6 + 10);
+  const tutti = [...bus];
+  if (!bus.length || piedi.min <= bus[0].min * 1.5 || piedi.m < 1500) tutti.push(piedi);
+  return tutti.sort((x, y) => x.costo - y.costo);
+}
+
+// ---------- mappa ----------
+const mappa = L.map("mappa", { zoomControl: true });
+L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+  maxZoom: 19, attribution: "&copy; OpenStreetMap contributors",
+}).addTo(mappa);
+const sfondo = L.layerGroup().addTo(mappa);
+for (const l of RETE.linee) L.polyline(l.geo, { color: l.colore, weight: 3, opacity: 0.35, interactive: false }).addTo(sfondo);
+mappa.fitBounds(L.featureGroup(sfondo.getLayers()).getBounds(), { padding: [10, 10] });
+const strato = L.layerGroup().addTo(mappa);
+
+const icona = (lettera, colore) => L.divIcon({
+  className: "", iconSize: [26, 26], iconAnchor: [13, 28],
+  html: `<div class="segnaposto" style="background:${colore}"><span>${lettera}</span></div>`,
+});
+const punti = { a: null, b: null };
+const marcatori = { a: null, b: null };
+
+function imposta(chi, pos, testo) {
+  punti[chi] = pos;
+  if (!marcatori[chi]) {
+    marcatori[chi] = L.marker(pos, { draggable: true, icon: icona(chi.toUpperCase(), chi === "a" ? "#2e7d32" : "#c62828") }).addTo(mappa);
+    marcatori[chi].on("dragend", ev => {
+      const p = ev.target.getLatLng();
+      imposta(chi, [p.lat, p.lng]);
+    });
+  } else marcatori[chi].setLatLng(pos);
+  const input = document.getElementById("in-" + chi);
+  if (testo) input.value = testo;
+  else { input.value = "…"; indirizzoDi(pos).then(t => { if (punti[chi] === pos) input.value = t; }); }
+  aggiornaUrl();
+  calcola();
+}
+
+mappa.on("click", ev => {
+  const pos = [ev.latlng.lat, ev.latlng.lng];
+  const div = L.DomUtil.create("div", "pop");
+  for (const [chi, testo] of [["a", "Parti da qui"], ["b", "Arriva qui"]]) {
+    const btn = L.DomUtil.create("button", "", div);
+    btn.textContent = testo;
+    btn.onclick = () => { mappa.closePopup(); imposta(chi, pos); };
+  }
+  L.popup({ closeButton: false }).setLatLng(ev.latlng).setContent(div).openOn(mappa);
+});
+
+// ---------- risultati ----------
+const fmt = min => {
+  const m = Math.max(1, Math.round(min));
+  return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, "0")}`;
+};
+const fmtM = m => m < 1000 ? `${Math.round(m / 10) * 10} m` : `${(m / 1000).toFixed(1).replace(".", ",")} km`;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const chip = v => `<span class="chip" style="background:${VAR[v].colore}">${esc(VAR[v].nome)}</span>`;
+
+let soluzioni = [], scelta = 0;
+
+function calcola() {
+  const box = document.getElementById("risultati");
+  strato.clearLayers();
+  if (!punti.a || !punti.b) {
+    box.innerHTML = `<div class="stato">Indica ${!punti.a ? "la partenza" : "l'arrivo"}.</div>`;
+    return;
+  }
+  soluzioni = cerca(punti.a, punti.b);
+  scelta = 0;
+  mostra();
+  const f = L.featureGroup(strato.getLayers());
+  if (f.getLayers().length) mappa.fitBounds(f.getBounds(), { padding: [40, 40], maxZoom: 16 });
+}
+
+function mostra() {
+  const box = document.getElementById("risultati");
+  box.innerHTML = "";
+  if (!soluzioni.some(s => s.firma !== "piedi")) {
+    box.insertAdjacentHTML("beforeend", `<div class="stato">Nessuna linea utile entro ${fmtM(opz().piedi)} a piedi da partenza e arrivo.</div>`);
+  }
+  soluzioni.forEach((s, i) => {
+    const el = document.createElement("div");
+    el.className = "opz" + (i === scelta ? " sel" : "");
+    const catena = s.tratti.map(t => t.tipo === "bus" ? chip(t.v) : `<span class="piedi">🚶 ${fmtM(t.m)}</span>`).join(" › ");
+    const meta = s.firma === "piedi" ? "solo a piedi" :
+      `${s.cambi === 0 ? "nessun cambio" : s.cambi === 1 ? "1 cambio" : s.cambi + " cambi"} · ${fmtM(s.piedi)} a piedi`;
+    el.innerHTML = `<div class="riga"><span class="durata">${fmt(s.min)}</span><span class="meta">${meta}</span></div>
+      <div class="catena">${catena}</div>`;
+    if (i === scelta) el.appendChild(dettaglio(s));
+    el.onclick = ev => { if (ev.target.closest(".passi")) return; scelta = i; mostra(); };
+    box.appendChild(el);
+  });
+  disegna(soluzioni[scelta]);
+}
+
+const nomeFermata = u => `fermata <b>${esc(FERMATE[u].nome)}</b>`;
+
+function dettaglio(s) {
+  const ol = document.createElement("ol");
+  ol.className = "passi";
+  for (const t of s.tratti) {
+    const li = document.createElement("li");
+    if (t.tipo === "piedi") {
+      li.className = "cammina";
+      li.innerHTML = `🚶 Cammina ${fmtM(t.m)} ${t.a === D ? "fino a destinazione" : "fino alla " + nomeFermata(t.a)} <span class="t">· ${fmt(t.min)}</span>`;
+    } else {
+      const v = VAR[t.v], n = t.fermate.length - 1;
+      li.style.setProperty("--c", v.colore);
+      const intermedie = t.fermate.slice(1, -1).map(f => `<li>${esc(FERMATE[f].nome)}</li>`).join("");
+      li.innerHTML = `Prendi la <b class="linea">linea ${esc(v.nome)}</b> direzione <b>${esc(v.verso)}</b>
+        alla ${nomeFermata(t.fermate[0])}<br>Scendi alla ${nomeFermata(t.fermate[n])}
+        <span class="t">· ${n} ${n === 1 ? "fermata" : "fermate"} · ${fmt(t.viaggio)} + ~${t.attesa} min di attesa</span>
+        ${intermedie ? `<details class="elenco"><summary>fermate intermedie</summary><ol>${intermedie}</ol></details>` : ""}`;
+    }
+    ol.appendChild(li);
+  }
+  ol.insertAdjacentHTML("beforeend", `<li>🏁 Arrivo <span class="t">· ${fmt(s.min)} in tutto</span></li>`);
+  return ol;
+}
+
+function disegna(s) {
+  strato.clearLayers();
+  if (!s) return;
+  for (const t of s.tratti) {
+    if (t.tipo === "piedi") {
+      L.polyline(t.punti, { color: "#555", weight: 4, dashArray: "2 8", lineCap: "round" }).addTo(strato);
+    } else {
+      const v = VAR[t.v];
+      L.polyline(t.punti, { color: "#fff", weight: 9, opacity: 0.9 }).addTo(strato);
+      L.polyline(t.punti, { color: v.colore, weight: 6 }).bindTooltip(`Linea ${v.nome} → ${v.verso}`, { sticky: true }).addTo(strato);
+      t.fermate.forEach((f, i) => {
+        const estremo = i === 0 || i === t.fermate.length - 1;
+        L.circleMarker(FERMATE[f].pos, { radius: estremo ? 6 : 3, color: v.colore, weight: 2, fillColor: "#fff", fillOpacity: 1 })
+          .bindTooltip(FERMATE[f].nome, { permanent: estremo, direction: "top", offset: [0, -6] }).addTo(strato);
+      });
+    }
+  }
+}
+
+// ---------- ricerca indirizzi (Nominatim) ----------
+const NOMINATIM = "https://nominatim.openstreetmap.org";
+function etichetta(r) {
+  const a = r.address || {};
+  const via = [a.road || a.pedestrian || a.square, a.house_number].filter(Boolean).join(" ");
+  const nome = r.name && r.name !== a.road ? r.name : "";
+  const zona = a.suburb || a.quarter || a.city_district || a.village || a.town || "";
+  return [nome, via, zona].filter(Boolean).join(", ") || r.display_name.split(",").slice(0, 3).join(",");
+}
+async function indirizzoDi([lat, lon]) {
+  try {
+    const r = await (await fetch(`${NOMINATIM}/reverse?format=jsonv2&addressdetails=1&zoom=18&accept-language=it&lat=${lat}&lon=${lon}`)).json();
+    return r && !r.error ? etichetta(r) : `${lat.toFixed(5)}, ${lon.toFixed(5)}`;
+  } catch { return `${lat.toFixed(5)}, ${lon.toFixed(5)}`; }
+}
+
+for (const chi of ["a", "b"]) {
+  const input = document.getElementById("in-" + chi), lista = document.getElementById("sugg-" + chi);
+  let timer = null, risultati = [], attivo = -1, ultima = "";
+  const scegli = r => {
+    lista.innerHTML = "";
+    imposta(chi, [+r.lat, +r.lon], etichetta(r));
+    input.blur();
+  };
+  const disegnaLista = () => {
+    lista.innerHTML = "";
+    risultati.forEach((r, i) => {
+      const li = document.createElement("li");
+      li.textContent = etichetta(r);
+      if (i === attivo) li.className = "attivo";
+      li.onmousedown = ev => { ev.preventDefault(); scegli(r); };
+      lista.appendChild(li);
+    });
+  };
+  const interroga = async q => {
+    ultima = q;
+    const url = `${NOMINATIM}/search?format=jsonv2&addressdetails=1&limit=6&accept-language=it&bounded=1&viewbox=${VIEWBOX}&q=${encodeURIComponent(q)}`;
+    try {
+      const r = await (await fetch(url)).json();
+      if (q !== ultima) return;
+      risultati = r; attivo = -1; disegnaLista();
+    } catch { /* rete assente: nessun suggerimento */ }
+  };
+  input.addEventListener("input", () => {
+    clearTimeout(timer);
+    const q = input.value.trim();
+    if (q.length < 3) { lista.innerHTML = ""; return; }
+    timer = setTimeout(() => interroga(q), 450);   // Nominatim: massimo una richiesta al secondo
+  });
+  input.addEventListener("keydown", ev => {
+    if (ev.key === "ArrowDown" || ev.key === "ArrowUp") {
+      if (!risultati.length) return;
+      ev.preventDefault();
+      attivo = (attivo + (ev.key === "ArrowDown" ? 1 : -1) + risultati.length) % risultati.length;
+      disegnaLista();
+    } else if (ev.key === "Enter") {
+      if (risultati.length) scegli(risultati[Math.max(attivo, 0)]);
+      else { clearTimeout(timer); interroga(input.value.trim()).then(() => risultati[0] && scegli(risultati[0])); }
+    } else if (ev.key === "Escape") lista.innerHTML = "";
+  });
+  input.addEventListener("focus", () => input.select());
+  input.addEventListener("blur", () => setTimeout(() => (lista.innerHTML = ""), 150));
+}
+
+document.getElementById("gps").onclick = () => {
+  if (!navigator.geolocation) return alert("Geolocalizzazione non disponibile in questo browser.");
+  navigator.geolocation.getCurrentPosition(
+    p => imposta("a", [p.coords.latitude, p.coords.longitude], "La mia posizione"),
+    () => alert("Non è stato possibile ottenere la posizione."),
+    { enableHighAccuracy: true, timeout: 10000 });
+};
+document.getElementById("scambia").onclick = () => {
+  if (!punti.a && !punti.b) return;
+  const ta = document.getElementById("in-a").value, tb = document.getElementById("in-b").value;
+  const [pa, pb] = [punti.a, punti.b];
+  for (const [chi, p, t] of [["a", pb, tb], ["b", pa, ta]]) {
+    punti[chi] = p;
+    document.getElementById("in-" + chi).value = p ? t : "";
+    if (p) { if (marcatori[chi]) marcatori[chi].setLatLng(p); else { punti[chi] = null; imposta(chi, p, t); } }
+    else if (marcatori[chi]) { mappa.removeLayer(marcatori[chi]); marcatori[chi] = null; }
+  }
+  aggiornaUrl();
+  calcola();
+};
+document.getElementById("opzioni").addEventListener("change", calcola);
+
+// ---------- stato nell'indirizzo della pagina (link condivisibili) ----------
+function aggiornaUrl() {
+  const parti = ["a", "b"].filter(chi => punti[chi]).map(chi => chi + "=" + punti[chi].map(x => x.toFixed(5)).join(","));
+  history.replaceState(null, "", "#" + parti.join("&"));
+}
+{
+  const p = new URLSearchParams(location.hash.slice(1));
+  for (const chi of ["a", "b"]) {
+    const v = (p.get(chi) || "").split(",").map(Number);
+    if (v.length === 2 && v.every(Number.isFinite)) imposta(chi, v);
+  }
+  if (!punti.a || !punti.b) calcola();
+}

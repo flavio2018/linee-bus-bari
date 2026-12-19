@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Come ci arrivo? – Nuova rete BRT e TPL di Bari</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="stile.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+<div id="app">
+  <aside id="pannello">
+    <h1>Come ci arrivo?</h1>
+    <p class="sotto">Nuova rete BRT e TPL di Bari</p>
+
+    <div class="campi">
+      <div class="campo">
+        <span class="pallino a">A</span>
+        <input id="in-a" placeholder="Partenza: indirizzo o luogo" autocomplete="off">
+        <button class="icona" id="gps" title="Usa la mia posizione">◎</button>
+        <ul class="sugg" id="sugg-a"></ul>
+      </div>
+      <div class="campo">
+        <span class="pallino b">B</span>
+        <input id="in-b" placeholder="Arrivo: indirizzo o luogo" autocomplete="off">
+        <button class="icona" id="scambia" title="Inverti partenza e arrivo">⇅</button>
+        <ul class="sugg" id="sugg-b"></ul>
+      </div>
+    </div>
+    <p class="aiuto">Oppure clicca sulla mappa. I segnaposto si possono trascinare.</p>
+
+    <details id="opzioni">
+      <summary>Opzioni</summary>
+      <label>Massimo a piedi per raggiungere una fermata
+        <select id="opt-piedi"><option value="500">500 m</option><option value="800">800 m</option><option value="1200" selected>1,2 km</option><option value="2000">2 km</option></select></label>
+      <label>Andatura a piedi
+        <select id="opt-passo"><option value="60">lenta (3,6 km/h)</option><option value="75" selected>normale (4,5 km/h)</option><option value="90">svelta (5,4 km/h)</option></select></label>
+      <label>Cambi
+        <select id="opt-cambi"><option value="0">indifferente</option><option value="4" selected>meglio pochi</option><option value="10">il meno possibile</option></select></label>
+    </details>
+
+    <div id="risultati"></div>
+
+    <p class="nota">Tempi <b>stimati</b>: gli orari della nuova rete non sono disponibili, quindi si assumono
+      velocità medie (BRT 20 km/h, altre linee 16 km/h) e un'attesa media alla fermata (BRT 5 min, altre linee 8 min).
+      Percorsi a piedi in linea d'aria maggiorata del 30%. Ricerca indirizzi: © OpenStreetMap / Nominatim.</p>
+  </aside>
+  <div id="mappa"></div>
+</div>
+<script src="rete.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
