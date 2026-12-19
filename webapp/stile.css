@@ -92,9 +92,9 @@ details select { font: inherit; }
 /* sfondo OSM meno colorato, perché risaltino le linee */
 .sfondo-tenue { filter: grayscale(0.85) brightness(1.08) contrast(0.85); }
 
-/* link alla pagina "com'è fatta" sotto il dettaglio del percorso */
-.dettaglio .come { display: block; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--bordo); font-size: 12px; color: var(--accento); text-decoration: none; }
-.dettaglio .come:hover { text-decoration: underline; }
+/* link alla pagina "com'è fatta" nella nota in coda */
+#come { display: block; margin-top: 6px; color: var(--accento); text-decoration: none; }
+#come:hover { text-decoration: underline; }
 
 /* pagina "com'è fatta" */
 body.articolo { height: auto; background: #f7f8fa; }

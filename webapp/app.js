@@ -347,7 +347,7 @@ function mostra() {
       <div class="orari">${hhmm(s.partenza)} → ${hhmm(s.partenza + s.min)}</div>
       <div class="catena">${catena}</div>`;
     if (i === scelta) el.appendChild(dettaglio(s));
-    el.onclick = ev => { if (ev.target.closest(".dettaglio")) return; scelta = i; mostra(); };
+    el.onclick = ev => { if (ev.target.closest(".tappe")) return; scelta = i; mostra(); };
     box.appendChild(el);
   });
   disegna(soluzioni[scelta]);
@@ -395,11 +395,7 @@ function dettaglio(s) {
   }
   html += luogo(nomeIn("b"), "capo fine");
   ol.innerHTML = html;
-  const box = document.createElement("div");
-  box.className = "dettaglio";
-  box.append(ol);
-  box.insertAdjacentHTML("beforeend", `<a class="come" href="come-e-fatta.html${location.hash}">Com'è fatta: dati, calcolo e limiti delle stime →</a>`);
-  return box;
+  return ol;
 }
 
 function disegna(s) {
@@ -523,6 +519,7 @@ document.getElementById("opzioni").addEventListener("change", calcola);
 function aggiornaUrl() {
   const parti = ["a", "b"].filter(chi => punti[chi]).map(chi => chi + "=" + punti[chi].map(x => x.toFixed(5)).join(","));
   history.replaceState(null, "", "#" + parti.join("&"));
+  document.getElementById("come").href = "come-e-fatta.html" + location.hash;   // al ritorno si ritrova il percorso
 }
 {
   const p = new URLSearchParams(location.hash.slice(1));
