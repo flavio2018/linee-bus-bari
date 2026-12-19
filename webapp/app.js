@@ -109,28 +109,35 @@ function contesto(a, b, o) {
   return { a, b, sb, TA, TB, accesso, daD, diretto };
 }
 
+// Dijkstra su stati (nodo, già salito su un bus?): la destinazione si raggiunge solo dopo
+// almeno una tratta in bus, altrimenti camminare di fermata in fermata vincerebbe e
+// nasconderebbe le alternative col bus (il solo-a-piedi è calcolato a parte).
 function dijkstra(ctx, o, vietate) {
   const { accesso, daD } = ctx;
-  const costo = new Float64Array(N + 2).fill(Infinity);
-  const prec = new Array(N + 2);
+  const M = N + 2;                                  // stato = nodo + M se si è già saliti
+  const costo = new Float64Array(2 * M).fill(Infinity);
+  const prec = new Array(2 * M);
   const heap = [[0, O]];
   costo[O] = 0;
   const archi = u => u === O ? accesso : (u < S && daD[u] ? [...ADJ[u], daD[u]] : ADJ[u]);
   while (heap.length) {
-    const [c, u] = heapPop(heap);
-    if (c > costo[u]) continue;
-    if (u === D) break;
+    const [c, x] = heapPop(heap);
+    if (c > costo[x]) continue;
+    if (x === D + M) break;
+    const u = x % M, salito = x >= M;
     for (const e of archi(u)) {
       if (e.k === "sali" && vietate.has(e.v)) continue;
+      if (e.to === D && !salito) continue;
+      const y = e.to + (salito || e.k === "sali" ? M : 0);
       // cambiare linea costa più del solo tempo: la penalità orienta verso meno cambi
       const nc = c + tempoArco(e, o) + (e.k === "sali" ? o.cambio : 0);
-      if (nc < costo[e.to]) { costo[e.to] = nc; prec[e.to] = { da: u, e }; heapPush(heap, [nc, e.to]); }
+      if (nc < costo[y]) { costo[y] = nc; prec[y] = { da: u, x, e }; heapPush(heap, [nc, y]); }
     }
   }
-  if (!prec[D]) return null;
+  if (!prec[D + M]) return null;
   const archiPercorso = [];
-  for (let u = D; u !== O; u = prec[u].da) archiPercorso.push(prec[u]);
-  return componi(archiPercorso.reverse(), ctx, o, costo[D]);
+  for (let x = D + M; x !== O; x = prec[x].x) archiPercorso.push(prec[x]);
+  return componi(archiPercorso.reverse(), ctx, o, costo[D + M]);
 }
 
 function heapPush(h, x) {
@@ -236,8 +243,8 @@ function cerca(a, b) {
 
 // ---------- mappa ----------
 const mappa = L.map("mappa", { zoomControl: true });
-L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-  maxZoom: 19, attribution: "&copy; OpenStreetMap contributors",
+L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {   // desaturate in stile.css (.sfondo-tenue)
+  maxZoom: 19, attribution: "&copy; OpenStreetMap contributors", className: "sfondo-tenue",
 }).addTo(mappa);
 const sfondo = L.layerGroup().addTo(mappa);
 for (const l of RETE.linee) L.polyline(l.geo, { color: l.colore, weight: 3, opacity: 0.35, interactive: false }).addTo(sfondo);
