@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+build/
+# dati di partenza pesanti: restano in locale, non nel repository
+dati/pdf/*.pdf
+dati/osm/*.json

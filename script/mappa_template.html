@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><title>Nuova rete BRT e TPL di Bari</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>html,body{height:100%;margin:0;font-family:system-ui,sans-serif}#wrap{display:flex;height:100%}#map{flex:1}
+#side{width:260px;overflow:auto;padding:10px;font-size:13px;border-right:1px solid #ddd}#side h1{font-size:15px;margin:0 0 8px}
+#side label{display:flex;align-items:center;gap:6px;padding:2px 0;cursor:pointer}.sw{width:14px;height:4px;border-radius:2px;flex:none}
+.grp{font-weight:600;margin-top:8px}.btns button{font-size:12px;margin:0 4px 6px 0}
+.lbl{background:none;border:none;box-shadow:none;font-size:10px;font-weight:600;color:#222;text-shadow:0 0 2px #fff,0 0 2px #fff;padding:0}.lbl:before{display:none}</style></head>
+<body><div id="wrap"><div id="side"><h1>Nuova rete BRT e TPL – Bari</h1><div class="btns"><button id="all">Tutte</button><button id="none">Nessuna</button></div><div id="list"></div>
+<p style="color:#666;font-size:11px">Percorsi estratti dal PDF "Il nuovo sistema integrato di TPL" (15/12/2026) e georeferenziati sulle strade OpenStreetMap. Fermate con il numero d'ordine del PDF; in arancio quelle con posizione approssimata.</p></div><div id="map"></div></div>
+<script>
+const data=__DATI__;
+const map=L.map('map',{preferCanvas:true});
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap contributors'}).addTo(map);
+const layers={},meta={};
+for(const f of data.features){
+  const p=f.properties,id=p.id; layers[id]=layers[id]||L.featureGroup();
+  if(f.geometry.type==='MultiLineString'){meta[id]=p;
+    L.geoJSON(f,{style:{color:p.colore,weight:4,opacity:.85}}).bindPopup('<b>Linea '+p.linea+(p.direzione?' / '+p.direzione:'')+'</b><br>'+p.descrizione+'<br>'+p.lunghezza_km+' km').addTo(layers[id]);
+  }else{const [lon,lat]=f.geometry.coordinates;
+    const m=L.circleMarker([lat,lon],{radius:4,color:p.posizione_approssimata||!p.agganciata?'#e67e00':p.colore,weight:2,fillColor:'#fff',fillOpacity:1}).addTo(layers[id]);
+    m.bindPopup('Linea '+id+(p.n!=null?' – fermata '+p.n:'')+(p.posizione_approssimata?'<br><i>posizione approssimata</i>':'')+(!p.agganciata?'<br><i>non agganciata al percorso</i>':''));
+    if(p.n!=null)m.bindTooltip(String(p.n),{permanent:true,direction:'right',className:'lbl',offset:[3,0]});}
+}
+const ids=Object.keys(meta).sort((a,b)=>(meta[a].tipo>meta[b].tipo?1:meta[a].tipo<meta[b].tipo?-1:a.localeCompare(b,'it',{numeric:true})));
+const list=document.getElementById('list');let grp='';const boxes={};
+for(const id of ids){const p=meta[id],g=p.tipo==='BRT'?'BRT':p.linea[0]+'xx';
+  if(g!==grp){grp=g;const d=document.createElement('div');d.className='grp';d.textContent=g;list.appendChild(d);}
+  const l=document.createElement('label');l.innerHTML='<input type="checkbox"><span class="sw" style="background:'+p.colore+'"></span>'+p.linea+(p.direzione&&p.direzione!=='circolare'?' '+p.direzione:'');
+  const cb=l.querySelector('input');cb.onchange=()=>cb.checked?layers[id].addTo(map):map.removeLayer(layers[id]);boxes[id]=cb;list.appendChild(l);}
+function setAll(v){for(const id in boxes){boxes[id].checked=v;boxes[id].onchange();}}
+document.getElementById('all').onclick=()=>setAll(true);document.getElementById('none').onclick=()=>setAll(false);
+for(const id of ids)if(meta[id].tipo==='BRT'){boxes[id].checked=true;layers[id].addTo(map);}
+map.fitBounds(L.featureGroup(Object.values(layers)).getBounds());
+</script></body></html>
