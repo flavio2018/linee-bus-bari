@@ -5,8 +5,8 @@
 
 // ---------- parametri ----------
 const VEL = { BRT: 23000 / 60, TPL: 16000 / 60 };   // m/min (BRT: con le soste dà ~18,5 km/h commerciali, dato di progetto)
-// Frequenze annunciate dal Comune: BRT ogni 6' e altre linee ogni 15' in punta, altre linee
-// ogni 30' fuori punta; la BRT fuori punta non è dichiarata (stima: ogni 10').
+// Frequenze annunciate dal Comune: BRT ogni 6' in punta e 10' fuori punta (comunicato 08/10/2025),
+// altre linee ogni 15' in punta e 30' fuori punta (comunicato 15/12/2026, fonti in come-e-fatta.html).
 // Le fasce di punta (9 ore su 18) non sono pubblicate: ipotesi 7-10, 12-15, 17-20.
 const FASCE_PUNTA = [[7, 10], [12, 15], [17, 20]];
 const FREQ = { BRT: { punta: 6, morbida: 10 }, TPL: { punta: 15, morbida: 30 } };   // min fra due corse
@@ -14,6 +14,9 @@ const SERVIZIO = { BRT: [6, 23], TPL: [6, 24] };    // ore di inizio e fine serv
 const oraDelGiorno = min => ((min % 1440) + 1440) % 1440 / 60;
 const inPunta = min => FASCE_PUNTA.some(([a, b]) => oraDelGiorno(min) >= a && oraDelGiorno(min) < b);
 const inServizio = (tipo, min) => oraDelGiorno(min) >= SERVIZIO[tipo][0] && oraDelGiorno(min) < SERVIZIO[tipo][1];
+// La Verde di rinforzo corre solo nelle ore di punta (comunicato del Comune, 08/10/2025).
+const SOLO_PUNTA = new Set(["VERDE RINFORZO"]);
+const disponibile = (v, min) => inServizio(v.tipo, min) && (!SOLO_PUNTA.has(v.nome) || inPunta(min));
 const attesa = (tipo, min) => FREQ[tipo][inPunta(min) ? "punta" : "morbida"] / 2;   // attesa media: mezza frequenza
 const SOSTA = 0.3;                                   // min persi a ogni fermata intermedia
 const TORTUOSITA = 1.3;                              // percorso / linea d'aria, dove manca la rete stradale
@@ -139,7 +142,7 @@ function dijkstra(ctx, o, vietate) {
     if (x === D + M) break;
     const u = x % M, salito = x >= M;
     for (const e of archi(u)) {
-      if (e.k === "sali" && (vietate.has(e.v) || !inServizio(VAR[e.v].tipo, o.ora + c))) continue;
+      if (e.k === "sali" && (vietate.has(e.v) || !disponibile(VAR[e.v], o.ora + c))) continue;
       if (e.to === D && !salito) continue;
       const y = e.to + (salito || e.k === "sali" ? M : 0);
       // cambiare linea costa più del solo tempo: la penalità orienta verso meno cambi

@@ -18,7 +18,7 @@
     Il calcolo avviene interamente nel browser, senza un server.</p>
 
   <h2>1. Le linee, ricavate da un PDF</h2>
-  <p>La fonte è il PDF <i>«Il nuovo sistema integrato di TPL»</i> (15/12/2026), che ha una pagina per ogni linea
+  <p>La fonte è il PDF <a href="https://www.comune.bari.it/documents/40500/5827073/15-12-2026+IL+NUOVO+SISTEMA+INTEGRATO+DI+TPL+.pdf/d657a051-a839-72f8-1c69-a3252363f211?t=1797342433381"><i>«Il nuovo sistema integrato di TPL»</i></a> (15/12/2026), che ha una pagina per ogni linea
     con il percorso disegnato e le fermate numerate. Le pagine sono disegni vettoriali senza coordinate geografiche,
     quindi vanno <b>georeferenziate</b>:</p>
   <ol>
@@ -61,9 +61,11 @@
     di servizio: se si arriva alla fermata dopo la fine del servizio, quella linea non viene proposta.</p>
   <table>
     <tr><th></th><th>In punta</th><th>Fuori punta</th><th>Servizio</th></tr>
-    <tr><td>BRT</td><td>ogni 6 min → attesa 3 min</td><td>ogni 10 min → attesa 5 min (stima)</td><td>6–23</td></tr>
+    <tr><td>BRT</td><td>ogni 6 min → attesa 3 min</td><td>ogni 10 min → attesa 5 min</td><td>6–23</td></tr>
     <tr><td>Altre linee</td><td>ogni 15 min → attesa 7,5 min</td><td>ogni 30 min → attesa 15 min</td><td>6–24</td></tr>
   </table>
+  <p>La <b>Verde di rinforzo</b> (Di Vittorio – Marisabella) raddoppia le corse della Verde sul tratto centrale
+    e circola solo nelle ore di punta: fuori punta non viene proposta.</p>
   <p>Il percorso migliore è quello di costo minimo, trovato con l'<b>algoritmo di Dijkstra</b>. Al tempo si aggiunge
     una penalità per ogni linea su cui si sale, regolabile dalle opzioni («Cambi»): a parità di minuti, meglio
     un cambio in meno. Alcuni dettagli:</p>
@@ -78,10 +80,9 @@
   </ul>
 
   <h2>4. Perché i tempi sono stime</h2>
-  <p>Gli orari della nuova rete non sono disponibili: si conoscono solo le frequenze annunciate dal Comune.
+  <p>Gli orari della nuova rete non sono disponibili: si conoscono solo le frequenze e gli orari di servizio annunciati dal Comune.
     Le attese sono quindi medie, e in un momento preciso si può aspettare molto meno o molto di più. Inoltre:</p>
   <ul>
-    <li>la frequenza della BRT fuori punta non è dichiarata: ogni 10 minuti è una stima;</li>
     <li>il Comune indica 9 ore di punta su 18 ma non dice quali: si assumono 7–10, 12–15 e 17–20;</li>
     <li>le velocità sono medie e non tengono conto del traffico, delle corsie riservate o dell'ora;</li>
     <li>gli orari di arrivo mostrati sono la somma di queste stime, non quelli di una corsa reale.</li>
@@ -98,7 +99,13 @@
 
   <h2>Fonti e strumenti</h2>
   <ul>
-    <li>Linee e fermate: Comune di Bari, «Il nuovo sistema integrato di TPL» (15/12/2026).</li>
+    <li>Linee e fermate: Comune di Bari, <a href="https://www.comune.bari.it/documents/40500/5827073/15-12-2026+IL+NUOVO+SISTEMA+INTEGRATO+DI+TPL+.pdf/d657a051-a839-72f8-1c69-a3252363f211?t=1797342433381">«Il nuovo sistema integrato di TPL»</a> (15/12/2026).</li>
+    <li>Frequenze delle altre linee, orari di servizio e ore di punta: Comune di Bari, comunicato stampa
+      <a href="https://www.comune.bari.it/-/presentato-al-consiglio-comunale-il-nuovo-sistema-integrato-di-trasporto-pubblico-urbano-9-zone-individuate-per-i-nuovi-percorsi-25-nuove-linee-con-135-bus">«Presentato al Consiglio comunale il nuovo Sistema Integrato di Trasporto Pubblico Urbano»</a> (15/12/2026).</li>
+    <li>Frequenze della BRT (6 min in punta, 10 fuori punta) e linea Verde di rinforzo: Comune di Bari, comunicato stampa
+      <a href="https://www.comune.bari.it/-/brt-bus-rapid-transit-al-via-luned%C3%AC-il-cantiere-della-linea-verde-approvato-stralcio-del-progetto-esecutivo">«BRT - Bus Rapid Transit: al via lunedì il cantiere della linea verde»</a> (08/10/2025).</li>
+    <li>Velocità commerciale della BRT (18,5 km/h, dato di progetto): <a href="https://www.borderline24.com/2023/07/30/ok-al-brt-a-bari-arrivano-bus-elettrici-e-corsie-riservate/">Borderline24</a> (28/07/2023);
+      non è stata trovata nei comunicati del Comune.</li>
     <li>Strade, sentieri e mappa: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL).</li>
     <li>Ricerca indirizzi: <a href="https://nominatim.org">Nominatim</a>.</li>
     <li>Mappa: <a href="https://leafletjs.com">Leaflet</a>. Icone: Material Design (Apache 2.0).</li>

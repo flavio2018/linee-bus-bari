@@ -1,7 +1,7 @@
 # Linee bus e BRT di Bari – dati georeferenziati
 
 Percorsi e fermate della nuova rete di trasporto pubblico di Bari (BRT e linee TPL),
-estratti dal PDF *"Il nuovo sistema integrato di TPL"* (15/12/2026) e georeferenziati
+estratti dal PDF [*"Il nuovo sistema integrato di TPL"*](https://www.comune.bari.it/documents/40500/5827073/15-12-2026+IL+NUOVO+SISTEMA+INTEGRATO+DI+TPL+.pdf/d657a051-a839-72f8-1c69-a3252363f211?t=1797342433381) (15/12/2026) e georeferenziati
 sulle strade di OpenStreetMap.
 
 ## Risultati
