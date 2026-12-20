@@ -1,0 +1,121 @@
+linea,nome,direzione,corse_feriale,intervallo_feriale_min,prima_feriale,ultima_feriale,corse_festivo,intervallo_festivo_min,prima_festivo,ultima_festivo
+01,Piazza Eroi del Mare - Santo Spirito,0,43,24,05:10,23:00,24,40,05:30,22:00
+01,Piazza Eroi del Mare - Santo Spirito,1,42,24,05:20,23:00,25,40,05:25,22:00
+02,Piscine Comunali - C.S. Polivalente,0,46,23,05:30,23:00,28,40,05:30,23:45
+02,Piscine Comunali - C.S. Polivalente,1,48,22,05:00,23:10,27,40,04:35,22:10
+02/,Piscine Comunali - S.Anna,0,31,30,06:20,23:00,21,50,05:35,22:00
+02/,Piscine Comunali - S.Anna,1,35,30,05:30,23:00,20,50,06:20,22:00
+03,Bari Centrale - Ospedale (S.Paolo),0,68,17,04:30,23:00,36,30,04:30,22:00
+03,Bari Centrale - Ospedale (S.Paolo),1,63,17,05:20,23:00,34,30,05:05,22:00
+04,Piazza Eroi del Mare - Carbonara/Ceglie,0,69,15,03:55,23:00,35,30,05:10,22:00
+04,Piazza Eroi del Mare - Carbonara/Ceglie,1,68,15,04:20,23:00,34,30,05:05,22:00
+06,Piscine Comunali - Parco Domingo,0,52,22,05:00,23:00,30,35,05:35,22:00
+06,Piscine Comunali - Parco Domingo,1,50,22,05:15,23:00,28,35,06:20,22:00
+07,Crisanzio (Cap.) - Dep. Amtab,0,21,60,03:45,22:25,14,80,04:25,21:20
+07,Crisanzio (Cap.) - Dep. Amtab,1,20,60,04:20,23:00,13,80,05:00,20:40
+09,Policlinico - C.S. Polivalente,0,20,50,05:10,23:00,,,,
+09,Policlinico - C.S. Polivalente,1,20,50,06:00,22:05,,,,
+10,Parco Domingo - Parco Domingo,0,35,35,04:40,23:00,17,60,06:05,22:00
+10,Parco Domingo - Parco Domingo,1,35,35,05:00,23:00,17,60,06:05,22:00
+11,Capruzzi Cap. (Portici) - Loseto,0,32,38,04:35,23:05,21,50,05:55,22:10
+11,Capruzzi Cap. (Portici) - Loseto,1,32,38,04:35,23:00,22,50,05:20,22:10
+11/,Capruzzi Cap. (Portici) - Loseto,0,32,38,04:10,23:00,21,50,05:25,21:45
+11/,Capruzzi Cap. (Portici) - Loseto,1,33,38,03:05,23:05,21,50,05:30,21:45
+12,Bari Centrale - Torre a Mare,0,31,32,05:55,22:40,25,40,06:00,22:00
+12,Bari Centrale - Torre a Mare,1,30,32,05:20,23:00,26,40,05:20,22:10
+12/,Capruzzi/Sorrentino - Torre a Mare,0,34,31,05:25,23:00,20,50,06:15,22:00
+12/,Capruzzi/Sorrentino - Torre a Mare,1,35,35,04:50,23:00,21,50,05:30,22:00
+13,Bari Centrale - Dalfino (S.Paolo),0,42,30,04:10,23:00,24,40,05:30,22:00
+13,Bari Centrale - Dalfino (S.Paolo),1,39,30,04:15,23:00,25,40,05:25,22:00
+14,Oleandri Z.I. - C.S. Polivalente,0,22,105,03:15,22:35,,,,
+14,Oleandri Z.I. - C.S. Polivalente,1,17,65,00:15,23:50,,,,
+16,Bari Centrale - Aeroporto,0,22,55,04:55,22:10,21,50,05:30,22:00
+16,Bari Centrale - Aeroporto,1,22,55,05:20,23:00,21,50,05:40,22:00
+19,Bari Centrale - San Pio,0,48,22,05:05,23:00,30,33,06:00,22:00
+19,Bari Centrale - San Pio,1,51,22,04:40,23:00,32,33,05:10,22:00
+20,Capruzzi Cap. (Portici) - Parco Adria,0,23,45,06:55,22:25,13,80,06:40,22:30
+20,Capruzzi Cap. (Portici) - Parco Adria,1,24,45,06:20,23:00,13,80,06:10,22:00
+21,Via Melo (Cap.) - Ceglie,0,35,32,05:20,23:00,23,45,05:35,22:00
+21,Via Melo (Cap.) - Ceglie,1,36,32,04:45,23:00,23,45,05:30,22:00
+22,Piscine Comunali - Mungivacca,0,34,32,05:20,23:10,18,57,05:50,22:00
+22,Piscine Comunali - Mungivacca,1,35,32,05:00,23:00,18,57,05:45,22:00
+23,Circolare Regione Puglia,0,36,18,07:05,19:20,,,,
+25,Luigi di Savoia - Oleandri Z.I.,0,3,,05:00,21:00,,,,
+25,Luigi di Savoia - Oleandri Z.I.,1,3,,06:15,22:15,,,,
+27,Piscine Comunali - Parco Domingo,0,39,28,04:40,23:00,20,50,06:15,22:00
+27,Piscine Comunali - Parco Domingo,1,37,28,05:15,23:00,21,50,05:30,22:00
+30,Loseto - Margherite Z.I.,0,7,,03:30,21:00,,,,
+30,Loseto - Margherite Z.I.,1,4,,06:15,22:15,,,,
+321,Servizio Scolastico,0,1,,06:24,06:24,,,,
+321,Servizio Scolastico,1,1,,13:35,13:35,,,,
+322,Servizio Scolastico,0,1,,06:26,06:26,,,,
+322,Servizio Scolastico,1,2,,13:01,14:15,,,,
+323,Servizio Scolastico,0,1,,06:15,06:15,,,,
+323,Servizio Scolastico,1,2,,13:16,14:39,,,,
+324,Servizio Scolastico,0,1,,06:20,06:20,,,,
+324,Servizio Scolastico,1,2,,13:35,14:35,,,,
+325,Servizio Scolastico,0,1,,06:35,06:35,,,,
+325,Servizio Scolastico,1,2,,13:05,14:35,,,,
+326,Servizio Scolastico,0,2,,06:20,14:35,,,,
+326,Servizio Scolastico,1,1,,13:35,13:35,,,,
+327,Servizio Scolastico,0,1,,06:26,06:26,,,,
+327,Servizio Scolastico,1,2,,13:20,14:35,,,,
+328,Servizio Scolastico,0,1,,06:20,06:20,,,,
+328,Servizio Scolastico,1,2,,13:15,14:41,,,,
+329,Servizio Scolastico,0,2,,06:50,13:30,,,,
+329,Servizio Scolastico,1,1,,14:35,14:35,,,,
+32A,Servizio Scolastico,0,2,,06:30,14:40,,,,
+32A,Servizio Scolastico,1,1,,12:48,12:48,,,,
+32C,Servizio Scolastico,0,1,,06:50,06:50,,,,
+32C,Servizio Scolastico,1,2,,13:00,14:10,,,,
+32D,Servizio Scolastico,0,1,,06:15,06:15,,,,
+32D,Servizio Scolastico,1,2,,13:11,14:25,,,,
+32E,Servizio Scolastico,0,1,,06:30,06:30,,,,
+32E,Servizio Scolastico,1,2,,13:05,14:35,,,,
+32F,Servizio Scolastico,0,1,,06:22,06:22,,,,
+32F,Servizio Scolastico,1,2,,13:18,15:02,,,,
+32G,Servizio Scolastico,0,1,,07:04,07:04,,,,
+32G,Servizio Scolastico,1,2,,13:05,14:25,,,,
+32H,Servizio Scolastico,0,1,,06:15,06:15,,,,
+32H,Servizio Scolastico,1,1,,13:11,13:11,,,,
+32L,Servizio Scolastico,0,1,,06:40,06:40,,,,
+32L,Servizio Scolastico,1,2,,13:15,14:30,,,,
+32M,Servizio Scolastico,0,1,,07:10,07:10,,,,
+32M,Servizio Scolastico,1,2,,13:05,14:35,,,,
+32N,Servizio Scolastico,0,1,,06:50,06:50,,,,
+32N,Servizio Scolastico,1,2,,13:05,14:35,,,,
+32P,Servizio Scolastico,0,1,,06:35,06:35,,,,
+32P,Servizio Scolastico,1,2,,13:35,14:35,,,,
+32R,Servizio Scolastico,0,1,,07:07,07:07,,,,
+32R,Servizio Scolastico,1,2,,12:30,14:27,,,,
+32S,Servizio Scolastico,0,1,,06:43,06:43,,,,
+32S,Servizio Scolastico,1,2,,13:00,14:25,,,,
+32T,Servizio Scolastico,0,1,,06:30,06:30,,,,
+32T,Servizio Scolastico,1,2,,12:50,14:15,,,,
+32V,Servizio Scolastico,0,1,,07:07,07:07,,,,
+32X,Servizio Scolastico,0,1,,07:00,07:00,,,,
+32X,Servizio Scolastico,1,2,,13:05,14:45,,,,
+32Y,Servizio Scolastico,0,2,,07:05,07:10,,,,
+32Y,Servizio Scolastico,1,2,,13:05,14:35,,,,
+33,Dep. Amtab - San Pio,0,23,50,05:40,23:00,14,70,06:00,22:15
+33,Dep. Amtab - San Pio,1,21,50,06:05,22:30,14,70,04:50,21:00
+35,Circolare Carrassi - Policlinico,0,10,40,07:00,13:00,10,40,07:00,13:00
+42,Piscine Comunali - P&R Pane&Pomodoro,0,24,35,07:00,20:00,24,35,07:00,20:00
+42,Piscine Comunali - P&R Pane&Pomodoro,1,24,35,07:30,20:30,24,35,07:30,20:30
+50,Circolare Porto,0,42,20,07:15,22:00,42,20,07:15,22:00
+53,Bari Centrale - De Blasi (S.Paolo),0,51,25,00:15,23:50,37,30,00:20,23:10
+53,Bari Centrale - De Blasi (S.Paolo),1,51,25,03:15,23:00,37,30,03:50,22:00
+61,San Pio - Margherite Z.I.,0,7,,03:10,15:30,,,,
+61,San Pio - Margherite Z.I.,1,7,,00:15,17:00,,,,
+71,Bari Centrale - S.Caterina,0,21,45,07:10,21:55,,,,
+71,Bari Centrale - S.Caterina,1,21,45,06:30,21:10,,,,
+A,P&R V.Veneto,0,91,10,05:30,23:00,122,10,08:00,23:45
+AB,Circolare Notturna,0,18,,00:10,23:50,18,,00:10,23:50
+B,P&R Pane Pomodoro,0,80,12,05:20,23:00,104,12,08:00,23:54
+C,P&R 2 Giugno,0,81,12,05:30,23:40,100,12,08:00,23:55
+D,Circolare Tribunale,0,40,20,07:05,20:10,,,,
+E,P&R Polipark,0,61,18,05:20,23:00,71,15,07:00,23:37
+H,Navetta Policlinico,0,88,10,06:30,21:00,88,10,06:30,21:00
+PJ,Circolare C.S. Polivalente,0,26,23,06:50,19:30,,,,
+RI,Riserva,0,8,40,13:45,18:00,7,30,14:45,17:15
+RI,Riserva,1,8,40,14:05,18:20,6,30,15:00,17:35

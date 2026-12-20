@@ -1,0 +1,1247 @@
+id,linea,direzione,n,lat,lon,fermata_amtab,nome_amtab,distanza_m,affidabile
+ROSSA,ROSSA,,,41.108202,16.894898,05097101,Cavalieri V.VenetoII,57,no
+ROSSA,ROSSA,,,41.108120,16.894835,05097101,Cavalieri V.VenetoII,62,no
+ROSSA,ROSSA,,,41.105914,16.900266,05021106,Archimede-Caldarola,82,no
+ROSSA,ROSSA,,,41.102906,16.908295,05318104,Loiacono-D'Avanzo,93,no
+ROSSA,ROSSA,,,41.102825,16.908245,05318104,Loiacono-D'Avanzo,101,no
+ROSSA,ROSSA,,,41.103113,16.911703,05510001,Toscanini-Caldarola,33,no
+ROSSA,ROSSA,,,41.106264,16.912226,05318002,Loiacono-Aquilino,97,no
+ROSSA,ROSSA,,,41.112069,16.892058,05432004,Peucetia-Daunia,119,no
+ROSSA,ROSSA,,,41.110802,16.891200,05342001,M.Grecia-Caldarola,3,si
+ROSSA,ROSSA,,,41.112155,16.891834,05432003,Peucetia-M.Grecia,125,no
+ROSSA,ROSSA,,,41.110532,16.890696,05342001,M.Grecia-Caldarola,54,no
+ROSSA,ROSSA,,,41.114738,16.888477,05432106,Peucetia-Apulia,62,no
+ROSSA,ROSSA,,,41.114692,16.888451,05432106,Peucetia-Apulia,64,no
+ROSSA,ROSSA,,,41.118433,16.889408,07381101,Forestale Fronte,147,no
+ROSSA,ROSSA,,,41.118717,16.889386,07381101,Forestale Fronte,120,no
+ROSSA,ROSSA,,,41.120494,16.885113,07381002,N.Sauro (INPS),3,si
+ROSSA,ROSSA,,,41.120492,16.885119,07381002,N.Sauro (INPS),3,si
+ROSSA,ROSSA,,,41.122656,16.878597,07222101,Crollalanza-Diaz,20,si
+ROSSA,ROSSA,,,41.122601,16.878559,07222101,Crollalanza-Diaz,21,si
+ROSSA,ROSSA,,,41.125086,16.873987,07222103,Crollalanza-Eroi,5,si
+ROSSA,ROSSA,,,41.125059,16.873962,07222003,Crollalanza-Eroi,6,si
+ROSSA,ROSSA,,,41.126118,16.870631,09556002,V.Emanuele-Melo,20,si
+ROSSA,ROSSA,,,41.126118,16.870625,09556002,V.Emanuele-Melo,21,si
+ROSSA,ROSSA,,,41.123723,16.868782,09015002,da Bari-Calefati,4,si
+ROSSA,ROSSA,,,41.121079,16.869059,09015001,Ateneo,1,si
+ROSSA,ROSSA,,,41.118883,16.869287,09153001,De Cesare,1,si
+ROSSA,ROSSA,,,41.125839,16.865741,09351102,Massari (B),93,no
+ROSSA,ROSSA,,,41.124125,16.864181,08441101,Q. Sella-Calefati,19,si
+ROSSA,ROSSA,,,41.121440,16.864448,08441102,Q. Sella-Dante,73,no
+ROSSA,ROSSA,,,41.118396,16.865412,09291001,Italia-De Rossi,59,no
+BLU,BLU,,,41.129490,16.824915,,,,no
+BLU,BLU,,,41.133125,16.837283,08229C00,Piscine Comunali,41,no
+BLU,BLU,,,41.130465,16.839112,08446001,Portoghese I,46,no
+BLU,BLU,,,41.130465,16.839112,08446001,Portoghese I,46,no
+BLU,BLU,,,41.133446,16.841725,08557001,Vitt.E.Orlando (AQP),107,no
+BLU,BLU,,,41.133450,16.841743,08557001,Vitt.E.Orlando (AQP),106,no
+BLU,BLU,,,41.129457,16.851317,08561006,V.Veneto (GdF),114,no
+BLU,BLU,,,41.129624,16.851015,08561006,V.Veneto (GdF),82,no
+BLU,BLU,,,41.123711,16.868764,09015002,da Bari-Calefati,6,si
+BLU,BLU,,,41.121077,16.869043,09015001,Ateneo,2,si
+BLU,BLU,,,41.119099,16.870185,09369002,Bari C.le - Catullo,58,no
+BLU,BLU,,,41.125832,16.865719,09351102,Massari (B),94,no
+BLU,BLU,,,41.124112,16.864166,08441101,Q. Sella-Calefati,18,si
+BLU,BLU,,,41.121431,16.864435,08441102,Q. Sella-Dante,74,no
+BLU,BLU,,,41.118389,16.865392,09291001,Italia-De Rossi,61,no
+BLU,BLU,,,41.128126,16.858056,08561003,Ist. d'Arte,32,no
+BLU,BLU,,,41.128126,16.858056,08561003,Ist. d'Arte,32,no
+BLU,BLU,,,41.128448,16.862212,08561004,Anagrafe,101,no
+BLU,BLU,,,41.128448,16.862212,08561004,Anagrafe,101,no
+VERDE,VERDE,,,41.130466,16.839115,08446001,Portoghese I,46,no
+VERDE,VERDE,,,41.130465,16.839121,08446001,Portoghese I,45,no
+VERDE,VERDE,,,41.133458,16.841720,08557001,Vitt.E.Orlando (AQP),107,no
+VERDE,VERDE,,,41.133458,16.841720,08557001,Vitt.E.Orlando (AQP),107,no
+VERDE,VERDE,,,41.129451,16.851321,08561006,V.Veneto (GdF),114,no
+VERDE,VERDE,,,41.129625,16.851019,08561006,V.Veneto (GdF),83,no
+VERDE,VERDE,,,41.126797,16.851613,08039101,Brigata Regina-Lopez,38,no
+VERDE,VERDE,,,41.126302,16.851632,08039101,Brigata Regina-Lopez,20,si
+VERDE,VERDE,,,41.124020,16.851846,08039003,B. Regina (scuola),55,no
+VERDE,VERDE,,,41.123512,16.851863,08039003,B. Regina (scuola),112,no
+VERDE,VERDE,,,41.119773,16.852197,08040101,B. Bari 102A,11,si
+VERDE,VERDE,,,41.120543,16.852113,08040001,B.Regina - Nicolai,12,si
+VERDE,VERDE,,,41.112101,16.853063,03417005,Pasteur-Chieco,34,no
+VERDE,VERDE,,,41.112101,16.853028,03417005,Pasteur-Chieco,36,no
+VERDE,VERDE,,,41.107174,16.862095,03279001,Giov. XXIII-Lioce,170,no
+VERDE,VERDE,,,41.107105,16.862093,03279001,Giov. XXIII-Lioce,170,no
+VERDE,VERDE,,,41.107176,16.868138,03279102,Tridente,14,si
+VERDE,VERDE,,,41.107118,16.867428,03285104,Petroni-Giov. XXIII,61,no
+VERDE,VERDE,,,41.106996,16.872573,06499001,Sturzo - De Gasperi,18,si
+VERDE,VERDE,,,41.106996,16.872579,06499001,Sturzo - De Gasperi,18,si
+VERDE,VERDE,,,41.107167,16.875602,06223001,Di Vittorio I,65,no
+VERDE,VERDE,,,41.107161,16.875567,06223001,Di Vittorio I,68,no
+VERDE,VERDE,,,41.106865,16.878123,06405001,S. Marcello,140,no
+VERDE,VERDE,,,41.106382,16.878166,06223001,Di Vittorio I,173,no
+VERDE,VERDE,,,41.105886,16.880951,06473101,Salvemini-Omodeo,100,no
+VERDE,VERDE,,,41.105594,16.881010,06473101,Salvemini-Omodeo,133,no
+VERDE,VERDE,,,41.108200,16.894893,05097101,Cavalieri V.VenetoII,57,no
+VERDE,VERDE,,,41.108122,16.894832,05097101,Cavalieri V.VenetoII,63,no
+VERDE,VERDE,,,41.105918,16.900273,05021106,Archimede-Caldarola,83,no
+VERDE,VERDE,,,41.105918,16.900273,05021106,Archimede-Caldarola,83,no
+VERDE,VERDE,,,41.102907,16.908300,05318104,Loiacono-D'Avanzo,92,no
+VERDE,VERDE,,,41.102839,16.908262,05318104,Loiacono-D'Avanzo,99,no
+VERDE,VERDE,,,41.103111,16.911697,05510001,Toscanini-Caldarola,33,no
+VERDE,VERDE,,,41.105964,16.913046,05510101,Toscanini-Gentile,55,no
+VERDE,VERDE,,,41.108661,16.856540,03124104,Polipark,8,si
+VERDE,VERDE,,,41.108823,16.856058,03124104,Polipark,42,no
+VERDE,VERDE,,,41.133125,16.837400,08229C00,Piscine Comunali,35,no
+VERDE RINFORZO,VERDE RINFORZO,,,41.129100,16.851668,08561102,V.Veneto-Brigata,108,no
+VERDE RINFORZO,VERDE RINFORZO,,,41.126994,16.851595,08039101,Brigata Regina-Lopez,59,no
+VERDE RINFORZO,VERDE RINFORZO,,,41.126489,16.851613,08039101,Brigata Regina-Lopez,8,si
+VERDE RINFORZO,VERDE RINFORZO,,,41.124193,16.851834,08039003,B. Regina (scuola),36,no
+VERDE RINFORZO,VERDE RINFORZO,,,41.123683,16.851850,08039003,B. Regina (scuola),93,no
+VERDE RINFORZO,VERDE RINFORZO,,,41.119907,16.852180,08040101,B. Bari 102A,18,si
+VERDE RINFORZO,VERDE RINFORZO,,,41.120677,16.852106,08040001,B.Regina - Nicolai,9,si
+VERDE RINFORZO,VERDE RINFORZO,,,41.112173,16.853054,03417005,Pasteur-Chieco,42,no
+VERDE RINFORZO,VERDE RINFORZO,,,41.112166,16.853010,03417005,Pasteur-Chieco,43,no
+VERDE RINFORZO,VERDE RINFORZO,,,41.107182,16.862154,03279001,Giov. XXIII-Lioce,166,no
+VERDE RINFORZO,VERDE RINFORZO,,,41.107110,16.862151,03279001,Giov. XXIII-Lioce,165,no
+VERDE RINFORZO,VERDE RINFORZO,,,41.107180,16.868247,03279102,Tridente,11,si
+VERDE RINFORZO,VERDE RINFORZO,,,41.107119,16.867525,03285104,Petroni-Giov. XXIII,59,no
+VERDE RINFORZO,VERDE RINFORZO,,,41.107059,16.872716,06499101,Sturzo - B. Croce,12,si
+VERDE RINFORZO,VERDE RINFORZO,,,41.106995,16.872714,06499101,Sturzo - B. Croce,19,si
+VERDE RINFORZO,VERDE RINFORZO,,,41.107162,16.875771,06223001,Di Vittorio I,51,no
+VERDE RINFORZO,VERDE RINFORZO,,,41.107227,16.875730,06223001,Di Vittorio I,55,no
+VERDE RINFORZO,VERDE RINFORZO,,,41.108693,16.856545,03124104,Polipark,4,si
+VERDE RINFORZO,VERDE RINFORZO,,,41.108855,16.856054,03124104,Polipark,43,no
+LILLA,LILLA,,,41.107062,16.872604,06499101,Sturzo - B. Croce,18,si
+LILLA,LILLA,,,41.126124,16.870608,09556101,V.Emanuele(giardino),21,si
+LILLA,LILLA,,,41.118740,16.870495,09369002,Bari C.le - Catullo,41,no
+LILLA,LILLA,,,41.119673,16.872763,09099103,Cavour-P.Petroni,9,si
+LILLA,LILLA,,,41.119638,16.872640,09099103,Cavour-P.Petroni,5,si
+LILLA,LILLA,,,41.122930,16.873605,09099104,Cavour-Putignani,149,no
+LILLA,LILLA,,,41.125811,16.865747,09351102,Massari (B),96,no
+LILLA,LILLA,,,41.124085,16.864204,08441101,Q. Sella-Calefati,15,si
+LILLA,LILLA,,,41.121422,16.864473,08441102,Q. Sella-Dante,75,no
+LILLA,LILLA,,,41.118394,16.865441,09291001,Italia-De Rossi,57,no
+LILLA,LILLA,,,41.124988,16.872388,07099C01,Camera Commercio,14,si
+LILLA,LILLA,,,41.114965,16.873378,06531001,d'Italia-Ciaia,7,si
+LILLA,LILLA,,,41.115411,16.872759,06138102,B. Croce - Ciaia,77,no
+LILLA,LILLA,,,41.112314,16.872186,06138103,B. Croce - Bottalico,13,si
+LILLA,LILLA,,,41.108993,16.871945,06138105,Chiesa Russa,54,no
+LILLA,LILLA,,,41.108005,16.874226,06211001,Repubblica I,2,si
+LILLA,LILLA,,,41.111763,16.873768,06211102,Repubblica-Volta,44,no
+LILLA,LILLA,,,41.103522,16.873751,06193101,Costituente (park),85,no
+LILLA,LILLA,,,41.101025,16.875769,06235104,Einaudi - Resistenza,107,no
+LILLA,LILLA,,,41.100934,16.874442,06235002,Einaudi (poste),51,no
+LILLA,LILLA,,,41.105233,16.875096,06195C01,P&R 2 GIUGNO,35,no
+101-andata,101,andata,1,41.132774,16.837494,08229C00,Piscine Comunali,70,no
+101-andata,101,andata,2,41.135953,16.834758,08276001,Giordano-Verdi,9,si
+101-andata,101,andata,3,41.137717,16.837985,08276002,Pinto (Fiera),10,si
+101-andata,101,andata,4,41.137669,16.839788,08003002,Adriatico-Starita,112,no
+101-andata,101,andata,5,41.135567,16.833926,08555101,Verdi (S.Francesco),7,si
+101-andata,101,andata,6,41.134925,16.831344,08546102,V.Westerhout(Pineta),7,si
+101-andata,101,andata,7,41.135206,16.829258,08546103,Lido Trampolino,7,si
+101-andata,101,andata,8,41.135548,16.826852,08546104,V.Westerhout-Casav.,3,si
+101-andata,101,andata,9,41.135775,16.823353,03478104,S.Girolamo-DonCesare,6,si
+101-andata,101,andata,10,41.136351,16.819625,03478105,S.Girolamo-Puccini,6,si
+101-andata,101,andata,11,41.136901,16.816210,03478106,Girolamo-Tomasicchio,8,si
+101-andata,101,andata,12,41.137369,16.813336,08478103,S. Girolamo-Cimarosa,13,si
+101-andata,101,andata,13,41.136364,16.811484,08380101,Napoli-Cimarosa,9,si
+101-andata,101,andata,14,41.143733,16.799270,01378101,Napoli B dir. Foggia,9,si
+101-andata,101,andata,15,41.146286,16.792548,01378102,Napoli C dir. Foggia,15,si
+101-andata,101,andata,17,41.153026,16.773945,01384006,Nazionale (ponte) II,8,si
+101-andata,101,andata,17,41.151952,16.776260,01384101,Nazionale (IPSIA) I,8,si
+101-andata,101,andata,18,41.154784,16.770658,01384103,Nazionale (Miglia),18,si
+101-andata,101,andata,19,41.155823,16.765758,01562101,V.Veneto-Sabotino,9,si
+101-andata,101,andata,20,41.154406,16.765121,01562104,V.Veneto-Palasciano,5,si
+101-andata,101,andata,21,41.153847,16.763191,01502101,Ten. Ranieri-Priolo,8,si
+101-andata,101,andata,21,41.154327,16.761208,01069001,Capitaneo-Ranieri,11,si
+101-andata,101,andata,23,41.156012,16.761915,01069002,Capitaneo-Speranza,12,si
+101-andata,101,andata,24,41.158128,16.762165,01069003,Capitaneo-Nazionale,6,si
+101-andata,101,andata,25,41.160206,16.758199,01378103,Napoli 11,4,si
+101-andata,101,andata,26,41.160874,16.755668,01378104,Napoli-Bonavoglia,5,si
+101-andata,101,andata,27,41.161685,16.752581,01378105,Napoli-Foggia,5,si
+101-andata,101,andata,28,41.162715,16.748728,01378106,Napoli (Chiesa),3,si
+101-andata,101,andata,29,41.163486,16.745823,01378107,Napoli-Lembo,3,si
+101-andata,101,andata,30,41.164318,16.742356,01378108,Napoli-Malta,4,si
+101-andata,101,andata,31,41.164996,16.739049,01378109,Napoli-Pansini,1,si
+101-andata,101,andata,32,41.165513,16.736483,01378110,Napoli-Caladoria,4,si
+101-andata,101,andata,33,41.166109,16.733552,01378111,Napoli 233/C,7,si
+101-andata,101,andata,34,41.167384,16.730650,01379001,P. Harris I,6,si
+101-andata,101,andata,35,41.169239,16.732191,01135C00,Colombo (Lido),17,si
+101-ritorno,101,ritorno,1,41.169238,16.732221,01135C00,Colombo (Lido),15,si
+101-ritorno,101,ritorno,2,41.167479,16.730686,01379102,P. Harris II,4,si
+101-ritorno,101,ritorno,3,41.166111,16.733509,01378111,Napoli 233/C,9,si
+101-ritorno,101,ritorno,4,41.165511,16.736501,01378110,Napoli-Caladoria,4,si
+101-ritorno,101,ritorno,5,41.165019,16.738930,01378003,Napoli-Disfida,6,si
+101-ritorno,101,ritorno,6,41.164153,16.743152,01378004,Napoli-D'Azeglio,7,si
+101-ritorno,101,ritorno,7,41.163525,16.745678,01378005,Napoli-Lembo,4,si
+101-ritorno,101,ritorno,8,41.162878,16.748108,01378006,Napoli-Mossa,4,si
+101-ritorno,101,ritorno,9,41.161664,16.752693,01378007,Napoli-Roma,3,si
+101-ritorno,101,ritorno,10,41.160774,16.756025,01378008,Napoli-Bonavoglia,9,si
+101-ritorno,101,ritorno,11,41.160188,16.758229,01378103,Napoli 11,5,si
+101-ritorno,101,ritorno,13,41.155930,16.765805,01562101,V.Veneto-Sabotino,8,si
+101-ritorno,101,ritorno,14,41.154508,16.765166,01562102,V.Veneto-Palasciano,7,si
+101-ritorno,101,ritorno,14,41.153460,16.765561,01226001,Diaz-Renna,8,si
+101-ritorno,101,ritorno,15,41.153123,16.767487,01226002,Diaz-Duca D'Aosta,4,si
+101-ritorno,101,ritorno,15,41.153624,16.768028,01142001,Duca D'Aosta-Guelfi,7,si
+101-ritorno,101,ritorno,16,41.155205,16.768591,01142002,Duca D'Aosta-Capita.,8,si
+101-ritorno,101,ritorno,17,41.155171,16.769935,01384002,Nazionale(ParkHotel),8,si
+101-ritorno,101,ritorno,19,41.153043,16.773934,01384107,Nazionale (ponte) II,9,si
+101-ritorno,101,ritorno,20,41.151964,16.776237,01384101,Nazionale (IPSIA) I,8,si
+101-ritorno,101,ritorno,21,41.145995,16.792220,01378010,Napoli C dir. Bari,4,si
+101-ritorno,101,ritorno,22,41.142868,16.799441,01378011,Napoli B dir. Bari,5,si
+101-ritorno,101,ritorno,23,41.140320,16.803127,01378016,Napoli A dir. Bari,15,si
+101-ritorno,101,ritorno,24,41.134862,16.816646,08478001,S.Girolamo-Fallacara,216,no
+101-ritorno,101,ritorno,25,41.135647,16.813804,08478004,S. Girolamo-C.Nicola,172,no
+101-ritorno,101,ritorno,25,41.137216,16.814324,08478004,S. Girolamo-C.Nicola,8,si
+101-ritorno,101,ritorno,27,41.136839,16.816578,08478001,S.Girolamo-Fallacara,5,si
+101-ritorno,101,ritorno,28,41.136372,16.819541,08478002,S.Girolamo-Costa,4,si
+101-ritorno,101,ritorno,29,41.135906,16.822644,08478003,S.Girolamo-Corrado,8,si
+101-ritorno,101,ritorno,30,41.135536,16.825495,08546001,S.Girolamo-Cilea,6,si
+101-ritorno,101,ritorno,31,41.135248,16.829024,08546003,Lido Trampolino,7,si
+101-ritorno,101,ritorno,32,41.134905,16.831441,08546004,V.Westerhout(Pineta),6,si
+101-ritorno,101,ritorno,33,41.136051,16.834818,08276001,Giordano-Verdi,10,si
+101-ritorno,101,ritorno,34,41.137720,16.838009,08276002,Pinto (Fiera),10,si
+101-ritorno,101,ritorno,35,41.137672,16.839822,08003002,Adriatico-Starita,109,no
+101-ritorno,101,ritorno,36,41.132878,16.837495,08229C00,Piscine Comunali,59,no
+102-andata,102,andata,1,41.133009,16.837520,08229C00,Piscine Comunali,44,no
+102-andata,102,andata,2,41.130201,16.837795,08229101,Maratona-Mascagni,7,si
+102-andata,102,andata,3,41.128980,16.835191,08378106,Napoli-Ligonzo,8,si
+102-andata,102,andata,4,41.129824,16.832446,08378107,Napoli (casa riposo),7,si
+102-andata,102,andata,5,41.131796,16.826261,08378111,Napoli-Casavola,6,si
+102-andata,102,andata,6,41.132616,16.823590,08378108,Napoli-Corrado,7,si
+102-andata,102,andata,7,41.133719,16.819969,08378109,Napoli-Costa,8,si
+102-andata,102,andata,9,41.146605,16.742740,01515104,Torricella-Pasquale,8,si
+102-andata,102,andata,10,41.145787,16.741322,01455101,Vito Rosa-Castelluc.,7,si
+102-andata,102,andata,10,41.144935,16.739863,01455102,V.Rosa-Pisicchio,9,si
+102-andata,102,andata,11,41.145253,16.737595,01310101,Vito Rosa (materna),9,si
+102-andata,102,andata,12,41.146697,16.737151,01250101,Felicità (Mercato),49,no
+102-andata,102,andata,13,41.148591,16.737075,01310C00,Lealtà,8,si
+102-andata,102,andata,14,41.150940,16.736809,01310102,Lealtà-Ancona,6,si
+102-andata,102,andata,14,41.151036,16.737545,01310002,Lealtà-Ancona,56,no
+102-andata,102,andata,14,41.151524,16.738415,01011103,Ancona-Iqbal Masih,10,si
+102-andata,102,andata,16,41.155314,16.740456,01387102,N. Green II,26,si
+102-andata,102,andata,16,41.156885,16.741558,01387101,N. Green IV,8,si
+102-andata,102,andata,18,41.158898,16.740191,01096002,strada Catino 22,8,si
+102-andata,102,andata,20,41.160173,16.739078,01189101,Narcisi-Caravella,6,si
+102-andata,102,andata,20,41.159092,16.737478,01087003,Caravella-Azalee,6,si
+102-andata,102,andata,21,41.167409,16.730655,01379101,P. Harris II,5,si
+102-andata,102,andata,21,41.169245,16.732190,01135C00,Colombo (Lido),18,si
+102-ritorno,102,ritorno,1,41.169225,16.732224,01135C00,Colombo (Lido),14,si
+102-ritorno,102,ritorno,2,41.167428,16.730651,01379101,P. Harris II,4,si
+102-ritorno,102,ritorno,3,41.152092,16.734288,01096003,str.Catino (Stadio),5,si
+102-ritorno,102,ritorno,4,41.159589,16.737447,01087101,Caravella-Mimose,9,si
+102-ritorno,102,ritorno,4,41.159690,16.738240,01087101,Caravella-Mimose,76,no
+102-ritorno,102,ritorno,4,41.160175,16.739120,01189101,Narcisi-Caravella,6,si
+102-ritorno,102,ritorno,7,41.158900,16.740369,01096101,str. Catino-Azalee,8,si
+102-ritorno,102,ritorno,7,41.157717,16.739696,01387001,N. Green I,6,si
+102-ritorno,102,ritorno,8,41.156372,16.740395,01387002,N. Green III,6,si
+102-ritorno,102,ritorno,9,41.154387,16.740176,01387003,N. Green V,22,si
+102-ritorno,102,ritorno,11,41.151625,16.738696,01011101,Ancona-Green,7,si
+102-ritorno,102,ritorno,11,41.150932,16.736807,01310102,Lealtà-Ancona,5,si
+102-ritorno,102,ritorno,12,41.148593,16.737078,01310C00,Lealtà,7,si
+102-ritorno,102,ritorno,15,41.146915,16.742338,01515104,Torricella-Pasquale,50,no
+102-ritorno,102,ritorno,15,41.146460,16.741851,01515104,Torricella-Pasquale,84,no
+102-ritorno,102,ritorno,16,41.145803,16.741394,01455101,Vito Rosa-Castelluc.,11,si
+102-ritorno,102,ritorno,16,41.144968,16.739966,01455102,V.Rosa-Pisicchio,9,si
+102-ritorno,102,ritorno,17,41.146929,16.737609,01250101,Felicità (Mercato),12,si
+102-ritorno,102,ritorno,17,41.145242,16.737643,01310101,Vito Rosa (materna),5,si
+102-ritorno,102,ritorno,18,41.133912,16.819377,08378002,Napoli (autoclub),21,si
+102-ritorno,102,ritorno,19,41.132610,16.823656,08378108,Napoli-Corrado,7,si
+102-ritorno,102,ritorno,20,41.131748,16.826508,08378010,Napoli-Casavola,16,si
+102-ritorno,102,ritorno,21,41.129861,16.832768,08378004,Napoli (casa riposo),20,si
+102-ritorno,102,ritorno,22,41.128983,16.835614,08378005,Napoli (C. Briscese),21,si
+102-ritorno,102,ritorno,23,41.130392,16.838024,08229001,Di Maratona-Mascagni,16,si
+102-ritorno,102,ritorno,24,41.133136,16.837540,08229C00,Piscine Comunali,30,si
+201-andata,201,andata,1,41.117416,16.779559,02072C00,Ospedale S. Paolo,4,si
+201-andata,201,andata,2,41.117827,16.781470,10072002,Ospedale (S.Paolo),5,si
+201-andata,201,andata,3,41.119074,16.783445,10072001,Ospedale PS(S.Paolo),4,si
+201-andata,201,andata,4,41.120374,16.785905,02210103,Regioni-Cascella,233,no
+201-andata,201,andata,5,41.121711,16.788260,02210001,Regioni (Don Milani),8,si
+201-andata,201,andata,6,41.123006,16.793314,02210002,Regioni-Calitri,7,si
+201-andata,201,andata,7,41.124857,16.792950,02030102,Barisano-Granieri,61,no
+201-andata,201,andata,7,41.126483,16.792879,02174004,Polifunzionale PS,83,no
+201-andata,201,andata,9,41.130327,16.795334,02240110,Europa-Cacudi,15,si
+201-andata,201,andata,10,41.133848,16.786552,02240111,Europa (GdF),10,si
+201-andata,201,andata,11,41.134302,16.778060,01233101,Europa (P. Principi),106,no
+201-andata,201,andata,12,41.131969,16.774719,,,,no
+201-andata,201,andata,13,41.134229,16.765372,01251C00,Aeroporto,72,no
+201-andata,201,andata,14,41.140270,16.778605,01143002,D'Annunzio(Aeroport),8,si
+201-andata,201,andata,15,41.143973,16.778654,01143004,D'Annunzio (CPT),10,si
+201-andata,201,andata,16,41.150939,16.753287,,,,no
+201-andata,201,andata,17,41.150716,16.756081,,,,no
+201-andata,201,andata,17,41.151922,16.757724,,,,no
+201-andata,201,andata,19,41.153122,16.755748,,,,no
+201-andata,201,andata,20,41.160865,16.755676,01378104,Napoli-Bonavoglia,5,si
+201-andata,201,andata,21,41.161694,16.752595,01378105,Napoli-Foggia,4,si
+201-andata,201,andata,22,41.162725,16.748737,01378106,Napoli (Chiesa),2,si
+201-andata,201,andata,23,41.163494,16.745830,01378107,Napoli-Lembo,2,si
+201-andata,201,andata,24,41.164308,16.742395,01378108,Napoli-Malta,4,si
+201-andata,201,andata,25,41.164988,16.739057,01378109,Napoli-Pansini,1,si
+201-andata,201,andata,26,41.165505,16.736491,01378110,Napoli-Caladoria,5,si
+201-andata,201,andata,27,41.166102,16.733555,01378111,Napoli 233/C,8,si
+201-andata,201,andata,28,41.167414,16.730662,01379002,P. Harris I,5,si
+201-andata,201,andata,29,41.169250,16.732199,01135C00,Colombo (Lido),17,si
+201-ritorno,201,ritorno,1,41.169249,16.732199,01135C00,Colombo (Lido),17,si
+201-ritorno,201,ritorno,2,41.167433,16.730660,01379101,P. Harris II,4,si
+201-ritorno,201,ritorno,3,41.166120,16.733511,01378111,Napoli 233/C,8,si
+201-ritorno,201,ritorno,4,41.165504,16.736491,01378110,Napoli-Caladoria,5,si
+201-ritorno,201,ritorno,5,41.165010,16.738926,01378003,Napoli-Disfida,5,si
+201-ritorno,201,ritorno,6,41.164144,16.743147,01378004,Napoli-D'Azeglio,5,si
+201-ritorno,201,ritorno,7,41.163531,16.745679,01378005,Napoli-Lembo,5,si
+201-ritorno,201,ritorno,8,41.162887,16.748110,01378006,Napoli-Mossa,5,si
+201-ritorno,201,ritorno,9,41.161656,16.752688,01378007,Napoli-Roma,2,si
+201-ritorno,201,ritorno,10,41.160783,16.756026,01378008,Napoli-Bonavoglia,10,si
+201-ritorno,201,ritorno,11,41.150940,16.753286,,,,no
+201-ritorno,201,ritorno,12,41.150716,16.756081,,,,no
+201-ritorno,201,ritorno,12,41.151922,16.757724,,,,no
+201-ritorno,201,ritorno,14,41.153123,16.755747,,,,no
+201-ritorno,201,ritorno,15,41.143975,16.778552,01143106,D'Annunzio (CPT),6,si
+201-ritorno,201,ritorno,16,41.140694,16.778615,01143102,D'Annunzio(Aeroport),7,si
+201-ritorno,201,ritorno,17,41.134230,16.765372,01251C00,Aeroporto,72,no
+201-ritorno,201,ritorno,18,41.131971,16.774717,,,,no
+201-ritorno,201,ritorno,19,41.134205,16.777927,01233101,Europa (P. Principi),111,no
+201-ritorno,201,ritorno,20,41.133817,16.786140,02240001,Europa (GdF),9,si
+201-ritorno,201,ritorno,21,41.130388,16.795289,02240110,Europa-Cacudi,16,si
+201-ritorno,201,ritorno,22,41.126380,16.791800,02174004,Polifunzionale PS,8,si
+201-ritorno,201,ritorno,23,41.125192,16.792403,02030102,Barisano-Granieri,12,si
+201-ritorno,201,ritorno,25,41.122943,16.792554,02210102,Regioni-Fiore,6,si
+201-ritorno,201,ritorno,25,41.122473,16.790927,02174102,De Ribera-Regioni,3,si
+201-ritorno,201,ritorno,27,41.121737,16.787982,02210103,Regioni-Cascella,6,si
+201-ritorno,201,ritorno,27,41.120945,16.785754,02210103,Regioni-Cascella,207,no
+201-ritorno,201,ritorno,29,41.118908,16.783162,02072101,Ospedale PS(S.Paolo),7,si
+201-ritorno,201,ritorno,30,41.117604,16.781110,03072102,Ospedale (S.Paolo),12,si
+201-ritorno,201,ritorno,30,41.117426,16.779551,02072C00,Ospedale S. Paolo,4,si
+202-andata,202,andata,1,41.124079,16.777821,02145C00,Dalfino (S.Paolo),7,si
+202-andata,202,andata,2,41.124688,16.779658,02458001,Rotondo-Cardinale,7,si
+202-andata,202,andata,2,41.125561,16.780508,02516106,Arturo Bianco,10,si
+202-andata,202,andata,3,41.125686,16.781216,02516001,Troccoli 12D,6,si
+202-andata,202,andata,4,41.127255,16.780610,02516108,Troccoli 14A,9,si
+202-andata,202,andata,6,41.124797,16.782722,02516004,Troccoli 6F fronte,7,si
+202-andata,202,andata,7,41.126417,16.783207,02516005,Troccoli 6,6,si
+202-andata,202,andata,7,41.127212,16.783132,02048104,Massa-Troccoli,11,si
+202-andata,202,andata,8,41.127919,16.782768,02048104,Massa-Troccoli,85,no
+202-andata,202,andata,10,41.129694,16.784543,02234004,Don Gnocchi III,101,no
+202-andata,202,andata,11,41.130868,16.786572,02234003,Don Gnocchi II,10,si
+202-andata,202,andata,11,41.131018,16.787142,02234003,Don Gnocchi II,51,no
+202-andata,202,andata,12,41.130634,16.787877,02234002,Don Gnocchi I,4,si
+202-andata,202,andata,13,41.128458,16.789493,02057103,Cacudi-Castelluccio,144,no
+202-andata,202,andata,14,41.128710,16.787018,02048003,Massa (Parco Verde),31,no
+202-andata,202,andata,16,41.127140,16.786782,02141101,D'Alesio II,11,si
+202-andata,202,andata,16,41.126308,16.786575,02057004,Cacudi-D'Alesio,8,si
+202-andata,202,andata,17,41.125345,16.787613,02057005,Cacudi (farmacia),93,no
+202-andata,202,andata,18,41.126498,16.792869,02174004,Polifunzionale PS,82,no
+202-andata,202,andata,19,41.128313,16.797861,02512001,Tramonte (Perotti),3,si
+202-andata,202,andata,20,41.129029,16.801661,02103101,Ciusa-Ricchioni,111,no
+202-andata,202,andata,21,41.127913,16.799167,02512001,Tramonte (Perotti),116,no
+202-andata,202,andata,23,41.126266,16.798799,02408103,Mazzoni-Candura,50,no
+202-andata,202,andata,23,41.125129,16.798386,02240108,Europa-Mazzoni,7,si
+202-andata,202,andata,24,41.122913,16.801834,02240005,Europa-Sicilia,4,si
+202-andata,202,andata,25,41.123200,16.804001,02240006,Europa-Mirizzi,11,si
+202-andata,202,andata,26,41.123586,16.811455,02240007,Europa-Tesoro,9,si
+202-andata,202,andata,27,41.124122,16.826780,02240008,Europa (Lamasinata),7,si
+202-andata,202,andata,28,41.124209,16.829990,02240009,Europa-Torre deiCani,10,si
+202-andata,202,andata,29,41.122637,16.834610,02240010,Europa-Ascianghi,12,si
+202-andata,202,andata,30,41.118547,16.839477,02240011,Europa-Buozzi,19,si
+202-andata,202,andata,31,41.118282,16.841968,02024007,Buozzi (ANAS),6,si
+202-andata,202,andata,32,41.121162,16.849668,08129001,Crispi-Pagano,5,si
+202-andata,202,andata,33,41.122419,16.852992,08129002,Crispi-De Bernardis,6,si
+202-andata,202,andata,34,41.123254,16.855213,08129003,Crispi (tribunale),5,si
+202-andata,202,andata,35,41.124673,16.858965,08129004,Crispi-Ravanas,7,si
+202-andata,202,andata,35,41.125244,16.860454,08129005,Crispi-Garibaldi,8,si
+202-andata,202,andata,36,41.125607,16.860812,08129005,Crispi-Garibaldi,53,no
+202-andata,202,andata,37,41.125930,16.862880,08267001,Garibaldi-V.Emanuele,57,no
+202-ritorno,202,ritorno,2,41.125590,16.860812,08129005,Crispi-Garibaldi,52,no
+202-ritorno,202,ritorno,2,41.125072,16.859995,08129101,Crispi-Trevisani,5,si
+202-ritorno,202,ritorno,3,41.124413,16.858282,08129102,Crispi-Ravanas,7,si
+202-ritorno,202,ritorno,4,41.123214,16.855081,08129103,Crispi (tribunale),4,si
+202-ritorno,202,ritorno,5,41.121722,16.851145,08129104,Crispi - B. Regina,8,si
+202-ritorno,202,ritorno,6,41.120916,16.849005,08129105,Crispi (ponte),8,si
+202-ritorno,202,ritorno,7,41.118182,16.841667,02024101,Buozzi (ANAS),7,si
+202-ritorno,202,ritorno,8,41.118231,16.839649,02240101,Europa-Buozzi,17,si
+202-ritorno,202,ritorno,9,41.122821,16.834329,02240102,Europa-Ascianghi,8,si
+202-ritorno,202,ritorno,10,41.124204,16.829817,02240103,Europa-Sopramarzo,5,si
+202-ritorno,202,ritorno,11,41.124141,16.826124,02240104,Europa (Lamasinata),16,si
+202-ritorno,202,ritorno,12,41.123606,16.811585,02240105,Europa-Tesoro,4,si
+202-ritorno,202,ritorno,13,41.123150,16.803705,02240106,Europa (ex Pirelli),10,si
+202-ritorno,202,ritorno,14,41.122909,16.801681,02240107,Giudice di Pace,3,si
+202-ritorno,202,ritorno,15,41.125107,16.798387,02240004,Europa-Mazzoni,7,si
+202-ritorno,202,ritorno,16,41.126335,16.800762,02408102,Mazzoni-Leotta,5,si
+202-ritorno,202,ritorno,17,41.128249,16.800330,02103101,Ciusa-Ricchioni,146,no
+202-ritorno,202,ritorno,17,41.129173,16.800739,02319101,Lonero-Tramonte,101,no
+202-ritorno,202,ritorno,19,41.128307,16.797841,02512001,Tramonte (Perotti),4,si
+202-ritorno,202,ritorno,20,41.126394,16.791803,02174004,Polifunzionale PS,8,si
+202-ritorno,202,ritorno,21,41.127253,16.789894,02057103,Cacudi-Castelluccio,49,no
+202-ritorno,202,ritorno,22,41.128532,16.787104,02048003,Massa (Parco Verde),10,si
+202-ritorno,202,ritorno,22,41.127149,16.786783,02141101,D'Alesio II,12,si
+202-ritorno,202,ritorno,24,41.128449,16.789482,02057103,Cacudi-Castelluccio,143,no
+202-ritorno,202,ritorno,25,41.130627,16.787872,02234002,Don Gnocchi I,5,si
+202-ritorno,202,ritorno,26,41.130859,16.786562,02234003,Don Gnocchi II,11,si
+202-ritorno,202,ritorno,27,41.129686,16.784533,02234004,Don Gnocchi III,102,no
+202-ritorno,202,ritorno,29,41.128163,16.782433,02048105,Massa (Mercato),63,no
+202-ritorno,202,ritorno,29,41.126969,16.782372,02048104,Massa-Troccoli,81,no
+202-ritorno,202,ritorno,30,41.126404,16.783202,02516005,Troccoli 6,6,si
+202-ritorno,202,ritorno,31,41.124793,16.782716,02516004,Troccoli 6F fronte,7,si
+202-ritorno,202,ritorno,32,41.125684,16.781213,02516001,Troccoli 12D,5,si
+202-ritorno,202,ritorno,33,41.127251,16.780598,02516108,Troccoli 14A,9,si
+202-ritorno,202,ritorno,35,41.125560,16.780499,02516106,Arturo Bianco,10,si
+202-ritorno,202,ritorno,36,41.124687,16.779662,02458001,Rotondo-Cardinale,7,si
+202-ritorno,202,ritorno,36,41.124091,16.777810,02145C00,Dalfino (S.Paolo),9,si
+203-andata,203,andata,1,41.117423,16.779541,02072C00,Ospedale S. Paolo,3,si
+203-andata,203,andata,2,41.117830,16.781470,10072002,Ospedale (S.Paolo),5,si
+203-andata,203,andata,3,41.119081,16.783441,10072001,Ospedale PS(S.Paolo),4,si
+203-andata,203,andata,4,41.121709,16.788231,02210001,Regioni (Don Milani),9,si
+203-andata,203,andata,5,41.120689,16.789611,02549101,Veneto-Lombardia,6,si
+203-andata,203,andata,6,41.119449,16.791804,03309001,Lazio-Toscana,80,no
+203-andata,203,andata,6,41.119424,16.792188,03309001,Lazio-Toscana,48,no
+203-andata,203,andata,6,41.119419,16.792731,03309001,Lazio-Toscana,9,si
+203-andata,203,andata,8,41.119711,16.795984,02309002,Lazio-Puglia,9,si
+203-andata,203,andata,9,41.120681,16.798329,02453001,Romita-Sicilia,5,si
+203-andata,203,andata,10,41.123045,16.798821,02210003,Regioni-Europa,6,si
+203-andata,203,andata,11,41.122908,16.801822,02240005,Europa-Sicilia,4,si
+203-andata,203,andata,12,41.123193,16.803989,02240006,Europa-Mirizzi,11,si
+203-andata,203,andata,13,41.123594,16.811444,02240007,Europa-Tesoro,10,si
+203-andata,203,andata,14,41.124117,16.826771,02240008,Europa (Lamasinata),7,si
+203-andata,203,andata,15,41.124203,16.829981,02240009,Europa-Torre deiCani,9,si
+203-andata,203,andata,16,41.122635,16.834609,02240010,Europa-Ascianghi,12,si
+203-andata,203,andata,17,41.118552,16.839482,02240011,Europa-Buozzi,20,si
+203-andata,203,andata,18,41.118284,16.841956,02024007,Buozzi (ANAS),6,si
+203-andata,203,andata,19,41.121152,16.849661,08129001,Crispi-Pagano,5,si
+203-andata,203,andata,20,41.122421,16.852986,08129002,Crispi-De Bernardis,6,si
+203-andata,203,andata,21,41.123260,16.855207,08129003,Crispi (tribunale),5,si
+203-andata,203,andata,22,41.124679,16.858959,08129004,Crispi-Ravanas,7,si
+203-andata,203,andata,22,41.125235,16.860448,08129005,Crispi-Garibaldi,7,si
+203-andata,203,andata,23,41.125601,16.860817,08129005,Crispi-Garibaldi,53,no
+203-andata,203,andata,24,41.125920,16.862885,08267001,Garibaldi-V.Emanuele,56,no
+203-ritorno,203,ritorno,2,41.125074,16.860000,08129101,Crispi-Trevisani,5,si
+203-ritorno,203,ritorno,2,41.125590,16.860812,08129005,Crispi-Garibaldi,52,no
+203-ritorno,203,ritorno,3,41.124415,16.858287,08129102,Crispi-Ravanas,7,si
+203-ritorno,203,ritorno,4,41.123216,16.855086,08129103,Crispi (tribunale),4,si
+203-ritorno,203,ritorno,5,41.121726,16.851156,08129104,Crispi - B. Regina,8,si
+203-ritorno,203,ritorno,6,41.120919,16.849011,08129105,Crispi (ponte),8,si
+203-ritorno,203,ritorno,7,41.118184,16.841672,02024101,Buozzi (ANAS),7,si
+203-ritorno,203,ritorno,8,41.118227,16.839651,02240101,Europa-Buozzi,17,si
+203-ritorno,203,ritorno,9,41.122818,16.834334,02240102,Europa-Ascianghi,8,si
+203-ritorno,203,ritorno,10,41.124204,16.829823,02240103,Europa-Sopramarzo,5,si
+203-ritorno,203,ritorno,11,41.124141,16.826130,02240104,Europa (Lamasinata),16,si
+203-ritorno,203,ritorno,12,41.123607,16.811591,02240105,Europa-Tesoro,4,si
+203-ritorno,203,ritorno,13,41.123151,16.803711,02240106,Europa (ex Pirelli),10,si
+203-ritorno,203,ritorno,14,41.122909,16.801687,02240107,Giudice di Pace,3,si
+203-ritorno,203,ritorno,15,41.123150,16.798003,02210101,Regioni-Miglionico,6,si
+203-ritorno,203,ritorno,15,41.123150,16.798003,02210101,Regioni-Miglionico,6,si
+203-ritorno,203,ritorno,18,41.121373,16.797124,02437101,Puglia-Molise,4,si
+203-ritorno,203,ritorno,18,41.119971,16.795864,02453101,Romita (chiesa),4,si
+203-ritorno,203,ritorno,19,41.119439,16.793383,03309001,Lazio-Toscana,54,no
+203-ritorno,203,ritorno,20,41.119601,16.790791,02549102,Veneto-Alessandria,8,si
+203-ritorno,203,ritorno,21,41.121105,16.789622,02549001,Veneto-Verona,5,si
+203-ritorno,203,ritorno,22,41.121733,16.787980,02210103,Regioni-Cascella,6,si
+203-ritorno,203,ritorno,23,41.118905,16.783159,02072101,Ospedale PS(S.Paolo),7,si
+203-ritorno,203,ritorno,25,41.117595,16.781106,03072102,Ospedale (S.Paolo),13,si
+203-ritorno,203,ritorno,25,41.117427,16.779538,02072C00,Ospedale S. Paolo,3,si
+301-circolare,301,circolare,1,41.116835,16.866729,03075003,Capruzzi (portici),3,si
+301-circolare,301,circolare,1,41.116875,16.867275,03075C03,Capruzzi (Cap.),38,no
+301-circolare,301,circolare,1,41.116922,16.867921,03075C03,Capruzzi (Cap.),93,no
+301-circolare,301,circolare,3,41.116679,16.864083,03075102,Capruzzi-Ennio,4,si
+301-circolare,301,circolare,4,41.116484,16.861052,03075004,Capruzzi-Albanese,75,no
+301-circolare,301,circolare,5,41.116293,16.857780,03101102,Conservatorio,7,si
+301-circolare,301,circolare,6,41.116958,16.853402,03101101,Cifarelli-Colapietro,10,si
+301-circolare,301,circolare,7,41.114743,16.850739,03417105,Pasteur-Sangiorgi,201,no
+301-circolare,301,circolare,8,41.108666,16.842378,,,,no
+301-circolare,301,circolare,9,41.100761,16.834012,03479103,Aulisio 17,6,si
+301-circolare,301,circolare,9,41.102120,16.834134,03479104,Aulisio 61,2,si
+301-circolare,301,circolare,11,41.098738,16.829081,03094C00,S.Caterina cap.,7,si
+301-circolare,301,circolare,11,41.098816,16.829638,03094C00,S.Caterina cap.,52,no
+301-circolare,301,circolare,11,41.098916,16.830315,03094004,S.Caterina I,7,si
+301-circolare,301,circolare,12,41.098907,16.830337,03094004,S.Caterina I,7,si
+301-circolare,301,circolare,13,41.097365,16.832492,03331002,Unieuro,5,si
+301-circolare,301,circolare,14,41.096614,16.835250,03331003,Poltronesofà,7,si
+301-circolare,301,circolare,15,41.099568,16.837509,03479101,Sassanelli I,10,si
+301-circolare,301,circolare,16,41.101206,16.835235,03479102,Sassanelli II,10,si
+301-circolare,301,circolare,17,41.108598,16.842283,,,,no
+301-circolare,301,circolare,18,41.114607,16.850955,03417105,Pasteur-Sangiorgi,178,no
+301-circolare,301,circolare,19,41.116936,16.853466,03101101,Cifarelli-Colapietro,8,si
+301-circolare,301,circolare,20,41.116293,16.857822,03101102,Conservatorio,7,si
+301-circolare,301,circolare,21,41.116546,16.861958,03075004,Capruzzi-Albanese,6,si
+301-circolare,301,circolare,22,41.116835,16.866727,03075003,Capruzzi (portici),3,si
+302-circolare,302,circolare,1,41.116826,16.866738,03075003,Capruzzi (portici),2,si
+302-circolare,302,circolare,3,41.115861,16.868732,03285C00,Petroni 19B,7,si
+302-circolare,302,circolare,3,41.114215,16.867997,03314101,Lembo-Petroni,84,no
+302-circolare,302,circolare,4,41.112648,16.865018,03484101,S. l'Africano 207,138,no
+302-circolare,302,circolare,5,41.110688,16.861875,03393002,Flacco-Zuccaro,10,si
+302-circolare,302,circolare,7,41.108753,16.860183,03393102,Flacco-Storelli,9,si
+302-circolare,302,circolare,7,41.107334,16.859647,03124101,Cotugno-Flacco,7,si
+302-circolare,302,circolare,8,41.108679,16.856501,03124104,Polipark,7,si
+302-circolare,302,circolare,10,41.107607,16.852574,03124103,Cotugno-Mazzitelli,8,si
+302-circolare,302,circolare,10,41.106393,16.850927,03270101,Bellomo-M. Losacco,6,si
+302-circolare,302,circolare,11,41.101146,16.847707,03270103,Bellomo (chiesa),11,si
+302-circolare,302,circolare,12,41.099403,16.845252,03270104,Bitritto-Partipilo,9,si
+302-circolare,302,circolare,13,41.090052,16.827856,03462001,Baridomani,12,si
+302-circolare,302,circolare,14,41.079788,16.833262,04034C00,Parco Adria,0,si
+302-circolare,302,circolare,15,41.076645,16.831492,04034102,Compl.Ovest-Bitritto,11,si
+302-circolare,302,circolare,16,41.074184,16.830441,04038001,Compl. Est-Bitritto,257,no
+302-circolare,302,circolare,17,41.076226,16.831725,04038001,Compl. Est-Bitritto,9,si
+302-circolare,302,circolare,18,41.086916,16.840585,04462101,Stadio S. Nicola,20,si
+302-circolare,302,circolare,19,41.089658,16.845250,04066001,Canestrelle,18,si
+302-circolare,302,circolare,20,41.092990,16.846940,03507001,Torre Tresca I,11,si
+302-circolare,302,circolare,21,41.095584,16.847861,03507002,Torre Tresca II,9,si
+302-circolare,302,circolare,22,41.097964,16.848101,03507003,Torre Tresca III,15,si
+302-circolare,302,circolare,23,41.101212,16.848900,03507004,Torre Tresca IV,8,si
+302-circolare,302,circolare,24,41.106450,16.850982,03270101,Bellomo-M. Losacco,5,si
+302-circolare,302,circolare,25,41.107779,16.855041,03124104,Polipark,165,no
+302-circolare,302,circolare,26,41.107548,16.857505,03124102,Cotugno 15,6,si
+302-circolare,302,circolare,27,41.107455,16.860074,03124101,Cotugno-Flacco,32,no
+302-circolare,302,circolare,27,41.108219,16.860070,03393001,Flacco-De Ferraris,12,si
+302-circolare,302,circolare,29,41.110686,16.861865,03393002,Flacco-Zuccaro,11,si
+302-circolare,302,circolare,30,41.113128,16.863374,03471001,Salandra I,10,si
+302-circolare,302,circolare,31,41.115038,16.864182,03471002,Salandra II,9,si
+302-circolare,302,circolare,32,41.116838,16.866736,03075003,Capruzzi (portici),3,si
+401-andata,401,andata,2,41.125558,16.860820,08129005,Crispi-Garibaldi,49,no
+401-andata,401,andata,3,41.125068,16.859974,08129101,Crispi-Trevisani,6,si
+401-andata,401,andata,3,41.124409,16.858266,08129102,Crispi-Ravanas,7,si
+401-andata,401,andata,4,41.124025,16.856222,08156001,Cristoforis-Crispi,7,si
+401-andata,401,andata,4,41.125037,16.856151,08156002,Cristoforis-Mazzini,8,si
+401-andata,401,andata,6,41.125218,16.853902,08354101,Mazzini-Bottego,7,si
+401-andata,401,andata,7,41.125107,16.851283,08192002,Carboneria-Regina,7,si
+401-andata,401,andata,8,41.125129,16.848407,08504001,Fiore-Carboneria,103,no
+401-andata,401,andata,9,41.098087,16.854256,03328101,Matarrese-Caccuri,8,si
+401-andata,401,andata,10,41.096410,16.854393,03328102,Fac. Economia,9,si
+401-andata,401,andata,11,41.093419,16.854887,03321001,Lucarelli-Rosalba,8,si
+401-andata,401,andata,12,41.093128,16.859988,03321002,Lucarelli (farmacia),5,si
+401-andata,401,andata,13,41.093085,16.862683,03321003,Lucarelli-Laurentis,12,si
+401-andata,401,andata,15,41.090390,16.865906,03285112,Petroni (chiesa),13,si
+401-andata,401,andata,15,41.088679,16.865575,04285101,Petroni-dalla Chiesa,10,si
+401-andata,401,andata,16,41.085787,16.865224,04285102,Petroni 129A,16,si
+401-andata,401,andata,17,41.080826,16.863323,04513101,Liuzzi-Livatino,11,si
+401-andata,401,andata,19,41.078612,16.862207,04513109,Liuzzi 135,15,si
+401-andata,401,andata,19,41.077303,16.862390,04220001,Di Venere (ospedale),7,si
+401-andata,401,andata,20,41.075997,16.864633,04540101,Vaccarella(ospedale),7,si
+401-andata,401,andata,21,41.073390,16.863867,04540102,Vaccarella-Marchite.,120,no
+401-ritorno,401,ritorno,2,41.073331,16.863854,04540102,Vaccarella-Marchite.,113,no
+401-ritorno,401,ritorno,2,41.072269,16.863607,04540102,Vaccarella-Marchite.,8,si
+401-ritorno,401,ritorno,3,41.072707,16.861561,04513006,Liuzzi-Di Cillo,8,si
+401-ritorno,401,ritorno,4,41.076527,16.861360,04513007,Liuzzi (ospedale),8,si
+401-ritorno,401,ritorno,5,41.078606,16.862192,04513109,Liuzzi 135,14,si
+401-ritorno,401,ritorno,6,41.081494,16.863704,04513008,Liuzzi (CC),11,si
+401-ritorno,401,ritorno,7,41.085341,16.865191,04285001,Petroni 132H,12,si
+401-ritorno,401,ritorno,8,41.087431,16.865338,04285002,Petroni (clinica),10,si
+401-ritorno,401,ritorno,9,41.090143,16.865879,03285001,Don Guanella fronte,13,si
+401-ritorno,401,ritorno,10,41.093183,16.862127,03321102,Lucarelli-Guanella,10,si
+401-ritorno,401,ritorno,11,41.093218,16.860011,03321103,Lucarelli (portici),5,si
+401-ritorno,401,ritorno,12,41.093509,16.854924,03321001,Lucarelli-Rosalba,18,si
+401-ritorno,401,ritorno,13,41.095319,16.854782,03051002,Rosalba-dell'Andro,10,si
+401-ritorno,401,ritorno,14,41.097440,16.855512,03051003,Rosalba-D'Aquino,10,si
+401-ritorno,401,ritorno,15,41.099486,16.855355,03326001,M.T. di Calcutta,172,no
+401-ritorno,401,ritorno,16,41.125136,16.848322,08504001,Fiore-Carboneria,99,no
+401-ritorno,401,ritorno,17,41.125108,16.851257,08192002,Carboneria-Regina,7,si
+401-ritorno,401,ritorno,18,41.125230,16.854240,08354001,Mazzini 136D,6,si
+401-ritorno,401,ritorno,18,41.125260,16.854856,08354001,Mazzini 136D,52,no
+401-ritorno,401,ritorno,18,41.125285,16.855605,08354002,Bianchi Dottula,6,si
+401-ritorno,401,ritorno,20,41.123909,16.856230,08156101,Cristoforis-Crispi,9,si
+401-ritorno,401,ritorno,21,41.124667,16.858932,08129004,Crispi-Ravanas,8,si
+401-ritorno,401,ritorno,21,41.124729,16.859632,08129101,Crispi-Trevisani,52,no
+401-ritorno,401,ritorno,21,41.125234,16.860430,08129005,Crispi-Garibaldi,8,si
+401-ritorno,401,ritorno,22,41.125601,16.860799,08129005,Crispi-Garibaldi,52,no
+401-ritorno,401,ritorno,24,41.125874,16.862876,08267001,Garibaldi-V.Emanuele,51,no
+402-circolare,402,circolare,1,41.100793,16.875000,06235002,Einaudi (poste),71,no
+402-circolare,402,circolare,2,41.100604,16.872575,06235105,Einaudi-De Gasperi,7,si
+402-circolare,402,circolare,3,41.101971,16.871555,06162008,De Gasperi 274,11,si
+402-circolare,402,circolare,3,41.103593,16.871661,06162009,De Gasperi 270,8,si
+402-circolare,402,circolare,4,41.105378,16.871652,06162010,De Gasperi 248,11,si
+402-circolare,402,circolare,7,41.107215,16.868437,03279102,Tridente,18,si
+402-circolare,402,circolare,7,41.106248,16.867662,03285105,Petroni (mercato),10,si
+402-circolare,402,circolare,8,41.103758,16.867129,03285106,Petroni-Urbano VI,11,si
+402-circolare,402,circolare,10,41.101447,16.867192,03285107,Petroni-Kennedy,8,si
+402-circolare,402,circolare,10,41.100186,16.867330,03285005,Petroni-M.L.King,5,si
+402-circolare,402,circolare,11,41.098125,16.867460,03285109,Petroni-C. Rotto,10,si
+402-circolare,402,circolare,13,41.096017,16.867562,03285003,Petroni (Osp. Mil.),9,si
+402-circolare,402,circolare,13,41.093845,16.866579,03285111,Petroni-Pende,13,si
+402-circolare,402,circolare,15,41.090370,16.865902,03285112,Petroni (chiesa),13,si
+402-circolare,402,circolare,15,41.088661,16.865565,04285101,Petroni-dalla Chiesa,11,si
+402-circolare,402,circolare,16,41.085781,16.865228,04285102,Petroni 129A,17,si
+402-circolare,402,circolare,18,41.080810,16.863335,04513101,Liuzzi-Livatino,13,si
+402-circolare,402,circolare,19,41.078580,16.862189,04513109,Liuzzi 135,16,si
+402-circolare,402,circolare,19,41.077292,16.862388,04220001,Di Venere (ospedale),6,si
+402-circolare,402,circolare,20,41.075979,16.864627,04540101,Vaccarella(ospedale),9,si
+402-circolare,402,circolare,21,41.072263,16.863600,04540102,Vaccarella-Marchite.,8,si
+402-circolare,402,circolare,22,41.067630,16.865665,04540103,De Candia (INPS),9,si
+402-circolare,402,circolare,24,41.065681,16.865969,04483001,S.Angelo-Di Venere,7,si
+402-circolare,402,circolare,25,41.064082,16.865653,04559101,Vittorio Emanuele 41,9,si
+402-circolare,402,circolare,26,41.061530,16.866552,04550004,Veneto-Tripoli,7,si
+402-circolare,402,circolare,27,41.062883,16.866251,04550101,Veneto 29/C,7,si
+402-circolare,402,circolare,28,41.058453,16.867182,04550003,Veneto (fronte 75),10,si
+402-circolare,402,circolare,30,41.056850,16.867449,04550002,Veneto 68,5,si
+402-circolare,402,circolare,31,41.054282,16.866664,04550105,Veneto 83,12,si
+402-circolare,402,circolare,32,41.040759,16.863260,04104101,SP70-Vitt. Veneto,7,si
+402-circolare,402,circolare,33,41.041156,16.852815,04320002,SP45-Giacobelli,9,si
+402-circolare,402,circolare,34,41.042529,16.851472,04362101,Minervini 21,13,si
+402-circolare,402,circolare,35,41.043667,16.850330,04426001,Perrone (Chiesa),12,si
+402-circolare,402,circolare,36,41.046018,16.850782,04367001,Nuzzi-Zaccaria,11,si
+402-circolare,402,circolare,38,41.042369,16.847423,04132C00,Crispi (Loseto),43,no
+402-circolare,402,circolare,38,41.041358,16.847411,04132001,Crispi-Valenzano,7,si
+402-circolare,402,circolare,38,41.041275,16.847407,04132001,Crispi-Valenzano,10,si
+402-circolare,402,circolare,39,41.051313,16.855345,04513001,Liuzzi (Enel),13,si
+402-circolare,402,circolare,40,41.064959,16.861424,04513003,Liuzzi 62,11,si
+402-circolare,402,circolare,40,41.066574,16.862578,04513004,Liuzzi-San Gaspare,8,si
+402-circolare,402,circolare,42,41.067732,16.855828,04093001,Cascia 14,11,si
+402-circolare,402,circolare,42,41.069360,16.855699,04093002,Cascia-Roccaporena,13,si
+402-circolare,402,circolare,44,41.071561,16.855362,04303102,Lama del Duca 21,13,si
+402-circolare,402,circolare,45,41.073671,16.855189,04303002,Lama Del Duca 2,10,si
+402-circolare,402,circolare,45,41.074222,16.854911,04253101,Contrada Ferrigni,10,si
+402-circolare,402,circolare,46,41.075417,16.854654,04159001,De Filippo I,6,si
+402-circolare,402,circolare,46,41.075513,16.857227,04159002,De Filippo II,6,si
+402-circolare,402,circolare,47,41.073322,16.851178,,,,no
+402-circolare,402,circolare,49,41.076675,16.858050,04232001,Donadonisi-Quaranta,8,si
+402-circolare,402,circolare,51,41.078235,16.862056,04513010,Liuzzi 18,10,si
+402-circolare,402,circolare,52,41.081483,16.863709,04513008,Liuzzi (CC),11,si
+402-circolare,402,circolare,53,41.085339,16.865186,04285001,Petroni 132H,13,si
+402-circolare,402,circolare,53,41.087419,16.865336,04285002,Petroni (clinica),10,si
+402-circolare,402,circolare,55,41.090134,16.865897,03285001,Don Guanella fronte,12,si
+402-circolare,402,circolare,56,41.093293,16.866323,03285002,Petroni-Lucarelli,11,si
+402-circolare,402,circolare,57,41.096038,16.867563,03285003,Petroni (Osp. Mil.),7,si
+402-circolare,402,circolare,58,41.098370,16.867444,03285004,Petroni-C.Rotto,10,si
+402-circolare,402,circolare,58,41.100134,16.867329,03285005,Petroni-M.L.King,9,si
+402-circolare,402,circolare,59,41.101535,16.867176,03285107,Petroni-Kennedy,5,si
+402-circolare,402,circolare,61,41.103799,16.867131,03285106,Petroni-Urbano VI,7,si
+402-circolare,402,circolare,62,41.106079,16.867649,03285008,Carcere Minorile,10,si
+402-circolare,402,circolare,62,41.107075,16.868283,03279002,Giov. XXIII-Petroni,7,si
+402-circolare,402,circolare,65,41.105921,16.871699,06162101,De Gasperi (Carcere),11,si
+402-circolare,402,circolare,66,41.104091,16.871647,06162102,De Gasperi 345,14,si
+402-circolare,402,circolare,66,41.102079,16.871559,06162008,De Gasperi 274,8,si
+402-circolare,402,circolare,67,41.100534,16.872296,06235001,Einaudi - De Gasperi,8,si
+402-circolare,402,circolare,67,41.100542,16.873184,06235105,Einaudi-De Gasperi,52,no
+402-circolare,402,circolare,68,41.100570,16.874233,06235002,Einaudi (poste),8,si
+402-circolare,402,circolare,68,41.100810,16.875002,06235002,Einaudi (poste),72,no
+403-circolare,403,circolare,1,41.100800,16.874978,06235002,Einaudi (poste),70,no
+403-circolare,403,circolare,2,41.100612,16.872568,06235105,Einaudi-De Gasperi,6,si
+403-circolare,403,circolare,3,41.101972,16.871552,06162008,De Gasperi 274,11,si
+403-circolare,403,circolare,3,41.103577,16.871660,06162009,De Gasperi 270,10,si
+403-circolare,403,circolare,4,41.105370,16.871668,06162010,De Gasperi 248,11,si
+403-circolare,403,circolare,7,41.107218,16.868418,03279102,Tridente,16,si
+403-circolare,403,circolare,7,41.106238,16.867665,03285105,Petroni (mercato),11,si
+403-circolare,403,circolare,8,41.103770,16.867139,03285106,Petroni-Urbano VI,10,si
+403-circolare,403,circolare,10,41.101434,16.867176,03285107,Petroni-Kennedy,8,si
+403-circolare,403,circolare,10,41.100178,16.867325,03285005,Petroni-M.L.King,5,si
+403-circolare,403,circolare,11,41.098122,16.867480,03285109,Petroni-C. Rotto,11,si
+403-circolare,403,circolare,13,41.096024,16.867547,03285003,Petroni (Osp. Mil.),9,si
+403-circolare,403,circolare,13,41.093844,16.866580,03285111,Petroni-Pende,13,si
+403-circolare,403,circolare,15,41.090357,16.865887,03285112,Petroni (chiesa),13,si
+403-circolare,403,circolare,15,41.088662,16.865571,04285101,Petroni-dalla Chiesa,11,si
+403-circolare,403,circolare,16,41.085764,16.865227,04285102,Petroni 129A,17,si
+403-circolare,403,circolare,18,41.080798,16.863338,04513101,Liuzzi-Livatino,14,si
+403-circolare,403,circolare,18,41.078595,16.862193,04513109,Liuzzi 135,15,si
+403-circolare,403,circolare,19,41.076750,16.858072,04232001,Donadonisi-Quaranta,6,si
+403-circolare,403,circolare,21,41.073314,16.851175,,,,no
+403-circolare,403,circolare,22,41.075407,16.854602,04159001,De Filippo I,7,si
+403-circolare,403,circolare,22,41.074201,16.854719,04253002,Ferrigni-Lama Duca,9,si
+403-circolare,403,circolare,23,41.071428,16.855376,04303102,Lama del Duca 21,14,si
+403-circolare,403,circolare,25,41.069345,16.855693,04093002,Cascia-Roccaporena,15,si
+403-circolare,403,circolare,25,41.067505,16.855839,04093101,Cascia-S.Rita,7,si
+403-circolare,403,circolare,26,41.066160,16.862347,04513104,Liuzzi 95,9,si
+403-circolare,403,circolare,28,41.060986,16.860303,04513110,Liuzzi-Chiancone,11,si
+403-circolare,403,circolare,28,41.059088,16.859421,04513105,Liuzzi 111,14,si
+403-circolare,403,circolare,29,41.051064,16.855241,04513106,Liuzzi (Enel),12,si
+403-circolare,403,circolare,31,41.042358,16.847427,04132C00,Crispi (Loseto),43,no
+403-circolare,403,circolare,31,41.041340,16.847417,04132101,Crispi (scuola),7,si
+403-circolare,403,circolare,33,41.046059,16.850795,04367001,Nuzzi-Zaccaria,7,si
+403-circolare,403,circolare,34,41.045354,16.850847,04367C00,Don Nuzzi,10,si
+403-circolare,403,circolare,34,41.043872,16.850328,04426101,Perrone 11,11,si
+403-circolare,403,circolare,35,41.042696,16.851480,04362001,Minervini 4,11,si
+403-circolare,403,circolare,36,41.041165,16.852772,04320002,SP45-Giacobelli,9,si
+403-circolare,403,circolare,37,41.040688,16.863263,04104101,SP70-Vitt. Veneto,11,si
+403-circolare,403,circolare,38,41.054382,16.866711,04550105,Veneto 83,9,si
+403-circolare,403,circolare,39,41.056774,16.867442,04550002,Veneto 68,9,si
+403-circolare,403,circolare,39,41.058432,16.867179,04550003,Veneto (fronte 75),12,si
+403-circolare,403,circolare,41,41.061530,16.866539,04550004,Veneto-Tripoli,7,si
+403-circolare,403,circolare,41,41.062885,16.866242,04550101,Veneto 29/C,7,si
+403-circolare,403,circolare,42,41.064217,16.866341,04559001,Vittorio Emanuele 15,8,si
+403-circolare,403,circolare,43,41.065679,16.865960,04483001,S.Angelo-Di Venere,7,si
+403-circolare,403,circolare,45,41.067755,16.865666,04540103,De Candia (INPS),10,si
+403-circolare,403,circolare,46,41.070914,16.863906,04540002,Vaccarella 52,9,si
+403-circolare,403,circolare,47,41.072689,16.861566,04513006,Liuzzi-Di Cillo,9,si
+403-circolare,403,circolare,48,41.076519,16.861359,04513007,Liuzzi (ospedale),9,si
+403-circolare,403,circolare,48,41.078233,16.862057,04513010,Liuzzi 18,10,si
+403-circolare,403,circolare,50,41.081470,16.863695,04513008,Liuzzi (CC),13,si
+403-circolare,403,circolare,51,41.085332,16.865184,04285001,Petroni 132H,13,si
+403-circolare,403,circolare,51,41.087404,16.865336,04285002,Petroni (clinica),12,si
+403-circolare,403,circolare,52,41.090135,16.865882,03285001,Don Guanella fronte,13,si
+403-circolare,403,circolare,53,41.093272,16.866327,03285002,Petroni-Lucarelli,11,si
+403-circolare,403,circolare,54,41.096012,16.867546,03285003,Petroni (Osp. Mil.),11,si
+403-circolare,403,circolare,55,41.098377,16.867457,03285004,Petroni-C.Rotto,9,si
+403-circolare,403,circolare,55,41.100127,16.867338,03285005,Petroni-M.L.King,9,si
+403-circolare,403,circolare,56,41.101520,16.867172,03285107,Petroni-Kennedy,4,si
+403-circolare,403,circolare,58,41.103787,16.867142,03285106,Petroni-Urbano VI,9,si
+403-circolare,403,circolare,58,41.106071,16.867644,03285008,Carcere Minorile,10,si
+403-circolare,403,circolare,59,41.107074,16.868266,03279002,Giov. XXIII-Petroni,7,si
+403-circolare,403,circolare,62,41.105932,16.871698,06162101,De Gasperi (Carcere),10,si
+403-circolare,403,circolare,63,41.104091,16.871646,06162102,De Gasperi 345,14,si
+403-circolare,403,circolare,63,41.102086,16.871558,06162008,De Gasperi 274,8,si
+403-circolare,403,circolare,64,41.100539,16.872288,06235001,Einaudi - De Gasperi,9,si
+403-circolare,403,circolare,64,41.100530,16.873176,06235105,Einaudi-De Gasperi,52,no
+403-circolare,403,circolare,64,41.100578,16.874224,06235002,Einaudi (poste),9,si
+403-circolare,403,circolare,65,41.100802,16.875017,06235002,Einaudi (poste),73,no
+404-andata,404,andata,1,41.107191,16.876391,06223001,Di Vittorio I,4,si
+404-andata,404,andata,1,41.105878,16.875042,06195003,Resistenza (park),7,si
+404-andata,404,andata,3,41.104176,16.878992,06249101,Fanelli - Jacini,9,si
+404-andata,404,andata,4,41.101937,16.879502,06249102,Fanelli(Vigna Laura),11,si
+404-andata,404,andata,5,41.100904,16.877056,06235104,Einaudi - Resistenza,9,si
+404-andata,404,andata,6,41.100806,16.874999,06235002,Einaudi (poste),72,no
+404-andata,404,andata,7,41.100617,16.872573,06235105,Einaudi-De Gasperi,5,si
+404-andata,404,andata,9,41.098069,16.871089,06162105,De Gasperi - C.Rotto,10,si
+404-andata,404,andata,9,41.096581,16.870889,06162106,De Gasperi-La Sorsa,14,si
+404-andata,404,andata,10,41.092496,16.870215,06162108,De Gasperi 429/A,12,si
+404-andata,404,andata,11,41.089889,16.869768,06162002,De Gasperi 320/B,12,si
+404-andata,404,andata,12,41.087979,16.869405,04162102,De Gasperi 463,17,si
+404-andata,404,andata,13,41.085975,16.868970,04162003,De Gasperi 334,9,si
+404-andata,404,andata,14,41.083895,16.869004,04162104,De Gasperi 503,10,si
+404-andata,404,andata,15,41.081276,16.869275,04162105,De Gasperi 515,13,si
+404-andata,404,andata,16,41.079132,16.870119,04171003,De Marinis 153,11,si
+404-andata,404,andata,17,41.076873,16.870259,04171102,De Marinis - Padova,7,si
+404-andata,404,andata,18,41.074336,16.869857,04525101,Umberto 16,10,si
+404-andata,404,andata,19,41.071042,16.871577,04558002,Veneto (Ist. Diaz),8,si
+404-andata,404,andata,20,41.068063,16.869802,04558102,Veneto (scuola),11,si
+404-andata,404,andata,22,41.065365,16.868633,04456101,Umberto I 9,8,si
+404-andata,404,andata,22,41.064198,16.868802,04528101,Umberto I 75-77,7,si
+404-andata,404,andata,23,41.062341,16.869115,04528102,Umberto I 183,8,si
+404-andata,404,andata,25,41.060506,16.869419,04528103,Umberto I 261,7,si
+404-andata,404,andata,26,41.057827,16.869854,04528105,UmbertoI 276 fronte,10,si
+404-andata,404,andata,26,41.059207,16.869616,04528104,UmbertoI 264B fronte,9,si
+404-andata,404,andata,27,41.056044,16.870250,04102001,Ceglie (cimitero),13,si
+404-andata,404,andata,28,41.054299,16.873583,04102002,Ceglie 55,11,si
+404-andata,404,andata,29,41.051671,16.878892,04102C00,Agronomico,5,si
+404-ritorno,404,ritorno,1,41.051725,16.878875,04102C00,Agronomico,2,si
+404-ritorno,404,ritorno,2,41.054194,16.873792,04102101,Ceglie (AMIU),5,si
+404-ritorno,404,ritorno,3,41.057157,16.869948,04528001,Umberto I 282,12,si
+404-ritorno,404,ritorno,4,41.058877,16.869694,04528002,Umberto I 266D,12,si
+404-ritorno,404,ritorno,4,41.060367,16.869428,04528003,Umberto I 250A,10,si
+404-ritorno,404,ritorno,6,41.062145,16.869149,04528004,Umberto I 184,8,si
+404-ritorno,404,ritorno,7,41.064227,16.868812,04528101,Umberto I 75-77,6,si
+404-ritorno,404,ritorno,8,41.067240,16.869314,04456001,Roppo,7,si
+404-ritorno,404,ritorno,8,41.068432,16.870031,04558001,Veneto 176,8,si
+404-ritorno,404,ritorno,10,41.071023,16.871562,04558002,Veneto (Ist. Diaz),9,si
+404-ritorno,404,ritorno,11,41.073484,16.870868,04525001,Umberto 77,5,si
+404-ritorno,404,ritorno,12,41.076430,16.870259,04171002,De Marinis - Ponte,7,si
+404-ritorno,404,ritorno,13,41.079009,16.870174,04171003,De Marinis 153,8,si
+404-ritorno,404,ritorno,14,41.081559,16.869228,04162001,De Gasperi 368,10,si
+404-ritorno,404,ritorno,15,41.083678,16.869010,04162002,De Gasperi 342,8,si
+404-ritorno,404,ritorno,16,41.085869,16.868956,04162003,De Gasperi 334,7,si
+404-ritorno,404,ritorno,16,41.087616,16.869338,06162001,De Gasperi 326/b,9,si
+404-ritorno,404,ritorno,18,41.089921,16.869777,06162002,De Gasperi 320/B,10,si
+404-ritorno,404,ritorno,18,41.091667,16.870080,06162003,De Gasperi (scuola),12,si
+404-ritorno,404,ritorno,20,41.093896,16.870493,06162004,De Gasperi 312,11,si
+404-ritorno,404,ritorno,21,41.096308,16.870851,06162005,De Gasperi-La Sorsa,12,si
+404-ritorno,404,ritorno,22,41.098837,16.871201,06162105,De Gasperi - C.Rotto,80,no
+404-ritorno,404,ritorno,22,41.100537,16.872302,06235001,Einaudi - De Gasperi,8,si
+404-ritorno,404,ritorno,24,41.100562,16.874244,06235002,Einaudi (poste),7,si
+404-ritorno,404,ritorno,24,41.102196,16.875975,06195002,Resistenza (parco),9,si
+404-ritorno,404,ritorno,26,41.105832,16.875056,06195003,Resistenza (park),8,si
+405-circolare,405,circolare,2,41.100563,16.874245,06235002,Einaudi (poste),7,si
+405-circolare,405,circolare,2,41.100581,16.874567,06235002,Einaudi (poste),29,si
+405-circolare,405,circolare,2,41.100794,16.874997,06235002,Einaudi (poste),71,no
+405-circolare,405,circolare,3,41.100821,16.877075,06235003,Einaudi-Resistenza,6,si
+405-circolare,405,circolare,4,41.101498,16.880483,06235004,Einaudi-Fanelli,8,si
+405-circolare,405,circolare,5,41.102045,16.882434,06235005,Einaudi-Turati,8,si
+405-circolare,405,circolare,6,41.102731,16.885257,06235006,Einaudi-Tridente,8,si
+405-circolare,405,circolare,7,41.101475,16.888086,06009106,Agenzia Entrate,2,si
+405-circolare,405,circolare,8,41.098677,16.889418,06009107,Ospedale Pediatrico,1,si
+405-circolare,405,circolare,9,41.095679,16.890823,06009108,Amendola-SS100,3,si
+405-circolare,405,circolare,10,41.093890,16.889479,06045101,Conte Giusso-Tupputi,5,si
+405-circolare,405,circolare,11,41.093824,16.886049,06045102,Conte Giusso-Bovio,5,si
+405-circolare,405,circolare,12,41.093762,16.884273,06045103,Conte Giusso-Tupputi,8,si
+405-circolare,405,circolare,13,41.090960,16.883711,06249106,Fanelli (Green Park),5,si
+405-circolare,405,circolare,14,41.087804,16.884568,06249002,Fanelli 224,5,si
+405-circolare,405,circolare,15,41.083575,16.886601,06249108,Fanelli(Giardinelli),9,si
+405-circolare,405,circolare,16,41.064634,16.873480,04284101,Gorizia,2,si
+405-circolare,405,circolare,17,41.065262,16.872107,04443102,Quaranta 7,5,si
+405-circolare,405,circolare,18,41.066816,16.873441,04443101,Manzari (scuola),4,si
+405-circolare,405,circolare,19,41.065458,16.874433,04343101,Manzari 7,8,si
+405-circolare,405,circolare,20,41.077679,16.885505,04249C00,Madonna delle Grazie,6,si
+405-circolare,405,circolare,21,41.083413,16.886597,06249001,Fanelli 228N,6,si
+405-circolare,405,circolare,22,41.087780,16.884576,06249002,Fanelli 224,6,si
+405-circolare,405,circolare,23,41.090829,16.883725,06249003,Fanelli-Martino,7,si
+405-circolare,405,circolare,24,41.093840,16.886574,06045002,Conte Giusso-Bovio,4,si
+405-circolare,405,circolare,25,41.093863,16.889807,06045003,Conte Giusso-Tupputi,9,si
+405-circolare,405,circolare,26,41.095268,16.891143,06009002,Amendola-SS100,8,si
+405-circolare,405,circolare,27,41.098745,16.889489,06009003,Amendola (Ospedale),6,si
+405-circolare,405,circolare,28,41.101205,16.888288,06009004,Executive Center,7,si
+405-circolare,405,circolare,29,41.102843,16.885391,06235101,Giulio Cesare,6,si
+405-circolare,405,circolare,31,41.102088,16.882208,06235102,Einaudi-Fortunato,5,si
+405-circolare,405,circolare,31,41.101595,16.880515,06235103,Einaudi-Fanelli,9,si
+405-circolare,405,circolare,32,41.100892,16.877071,06235104,Einaudi - Resistenza,10,si
+405-circolare,405,circolare,33,41.100804,16.874998,06235002,Einaudi (poste),72,no
+501-circolare,501,circolare,1,41.091236,16.860788,03364101,Mitolo,31,no
+501-circolare,501,circolare,2,41.092334,16.864193,03168001,DeLaurentis-Lucarel.,129,no
+501-circolare,501,circolare,3,41.093174,16.862114,03321102,Lucarelli-Guanella,11,si
+501-circolare,501,circolare,4,41.093227,16.859998,03321103,Lucarelli (portici),4,si
+501-circolare,501,circolare,5,41.093502,16.854899,03321001,Lucarelli-Rosalba,17,si
+501-circolare,501,circolare,5,41.093411,16.854884,03321001,Lucarelli-Rosalba,7,si
+501-circolare,501,circolare,6,41.095344,16.854779,03051002,Rosalba-dell'Andro,9,si
+501-circolare,501,circolare,7,41.095872,16.858899,03033001,Bartolo (M.Polo),119,no
+501-circolare,501,circolare,7,41.096027,16.858928,03033001,Bartolo (M.Polo),130,no
+501-circolare,501,circolare,8,41.096307,16.863074,03227001,Dioguardi(tribunale),94,no
+501-circolare,501,circolare,9,41.096568,16.864510,03168003,DeLaurentis-Carrante,10,si
+501-circolare,501,circolare,9,41.096735,16.864367,03168103,Laurentis-Dioguardi,13,si
+501-circolare,501,circolare,10,41.098333,16.864644,03168004,DeLaurentis-Gandhi,7,si
+501-circolare,501,circolare,11,41.100518,16.864803,03168005,DeLaurentis-Kennedy,6,si
+501-circolare,501,circolare,11,41.100539,16.864646,03168101,DeLaurentis-M.L.King,6,si
+501-circolare,501,circolare,12,41.101265,16.861643,03298103,J.F. Kennedy V,8,si
+501-circolare,501,circolare,13,41.102821,16.859482,03411001,Pio XII (farmacia),11,si
+501-circolare,501,circolare,14,41.105525,16.859804,03411002,Pio XII-Pansini,8,si
+501-circolare,501,circolare,15,41.107479,16.860075,03124101,Cotugno-Flacco,33,no
+501-circolare,501,circolare,16,41.108239,16.860075,03393001,Flacco-De Ferraris,11,si
+501-circolare,501,circolare,17,41.110708,16.861888,03393002,Flacco-Zuccaro,10,si
+501-circolare,501,circolare,18,41.113170,16.863401,03471001,Salandra I,7,si
+501-circolare,501,circolare,19,41.115067,16.864183,03471002,Salandra II,8,si
+501-circolare,501,circolare,20,41.116843,16.866723,03075003,Capruzzi (portici),4,si
+501-circolare,501,circolare,21,41.115870,16.868745,03285C00,Petroni 19B,8,si
+501-circolare,501,circolare,22,41.112496,16.868538,03285102,Petroni 41D,6,si
+501-circolare,501,circolare,23,41.109678,16.867833,03285103,Petroni-Montegrappa,7,si
+501-circolare,501,circolare,24,41.107620,16.867744,03285009,Petroni-Giov. XXIII,5,si
+501-circolare,501,circolare,25,41.106382,16.865078,03120103,Mercato S.Scolastica,6,si
+501-circolare,501,circolare,26,41.104274,16.864668,03120101,Piazzetta dei Papi,4,si
+501-circolare,501,circolare,27,41.102230,16.864791,03120102,C. Vaticano II 75,7,si
+501-circolare,501,circolare,29,41.098692,16.864521,03168102,Laurentis-st.caffè,9,si
+501-circolare,501,circolare,31,41.096353,16.861938,03227001,Dioguardi(tribunale),8,si
+501-circolare,501,circolare,33,41.096118,16.856196,03198101,Dell'Andro-Bartolo,2,si
+501-circolare,501,circolare,34,41.097466,16.855514,03051003,Rosalba-D'Aquino,8,si
+501-circolare,501,circolare,35,41.099488,16.855347,03326001,M.T. di Calcutta,172,no
+501-circolare,501,circolare,36,41.098118,16.854247,03328101,Matarrese-Caccuri,6,si
+501-circolare,501,circolare,37,41.096431,16.854381,03328102,Fac. Economia,7,si
+502-circolare,502,circolare,1,41.091303,16.860976,03364101,Mitolo,19,si
+502-circolare,502,circolare,2,41.092192,16.854208,03051C00,Parco Domingo,12,si
+502-circolare,502,circolare,3,41.093416,16.854898,03321001,Lucarelli-Rosalba,8,si
+502-circolare,502,circolare,4,41.093141,16.859976,03321002,Lucarelli (farmacia),7,si
+502-circolare,502,circolare,5,41.093087,16.862672,03321003,Lucarelli-Laurentis,12,si
+502-circolare,502,circolare,6,41.093454,16.864266,03168001,DeLaurentis-Lucarel.,12,si
+502-circolare,502,circolare,6,41.093457,16.864110,03168105,DeLaurentis-Lucarel.,11,si
+502-circolare,502,circolare,7,41.094853,16.864378,03168002,DeLaurentis-Dioguar.,11,si
+502-circolare,502,circolare,7,41.094883,16.864222,03168104,DeLaurentis-Dioguar.,14,si
+502-circolare,502,circolare,8,41.096348,16.861956,03227001,Dioguardi(tribunale),8,si
+502-circolare,502,circolare,9,41.096022,16.858934,03033001,Bartolo (M.Polo),130,no
+502-circolare,502,circolare,10,41.096113,16.856203,03198101,Dell'Andro-Bartolo,2,si
+502-circolare,502,circolare,11,41.097470,16.855512,03051003,Rosalba-D'Aquino,9,si
+502-circolare,502,circolare,13,41.101166,16.861652,03298001,J.F. Kennedy VI,3,si
+502-circolare,502,circolare,14,41.102074,16.864913,03120001,Concilio-Innocenzo,7,si
+502-circolare,502,circolare,15,41.103989,16.865319,03120002,Piazzetta dei Papi,7,si
+502-circolare,502,circolare,16,41.106590,16.865225,03120003,Mercato S.Scolastica,6,si
+502-circolare,502,circolare,17,41.107610,16.867738,03285009,Petroni-Giov. XXIII,6,si
+502-circolare,502,circolare,18,41.108919,16.867705,03285010,Petroni-Piave,5,si
+502-circolare,502,circolare,19,41.113382,16.867966,03314101,Lembo-Petroni,9,si
+502-circolare,502,circolare,20,41.115055,16.864190,03471002,Salandra II,8,si
+502-circolare,502,circolare,21,41.116833,16.866689,03075003,Capruzzi (portici),5,si
+502-circolare,502,circolare,22,41.115858,16.868740,03285C00,Petroni 19B,8,si
+502-circolare,502,circolare,23,41.114230,16.868008,03314101,Lembo-Petroni,86,no
+502-circolare,502,circolare,24,41.112648,16.865062,03484101,S. l'Africano 207,141,no
+502-circolare,502,circolare,25,41.110708,16.861896,03393002,Flacco-Zuccaro,10,si
+502-circolare,502,circolare,26,41.108783,16.860198,03393102,Flacco-Storelli,8,si
+502-circolare,502,circolare,27,41.106686,16.859928,03124101,Cotugno-Flacco,75,no
+502-circolare,502,circolare,28,41.105681,16.859821,03411101,Oncologico,7,si
+502-circolare,502,circolare,29,41.103215,16.859525,03411102,Pio XII-Favia,8,si
+502-circolare,502,circolare,30,41.101621,16.857763,03348101,King-Che Guevara,95,no
+502-circolare,502,circolare,30,41.101703,16.857778,03348101,King-Che Guevara,105,no
+502-circolare,502,circolare,31,41.099492,16.855343,03326001,M.T. di Calcutta,173,no
+502-circolare,502,circolare,32,41.098113,16.854255,03328101,Matarrese-Caccuri,7,si
+502-circolare,502,circolare,33,41.096426,16.854388,03328102,Fac. Economia,8,si
+502-circolare,502,circolare,34,41.095349,16.854775,03051002,Rosalba-dell'Andro,9,si
+502-circolare,502,circolare,35,41.095866,16.858978,03033001,Bartolo (M.Polo),124,no
+502-circolare,502,circolare,36,41.096302,16.863067,03227001,Dioguardi(tribunale),93,no
+502-circolare,502,circolare,39,41.092342,16.864029,03168105,DeLaurentis-Lucarel.,127,no
+503-circolare,503,circolare,1,41.116834,16.866736,03075003,Capruzzi (portici),3,si
+503-circolare,503,circolare,2,41.117126,16.871383,01075102,Capruzzi-Sorrentino,11,si
+503-circolare,503,circolare,3,41.117322,16.874394,06531002,d'Italia-Pisanelli,153,no
+503-circolare,503,circolare,4,41.115712,16.878259,06306101,Lattanzio-Nizza,4,si
+503-circolare,503,circolare,5,41.114945,16.878962,06306102,Lattanzio-Di Savoia,6,si
+503-circolare,503,circolare,6,41.113807,16.880340,06439101,Postiglione-Amendola,8,si
+503-circolare,503,circolare,7,41.112385,16.882056,06009101,Amendola-C.Ulpiani,6,si
+503-circolare,503,circolare,8,41.110107,16.883851,06009102,Amendola (Campus),5,si
+503-circolare,503,circolare,9,41.107704,16.885198,06009103,Amendola-Omodeo,6,si
+503-circolare,503,circolare,10,41.105914,16.886056,06009006,Amendola-cavalcavia,8,si
+503-circolare,503,circolare,11,41.101480,16.888088,06009106,Agenzia Entrate,2,si
+503-circolare,503,circolare,12,41.098667,16.889421,06009107,Ospedale Pediatrico,1,si
+503-circolare,503,circolare,13,41.097804,16.888585,06293001,Hahnemann-Amendola,4,si
+503-circolare,503,circolare,14,41.098326,16.886447,06293002,Mater Dei,8,si
+503-circolare,503,circolare,15,41.100681,16.885143,06509102,Tridente,4,si
+503-circolare,503,circolare,16,41.102087,16.882203,06235102,Einaudi-Fortunato,5,si
+503-circolare,503,circolare,17,41.101601,16.880510,06235103,Einaudi-Fanelli,8,si
+503-circolare,503,circolare,18,41.100896,16.877068,06235104,Einaudi - Resistenza,10,si
+503-circolare,503,circolare,19,41.100799,16.875009,06235002,Einaudi (poste),72,no
+503-circolare,503,circolare,20,41.100610,16.872583,06235105,Einaudi-De Gasperi,6,si
+503-circolare,503,circolare,21,41.100849,16.869092,03298101,J.F. Kennedy I,8,si
+503-circolare,503,circolare,22,41.101041,16.865645,03298102,J.F. Kennedy III,8,si
+503-circolare,503,circolare,23,41.101264,16.861659,03298103,J.F. Kennedy V,7,si
+503-circolare,503,circolare,24,41.101699,16.857769,03348101,King-Che Guevara,104,no
+503-circolare,503,circolare,25,41.099488,16.855348,03326001,M.T. di Calcutta,172,no
+503-circolare,503,circolare,26,41.101208,16.854141,,,,no
+503-circolare,503,circolare,27,41.104132,16.853899,,,,no
+503-circolare,503,circolare,28,41.106775,16.853670,03124103,Cotugno-Mazzitelli,133,no
+503-circolare,503,circolare,29,41.107784,16.855079,03124104,Polipark,162,no
+503-circolare,503,circolare,30,41.107553,16.857518,03124102,Cotugno 15,7,si
+503-circolare,503,circolare,31,41.108249,16.860073,03393001,Flacco-De Ferraris,11,si
+503-circolare,503,circolare,32,41.110708,16.861899,03393002,Flacco-Zuccaro,9,si
+503-circolare,503,circolare,33,41.113172,16.863402,03471001,Salandra I,7,si
+503-circolare,503,circolare,34,41.115074,16.864183,03471002,Salandra II,8,si
+504-andata,504,andata,1,41.088965,16.900004,06061002,Caduti Lavoro V,121,no
+504-andata,504,andata,2,41.089223,16.897168,06061102,Caduti Lavoro VI,6,si
+504-andata,504,andata,3,41.087766,16.894965,06010101,Caduti Lavoro II,12,si
+504-andata,504,andata,4,41.091157,16.889843,06519002,Tupputi (VV.F.),9,si
+504-andata,504,andata,5,41.093589,16.890140,06519001,Tupputi-Giusso,9,si
+504-andata,504,andata,6,41.093826,16.886044,06045102,Conte Giusso-Bovio,5,si
+504-andata,504,andata,7,41.093764,16.884258,06045103,Conte Giusso-Tupputi,8,si
+504-andata,504,andata,8,41.095503,16.882886,06249006,Fanelli (Caserma CC),4,si
+504-andata,504,andata,9,41.096870,16.882153,06249004,Fanelli (caserma),11,si
+504-andata,504,andata,10,41.099900,16.880169,06249005,Fanelli-str. Barone,9,si
+504-andata,504,andata,11,41.101498,16.880480,06235004,Einaudi-Fanelli,8,si
+504-andata,504,andata,12,41.102040,16.882431,06235005,Einaudi-Turati,8,si
+504-andata,504,andata,13,41.102726,16.885249,06235006,Einaudi-Tridente,8,si
+504-andata,504,andata,14,41.103999,16.886968,06009005,Caserma Magrone,6,si
+504-andata,504,andata,15,41.105920,16.886056,06009006,Amendola-cavalcavia,7,si
+504-andata,504,andata,16,41.107892,16.885114,06009007,Amendola-Omodeo,5,si
+504-andata,504,andata,17,41.110382,16.883632,06009008,Amendola (Campus),7,si
+504-andata,504,andata,18,41.112467,16.881995,06009009,Amendola-C.Ulpiani,7,si
+504-andata,504,andata,19,41.114798,16.880143,06009010,Amendola-Cirillo,9,si
+504-andata,504,andata,20,41.117503,16.877203,07075101,Capruzzi-Mola,5,si
+504-andata,504,andata,21,41.117310,16.874181,06531002,d'Italia-Pisanelli,142,no
+504-andata,504,andata,22,41.117117,16.871353,01075102,Capruzzi-Sorrentino,9,si
+504-andata,504,andata,24,41.116685,16.864080,03075102,Capruzzi-Ennio,3,si
+504-andata,504,andata,25,41.114819,16.862133,03237104,Ennio (chiesa),4,si
+504-andata,504,andata,26,41.112742,16.862094,03237C00,Policlinico,5,si
+504-andata,504,andata,26,41.113166,16.863400,03471001,Salandra I,7,si
+504-andata,504,andata,28,41.115071,16.864184,03471002,Salandra II,8,si
+504-andata,504,andata,29,41.116920,16.867914,03075C03,Capruzzi (Cap.),92,no
+504-andata,504,andata,29,41.116837,16.866737,03075003,Capruzzi (portici),3,si
+504-ritorno,504,ritorno,1,41.116836,16.866743,03075003,Capruzzi (portici),3,si
+504-ritorno,504,ritorno,2,41.117127,16.871402,01075102,Capruzzi-Sorrentino,13,si
+504-ritorno,504,ritorno,3,41.117318,16.874419,06531002,d'Italia-Pisanelli,154,no
+504-ritorno,504,ritorno,4,41.115702,16.878285,06306101,Lattanzio-Nizza,6,si
+504-ritorno,504,ritorno,5,41.114925,16.878975,06306102,Lattanzio-Di Savoia,7,si
+504-ritorno,504,ritorno,6,41.113795,16.880351,06439101,Postiglione-Amendola,6,si
+504-ritorno,504,ritorno,7,41.112367,16.882073,06009101,Amendola-C.Ulpiani,7,si
+504-ritorno,504,ritorno,8,41.110085,16.883870,06009102,Amendola (Campus),6,si
+504-ritorno,504,ritorno,9,41.107677,16.885204,06009103,Amendola-Omodeo,7,si
+504-ritorno,504,ritorno,10,41.105890,16.886061,06009104,Amendola-Petrera,8,si
+504-ritorno,504,ritorno,11,41.104021,16.886959,06009005,Caserma Magrone,6,si
+504-ritorno,504,ritorno,12,41.102836,16.885395,06235101,Giulio Cesare,7,si
+504-ritorno,504,ritorno,13,41.102087,16.882198,06235102,Einaudi-Fortunato,5,si
+504-ritorno,504,ritorno,14,41.101600,16.880521,06235103,Einaudi-Fanelli,9,si
+504-ritorno,504,ritorno,15,41.100203,16.880056,06249103,Fanelli-str. Barone,8,si
+504-ritorno,504,ritorno,16,41.097037,16.882041,06249104,Fanelli (C.Vitrani),6,si
+504-ritorno,504,ritorno,17,41.095496,16.882887,06249006,Fanelli (Caserma CC),4,si
+504-ritorno,504,ritorno,18,41.093769,16.884466,06045001,Conte Giusso-Fanelli,4,si
+504-ritorno,504,ritorno,19,41.093837,16.886579,06045002,Conte Giusso-Bovio,3,si
+504-ritorno,504,ritorno,20,41.093584,16.890139,06519001,Tupputi-Giusso,9,si
+504-ritorno,504,ritorno,21,41.088939,16.900015,06061002,Caduti Lavoro V,124,no
+504-ritorno,504,ritorno,21,41.091152,16.889842,06519002,Tupputi (VV.F.),10,si
+601-andata,601,andata,1,41.106159,16.912728,05510101,Toscanini-Gentile,79,no
+601-andata,601,andata,2,41.107153,16.912174,05318002,Loiacono-Aquilino,3,si
+601-andata,601,andata,3,41.107991,16.911560,05273105,Gentile-Colella,6,si
+601-andata,601,andata,4,41.109349,16.908030,05273106,Gentile-T. Diavolo,6,si
+601-andata,601,andata,5,41.110602,16.904763,05273107,Gentile (Sacrario),7,si
+601-andata,601,andata,6,41.112104,16.900898,05297101,Japigia 230,15,si
+601-andata,601,andata,7,41.112744,16.899247,05297002,Ordine Ing. fronte,5,si
+601-andata,601,andata,8,41.114083,16.895777,05297103,Japigia-Accolti Gil,11,si
+601-andata,601,andata,9,41.114638,16.894317,05297104,Japigia-Caduti,9,si
+601-andata,601,andata,10,41.116291,16.890069,05399101,Bari Marconi FS,183,no
+601-andata,601,andata,11,41.116920,16.888054,05399101,Bari Marconi FS,4,si
+601-andata,601,andata,12,41.117563,16.883982,05399102,Oberdan-Schiralli,5,si
+601-andata,601,andata,13,41.117684,16.881057,05399103,Oberdan FSE,6,si
+601-andata,601,andata,14,41.117500,16.877216,07075101,Capruzzi-Mola,5,si
+601-andata,601,andata,15,41.117312,16.874197,06531002,d'Italia-Pisanelli,143,no
+601-andata,601,andata,16,41.117120,16.871372,01075102,Capruzzi-Sorrentino,10,si
+601-andata,601,andata,17,41.116920,16.867930,03075C03,Capruzzi (Cap.),93,no
+601-andata,601,andata,18,41.114841,16.862145,03237104,Ennio (chiesa),4,si
+601-andata,601,andata,19,41.112747,16.862104,03237C00,Policlinico,6,si
+601-andata,601,andata,20,41.113182,16.863417,03471001,Salandra I,6,si
+601-andata,601,andata,21,41.115082,16.864198,03471002,Salandra II,7,si
+601-andata,601,andata,22,41.116839,16.866742,03075003,Capruzzi (portici),4,si
+601-ritorno,601,ritorno,1,41.116845,16.866786,03075C03,Capruzzi (Cap.),5,si
+601-ritorno,601,ritorno,2,41.117124,16.871414,01075102,Capruzzi-Sorrentino,14,si
+601-ritorno,601,ritorno,3,41.117321,16.874443,06531002,d'Italia-Pisanelli,155,no
+601-ritorno,601,ritorno,4,41.117502,16.877254,07075101,Capruzzi-Mola,7,si
+601-ritorno,601,ritorno,5,41.117693,16.881698,05399002,Oberdan-Caldarola,13,si
+601-ritorno,601,ritorno,6,41.115514,16.886356,05432106,Peucetia-Apulia,138,no
+601-ritorno,601,ritorno,7,41.114131,16.889773,05432002,Peucetia (chiesa),6,si
+601-ritorno,601,ritorno,8,41.113328,16.891818,05432003,Peucetia-M.Grecia,9,si
+601-ritorno,601,ritorno,9,41.112588,16.893429,05432004,Peucetia-Daunia,11,si
+601-ritorno,601,ritorno,10,41.111467,16.896105,05432005,Peucetia-Salapia,15,si
+601-ritorno,601,ritorno,11,41.112727,16.899310,05297002,Ordine Ing. fronte,6,si
+601-ritorno,601,ritorno,12,41.111905,16.901414,05297003,Japigia (Suzuki),8,si
+601-ritorno,601,ritorno,13,41.110537,16.904965,05273001,Gentile (Sacrario),10,si
+601-ritorno,601,ritorno,14,41.109198,16.908420,05273002,Gentile-Colella,6,si
+601-ritorno,601,ritorno,15,41.108135,16.911182,05273003,Gentile-Loiacono,5,si
+601-ritorno,601,ritorno,16,41.107179,16.913644,05273004,Reg. Puglia fronte,5,si
+601-ritorno,601,ritorno,17,41.106114,16.913706,05510101,Toscanini-Gentile,4,si
+601-ritorno,601,ritorno,18,41.106152,16.912744,05510101,Toscanini-Gentile,77,no
+602-circolare,602,circolare,1,41.106163,16.912724,05510101,Toscanini-Gentile,79,no
+602-circolare,602,circolare,1,41.107175,16.913647,05273004,Reg. Puglia fronte,5,si
+602-circolare,602,circolare,2,41.107145,16.912165,05318002,Loiacono-Aquilino,4,si
+602-circolare,602,circolare,4,41.105679,16.917517,05273005,Gentile-de Felice,7,si
+602-circolare,602,circolare,5,41.104370,16.920885,05273102,Gentile-Cannone,11,si
+602-circolare,602,circolare,6,41.099409,16.933184,05117001,Complanare Ovest I,15,si
+602-circolare,602,circolare,7,41.098103,16.936595,05117002,Complanare Majesty,11,si
+602-circolare,602,circolare,8,41.096572,16.940152,05114103,Complanare Ovest 101,14,si
+602-circolare,602,circolare,9,41.097434,16.939135,05114102,Compl. Est Telecom,18,si
+602-circolare,602,circolare,10,41.100120,16.937815,05482001,f.lli Prayer-Gentile,11,si
+602-circolare,602,circolare,11,41.101848,16.936741,05118C00,Conenna Cap.,22,si
+602-circolare,602,circolare,11,41.102370,16.938263,05547101,Vitale,3,si
+602-circolare,602,circolare,12,41.102634,16.935311,01118101,Conenna I,10,si
+602-circolare,602,circolare,13,41.103327,16.932743,01118102,Conenna II,4,si
+602-circolare,602,circolare,14,41.104934,16.932879,01118103,Conenna III,7,si
+602-circolare,602,circolare,15,41.104542,16.935246,01118103,Conenna III,198,no
+602-circolare,602,circolare,16,41.102325,16.937515,05547101,Vitale,65,no
+602-circolare,602,circolare,17,41.099576,16.936549,05482101,f.lli Prayer-Gentile,53,no
+602-circolare,602,circolare,18,41.099115,16.934420,05114104,Complanare Est 108,54,no
+602-circolare,602,circolare,19,41.101586,16.927944,05114108,Oasi Francescana,27,si
+602-circolare,602,circolare,20,41.103006,16.924093,05273101,Gentile (Bellavista),19,si
+602-circolare,602,circolare,21,41.104203,16.920997,05273102,Gentile-Cannone,19,si
+602-circolare,602,circolare,22,41.105747,16.916994,05273103,Gentile-Quasimodo,32,no
+602-circolare,602,circolare,23,41.105913,16.914028,05510101,Toscanini-Gentile,39,no
+602-circolare,602,circolare,23,41.106082,16.913682,05510101,Toscanini-Gentile,6,si
+602-circolare,602,circolare,24,41.104558,16.912611,05510102,Toscanini-Suglia,6,si
+602-circolare,602,circolare,25,41.102702,16.911369,05510103,Tosca. ang.Caldarola,4,si
+602-circolare,602,circolare,26,41.101038,16.911849,05063C01,C.S. Polivalente (B),158,no
+602-circolare,602,circolare,27,41.100857,16.907576,05442C00,Prezzolini (scuola),6,si
+602-circolare,602,circolare,28,41.102338,16.906966,05021101,Palaflorio fronte,4,si
+602-circolare,602,circolare,29,41.102419,16.905372,05450101,Rocca-Archimede,19,si
+602-circolare,602,circolare,30,41.100156,16.903855,05450102,Rocca-La Pira,10,si
+602-circolare,602,circolare,31,41.100542,16.901107,05300101,La Pira II,15,si
+602-circolare,602,circolare,32,41.102524,16.899329,05018001,Appulo-La Pira,6,si
+602-circolare,602,circolare,33,41.104621,16.900740,05021105,Archimede-Appulo,13,si
+602-circolare,602,circolare,34,41.103892,16.902919,05021003,Archimede 19,10,si
+602-circolare,602,circolare,35,41.103255,16.904575,05021102,Archimede 10,11,si
+602-circolare,602,circolare,36,41.102043,16.907745,05021005,Archimede/Palaflorio,7,si
+602-circolare,602,circolare,37,41.101697,16.910194,05063C01,C.S. Polivalente (B),18,si
+602-circolare,602,circolare,37,41.102846,16.911583,05510001,Toscanini-Caldarola,5,si
+602-circolare,602,circolare,39,41.106155,16.912743,05510101,Toscanini-Gentile,77,no
+701-circolare,701,circolare,1,41.106171,16.912722,05510101,Toscanini-Gentile,79,no
+701-circolare,701,circolare,1,41.107164,16.912176,05318002,Loiacono-Aquilino,4,si
+701-circolare,701,circolare,1,41.107283,16.912835,05318101,Loiacono-Aquilino,53,no
+701-circolare,701,circolare,1,41.107179,16.913645,05273004,Reg. Puglia fronte,5,si
+701-circolare,701,circolare,4,41.105675,16.917504,05273005,Gentile-de Felice,6,si
+701-circolare,701,circolare,5,41.104381,16.920853,05273006,Gentile-Quintavalle,12,si
+701-circolare,701,circolare,6,41.099417,16.933170,05117001,Complanare Ovest I,15,si
+701-circolare,701,circolare,7,41.098103,16.936580,05117002,Complanare Majesty,10,si
+701-circolare,701,circolare,8,41.096574,16.940130,05114103,Complanare Ovest 101,13,si
+701-circolare,701,circolare,9,41.094200,16.946807,05117003,Complanare Ovest III,5,si
+701-circolare,701,circolare,10,41.095314,16.955655,05243001,Abate Eustasio II,5,si
+701-circolare,701,circolare,11,41.093554,16.959033,05336101,Interesse II,11,si
+701-circolare,701,circolare,12,41.087595,16.984232,,,,no
+701-circolare,701,circolare,13,41.086021,16.987753,05111001,Colonna 16,265,no
+701-circolare,701,circolare,13,41.086049,16.989867,05027001,Bari 26,184,no
+701-circolare,701,circolare,15,41.085876,16.994885,05027002,Bari 16,9,si
+701-circolare,701,circolare,16,41.085332,16.998436,05027004,Bari 2,8,si
+701-circolare,701,circolare,17,41.084822,17.001717,05368001,M. Silvati-Fenicia,12,si
+701-circolare,701,circolare,18,41.083407,17.001668,05252C00,Fenicia cap.,9,si
+701-circolare,701,circolare,18,41.081665,17.000321,05252001,Fenicia slargo,0,si
+701-circolare,701,circolare,20,41.082183,17.004491,05121101,Coppa di Bari,6,si
+701-circolare,701,circolare,21,41.082535,17.008179,05117004,Complanare Ovest V,7,si
+701-circolare,701,circolare,22,41.082355,17.015763,05117005,Borgo San Lorenzo,7,si
+701-circolare,701,circolare,23,41.081444,17.022054,05117006,complanare Ovest 92,8,si
+701-circolare,701,circolare,24,41.080101,17.026985,05117007,Complanare Ovest 123,9,si
+701-circolare,701,circolare,25,41.081435,17.024017,05114105,Complanare Est 92,5,si
+701-circolare,701,circolare,26,41.081873,17.020983,05114106,Complanare Est 44-46,6,si
+701-circolare,701,circolare,27,41.082729,17.015204,05114107,Complanare Est 30,5,si
+701-circolare,701,circolare,28,41.084409,17.004159,05368101,M. Silvati-Resta,10,si
+701-circolare,701,circolare,29,41.085309,16.998532,05027101,Bari-Tripoli,9,si
+701-circolare,701,circolare,30,41.085844,16.995069,05027103,Bari (scuola),9,si
+701-circolare,701,circolare,31,41.086315,16.992116,05027001,Bari 26,10,si
+701-circolare,701,circolare,32,41.087990,16.989684,05111101,Colonna-Rosa Azzurra,6,si
+701-circolare,701,circolare,33,41.090010,16.988006,05489101,Scizze (Atlantide),8,si
+701-circolare,701,circolare,34,41.092817,16.985840,05489102,strada Marina I,6,si
+701-circolare,701,circolare,35,41.094012,16.983373,05216101,strada Marina III,8,si
+701-circolare,701,circolare,36,41.094086,16.978959,05216102,strada Marina V,10,si
+701-circolare,701,circolare,37,41.094859,16.976746,05216103,strada Marina VII,8,si
+701-circolare,701,circolare,38,41.095545,16.972438,05216104,strada Marina IX,9,si
+701-circolare,701,circolare,39,41.095985,16.969939,05216105,strada Marina XI,11,si
+701-circolare,701,circolare,40,41.096177,16.966769,05216106,strada Marina XIII,6,si
+701-circolare,701,circolare,41,41.093253,16.961674,05477102,S.Giorgio-Bari,11,si
+701-circolare,701,circolare,42,41.093531,16.959074,05336101,Interesse II,11,si
+701-circolare,701,circolare,43,41.095381,16.955720,05243001,Abate Eustasio II,10,si
+701-circolare,701,circolare,44,41.095094,16.945209,05114101,Complanare Est 132,15,si
+701-circolare,701,circolare,45,41.097438,16.939139,05114102,Compl. Est Telecom,18,si
+701-circolare,701,circolare,46,41.098995,16.935042,05114104,Complanare Est 108,7,si
+701-circolare,701,circolare,47,41.101579,16.928282,05114108,Oasi Francescana,5,si
+701-circolare,701,circolare,48,41.103063,16.924242,05273101,Gentile (Bellavista),8,si
+701-circolare,701,circolare,49,41.104308,16.921013,05273102,Gentile-Cannone,7,si
+701-circolare,701,circolare,50,41.105956,16.916826,05273103,Gentile-Quasimodo,5,si
+701-circolare,701,circolare,51,41.106108,16.913724,05510101,Toscanini-Gentile,6,si
+701-circolare,701,circolare,52,41.106160,16.912748,05510101,Toscanini-Gentile,77,no
+702-circolare,702,circolare,1,41.118373,16.888710,07434101,Poerio,128,no
+702-circolare,702,circolare,2,41.117563,16.891940,07511001,Perotti,6,si
+702-circolare,702,circolare,3,41.113334,16.911649,05221001,Torre Quetta II,16,si
+702-circolare,702,circolare,3,41.112973,16.912450,05221104,Torre Quetta I,9,si
+702-circolare,702,circolare,4,41.111385,16.919036,05221002,Lung. Abbrescia VI,8,si
+702-circolare,702,circolare,5,41.111231,16.924440,05221003,Lung. Abbrescia IV,5,si
+702-circolare,702,circolare,6,41.109178,16.931315,05221101,Lung. Abbrescia I,7,si
+702-circolare,702,circolare,7,41.107293,16.934519,05282001,Lung. Giovine II,13,si
+702-circolare,702,circolare,8,41.105255,16.938636,05282105,Lung. Giovine IX,3,si
+702-circolare,702,circolare,9,41.104203,16.942159,05282003,Lung. Giovine VI,7,si
+702-circolare,702,circolare,10,41.102224,16.946679,05282004,Lung. Giovine VIII,8,si
+702-circolare,702,circolare,11,41.100858,16.950028,05282102,Lung. Giovine III,7,si
+702-circolare,702,circolare,12,41.097502,16.956143,05282006,Lung. Giovine XII,7,si
+702-circolare,702,circolare,13,41.093537,16.959073,05336101,Interesse II,11,si
+702-circolare,702,circolare,13,41.094683,16.961846,05477001,S.Giorgio-Marina,11,si
+702-circolare,702,circolare,15,41.096263,16.966483,05216001,strada Marina XIV,6,si
+702-circolare,702,circolare,16,41.095988,16.969367,05216002,strada Marina XII,7,si
+702-circolare,702,circolare,17,41.095353,16.972878,05216003,strada Marina X,9,si
+702-circolare,702,circolare,18,41.094875,16.976671,05216004,strada Marina VIII,6,si
+702-circolare,702,circolare,19,41.094032,16.979148,05216005,strada Marina VI,8,si
+702-circolare,702,circolare,20,41.093884,16.983915,05216006,strada Marina IV,8,si
+702-circolare,702,circolare,21,41.092659,16.986051,05216008,strada Marina II,8,si
+702-circolare,702,circolare,22,41.090361,16.987940,05489002,Scizze (Atlantide),5,si
+702-circolare,702,circolare,23,41.088034,16.989642,05111101,Colonna-Rosa Azzurra,7,si
+702-circolare,702,circolare,24,41.086311,16.992075,05027001,Bari 26,8,si
+702-circolare,702,circolare,25,41.085858,16.994924,05027002,Bari 16,8,si
+702-circolare,702,circolare,26,41.085317,16.998437,05027004,Bari 2,7,si
+702-circolare,702,circolare,28,41.083418,17.001696,05252C00,Fenicia cap.,10,si
+702-circolare,702,circolare,28,41.081654,17.000299,05252001,Fenicia slargo,2,si
+702-circolare,702,circolare,29,41.085310,16.998542,05027101,Bari-Tripoli,8,si
+702-circolare,702,circolare,30,41.085832,16.995096,05027103,Bari (scuola),10,si
+702-circolare,702,circolare,31,41.086307,16.992118,05027001,Bari 26,9,si
+702-circolare,702,circolare,32,41.087982,16.989691,05111101,Colonna-Rosa Azzurra,6,si
+702-circolare,702,circolare,32,41.089987,16.988003,05489101,Scizze (Atlantide),9,si
+702-circolare,702,circolare,34,41.092804,16.985855,05489102,strada Marina I,7,si
+702-circolare,702,circolare,35,41.094002,16.983391,05216101,strada Marina III,9,si
+702-circolare,702,circolare,36,41.094074,16.978980,05216102,strada Marina V,12,si
+702-circolare,702,circolare,37,41.094870,16.976743,05216103,strada Marina VII,7,si
+702-circolare,702,circolare,38,41.095547,16.972460,05216104,strada Marina IX,9,si
+702-circolare,702,circolare,39,41.095978,16.969931,05216105,strada Marina XI,11,si
+702-circolare,702,circolare,40,41.096177,16.966799,05216106,strada Marina XIII,6,si
+702-circolare,702,circolare,41,41.093245,16.961661,05477102,S.Giorgio-Bari,10,si
+702-circolare,702,circolare,42,41.093530,16.959096,05336101,Interesse II,11,si
+702-circolare,702,circolare,43,41.097391,16.956182,05282101,Lung. Giovine I,7,si
+702-circolare,702,circolare,44,41.100835,16.950103,05282102,Lung. Giovine III,6,si
+702-circolare,702,circolare,45,41.102390,16.946441,05282103,Lung. Giovine V,8,si
+702-circolare,702,circolare,46,41.104146,16.942369,05282104,Lung. Giovine VII,4,si
+702-circolare,702,circolare,47,41.105241,16.938653,05282105,Lung. Giovine IX,5,si
+702-circolare,702,circolare,48,41.107043,16.935076,05282106,Lido Trullo,4,si
+702-circolare,702,circolare,49,41.109216,16.931292,05221101,Lung. Abbrescia I,3,si
+702-circolare,702,circolare,50,41.111272,16.924189,05221102,Lung. Abbrescia III,6,si
+702-circolare,702,circolare,51,41.111483,16.917982,05221103,Lung. Abbrescia V,4,si
+702-circolare,702,circolare,53,41.117502,16.892567,07511101,Pane&Pomodoro,8,si
+702-circolare,702,circolare,54,41.118363,16.888749,07434101,Poerio,128,no
+702-circolare,702,circolare,55,41.118726,16.889387,07381101,Forestale Fronte,119,no
+801-circolare,801,circolare,1,41.132339,16.868738,09217101,De Tullio (Porto),8,si
+801-circolare,801,circolare,2,41.130781,16.867740,09217102,S. Chiara fronte,10,si
+801-circolare,801,circolare,3,41.128973,16.865836,09217003,Castello Svevo,95,no
+801-circolare,801,circolare,4,41.127825,16.865380,09351002,Giardini d'Aragona,8,si
+801-circolare,801,circolare,5,41.126684,16.866115,09351102,Massari (B),8,si
+801-circolare,801,circolare,6,41.125979,16.868757,09556001,V.Emanuele-Sparano,11,si
+801-circolare,801,circolare,7,41.126100,16.870844,09556002,V.Emanuele-Melo,8,si
+801-circolare,801,circolare,8,41.126715,16.872479,09295104,Ferrarese,50,no
+801-circolare,801,circolare,9,41.128971,16.873093,09295103,Fortino,7,si
+801-circolare,801,circolare,10,41.130699,16.871231,09295102,Arco S.Nicola,3,si
+801-circolare,801,circolare,11,41.133328,16.870188,09289C01,Varco Dogana,75,no
+802-circolare,802,circolare,1,41.116662,16.898404,07511C00,P&R Pane&Pomodoro,16,si
+802-circolare,802,circolare,2,41.117544,16.892384,07511101,Pane&Pomodoro,14,si
+802-circolare,802,circolare,3,41.118687,16.889348,07381101,Forestale Fronte,120,no
+802-circolare,802,circolare,4,41.117222,16.888118,07434101,Poerio,16,si
+802-circolare,802,circolare,5,41.117815,16.886104,07492101,Sonnino-Matteotti,14,si
+802-circolare,802,circolare,6,41.118502,16.884359,07492102,Sonnino-Corfù,13,si
+802-circolare,802,circolare,7,41.119567,16.881632,07492103,Sonnino-Addis Abeba,13,si
+802-circolare,802,circolare,8,41.120422,16.879412,07090102,Sonnino-Carabellese,13,si
+802-circolare,802,circolare,9,41.120184,16.875143,07090101,Carulli-Abbrescia,16,si
+802-circolare,802,circolare,10,41.119901,16.870115,09369002,Bari C.le - Catullo,119,no
+802-circolare,802,circolare,11,41.119738,16.867502,09126C01,Crisanzio (Cap.),11,si
+802-circolare,802,circolare,12,41.119538,16.863713,08126102,Crisanzio-S.Visconti,7,si
+802-circolare,802,circolare,13,41.119358,16.860549,08126103,Crisanzio-Trevisani,9,si
+802-circolare,802,circolare,14,41.119244,16.858475,08126104,Crisanzio-Ravanas,9,si
+802-circolare,802,circolare,15,41.119968,16.856180,08311101,Libertà-Don Bosco,6,si
+802-circolare,802,circolare,16,41.120513,16.854781,08390101,Nicolai - Majer,10,si
+802-circolare,802,circolare,17,41.120392,16.852575,08040001,B.Regina - Nicolai,42,no
+802-circolare,802,circolare,18,41.124487,16.851835,08039003,B. Regina (scuola),4,si
+802-circolare,802,circolare,19,41.125109,16.851216,08192002,Carboneria-Regina,8,si
+802-circolare,802,circolare,20,41.125152,16.848251,08504001,Fiore-Carboneria,95,no
+802-circolare,802,circolare,21,41.125133,16.848366,08504001,Fiore-Carboneria,101,no
+802-circolare,802,circolare,22,41.125106,16.851198,08192002,Carboneria-Regina,9,si
+802-circolare,802,circolare,23,41.119950,16.854126,08366101,Mons.Nitti-Don Bosco,6,si
+802-circolare,802,circolare,24,41.119505,16.856220,08333101,Libertà-Don Bosco,4,si
+802-circolare,802,circolare,25,41.117955,16.857924,08291001,Italia-Figoroa,7,si
+802-circolare,802,circolare,26,41.118170,16.861477,08291002,Italia-Eritrea,102,no
+802-circolare,802,circolare,27,41.118371,16.864504,08441103,Q.Sella-Italia,90,no
+802-circolare,802,circolare,28,41.118234,16.871370,09369002,Bari C.le - Catullo,94,no
+802-circolare,802,circolare,28,41.119109,16.871794,09357001,Melo-Caduti via Fani,7,si
+802-circolare,802,circolare,30,41.119659,16.873984,07324101,L. di Savoia,8,si
+802-circolare,802,circolare,31,41.117499,16.877155,07075101,Capruzzi-Mola,6,si
+802-circolare,802,circolare,32,41.117687,16.881609,05399002,Oberdan-Caldarola,12,si
+802-circolare,802,circolare,33,41.115527,16.886272,05349101,Masaniello-Oberdan,141,no
+802-circolare,802,circolare,34,41.118431,16.889382,07381101,Forestale Fronte,146,no
+802-circolare,802,circolare,35,41.117582,16.891859,07511001,Perotti,6,si
+802-circolare,802,circolare,36,41.116642,16.898563,07511C00,P&R Pane&Pomodoro,8,si
+901-andata,901,andata,1,41.116837,16.866736,03075003,Capruzzi (portici),3,si
+901-andata,901,andata,2,41.115875,16.868738,03285C00,Petroni 19B,7,si
+901-andata,901,andata,3,41.114238,16.868011,03314101,Lembo-Petroni,87,no
+901-andata,901,andata,4,41.112649,16.865042,03484101,S. l'Africano 207,140,no
+901-andata,901,andata,5,41.110712,16.861895,03393002,Flacco-Zuccaro,10,si
+901-andata,901,andata,6,41.108780,16.860193,03393102,Flacco-Storelli,8,si
+901-andata,901,andata,7,41.107319,16.859654,03124101,Cotugno-Flacco,7,si
+901-andata,901,andata,8,41.108685,16.856492,03124104,Polipark,7,si
+901-andata,901,andata,9,41.111803,16.853165,03417005,Pasteur-Chieco,7,si
+901-andata,901,andata,10,41.113728,16.852976,03417007,Pasteur-M. D'avola,6,si
+901-andata,901,andata,11,41.114298,16.842407,,,,no
+901-andata,901,andata,12,41.114790,16.839051,02024006,Buozzi-Cheren,233,no
+901-andata,901,andata,13,41.115628,16.835406,02024103,Buozzi (Multicar),6,si
+901-andata,901,andata,14,41.112117,16.829605,02024104,Buozzi - str.Deserto,8,si
+901-andata,901,andata,15,41.110132,16.826329,02024105,Buozzi-Boggiano,8,si
+901-andata,901,andata,16,41.108812,16.822334,02564001,Zippitelli-Buozzi,8,si
+901-andata,901,andata,17,41.109350,16.819771,02564002,Zippitelli III,6,si
+901-andata,901,andata,18,41.113042,16.820516,02564004,Zippitelli V,4,si
+901-andata,901,andata,19,41.115309,16.821909,02564003,Zippitelli VI,8,si
+901-andata,901,andata,20,41.123279,16.823126,02301001,La Rotella (Peugeot),7,si
+901-andata,901,andata,21,41.123585,16.825193,02301002,La Rotella-Europa,9,si
+901-andata,901,andata,22,41.120369,16.813968,02002101,Accolti Gil-Fuzio,9,si
+901-andata,901,andata,23,41.119785,16.809641,02002102,Accolti Gil (Amgas),10,si
+901-andata,901,andata,24,41.119251,16.805738,02002103,AccoltiGil(Eurospin),5,si
+901-andata,901,andata,25,41.115278,16.804582,02287C00,Dep. Amtab,10,si
+901-ritorno,901,ritorno,1,41.115262,16.804582,02287C00,Dep. Amtab,10,si
+901-ritorno,901,ritorno,2,41.119148,16.805842,02002001,AccoltiGil(Eurospin),9,si
+901-ritorno,901,ritorno,3,41.119660,16.809654,02002002,Accolti Gil (AIA),14,si
+901-ritorno,901,ritorno,4,41.120059,16.812676,02002003,Accolti Gil-Fuzio,9,si
+901-ritorno,901,ritorno,5,41.120926,16.815588,02315003,Lindemann-Corigliano,9,si
+901-ritorno,901,ritorno,6,41.123700,16.825210,02301101,La Rotella-Europa,12,si
+901-ritorno,901,ritorno,7,41.123240,16.822764,02301102,La Rotella (Peugeot),12,si
+901-ritorno,901,ritorno,8,41.109076,16.819799,02564102,Zippitelli IV,6,si
+901-ritorno,901,ritorno,9,41.108685,16.822424,02564103,Autotrend,2,si
+901-ritorno,901,ritorno,10,41.110130,16.826343,02024105,Buozzi-Boggiano,8,si
+901-ritorno,901,ritorno,11,41.112115,16.829609,02024004,Buozzi-str. Deserto,7,si
+901-ritorno,901,ritorno,12,41.115465,16.835154,02024005,Buozzi-Glomerelli,12,si
+901-ritorno,901,ritorno,13,41.114790,16.839081,02024006,Buozzi-Cheren,234,no
+901-ritorno,901,ritorno,14,41.114326,16.842318,,,,no
+901-ritorno,901,ritorno,15,41.113517,16.844668,,,,no
+901-ritorno,901,ritorno,16,41.113675,16.852770,03417105,Pasteur-Sangiorgi,7,si
+901-ritorno,901,ritorno,17,41.111005,16.853043,03417106,Pasteur (Coop),10,si
+901-ritorno,901,ritorno,18,41.107789,16.855066,03124104,Polipark,162,no
+901-ritorno,901,ritorno,19,41.107548,16.857512,03124102,Cotugno 15,6,si
+901-ritorno,901,ritorno,20,41.108246,16.860073,03393001,Flacco-De Ferraris,11,si
+901-ritorno,901,ritorno,21,41.110704,16.861897,03393002,Flacco-Zuccaro,9,si
+901-ritorno,901,ritorno,22,41.113168,16.863412,03471001,Salandra I,6,si
+901-ritorno,901,ritorno,23,41.115066,16.864193,03471002,Salandra II,7,si
+901-ritorno,901,ritorno,24,41.116834,16.866729,03075003,Capruzzi (portici),3,si
+902-circolare,902,circolare,1,41.115272,16.804582,02287C00,Dep. Amtab,10,si
+902-circolare,902,circolare,2,41.112763,16.797066,02150106,Puglia Espansi,15,si
+902-circolare,902,circolare,3,41.111040,16.790893,02150107,Isotta Fraschini,6,si
+902-circolare,902,circolare,4,41.110201,16.783843,10183101,Gerani (Esseciline),14,si
+902-circolare,902,circolare,5,41.109913,16.775047,10183103,Gerani (Pimespo),16,si
+902-circolare,902,circolare,5,41.109832,16.775114,10183001,Gerani-Ortensie,14,si
+902-circolare,902,circolare,6,41.110143,16.771768,10205101,Magnolie (MCTC),8,si
+902-circolare,902,circolare,7,41.109715,16.769303,10205102,Magnolie (CMPT),7,si
+902-circolare,902,circolare,8,41.109644,16.767250,10205103,Magnolie (R. Puglia),14,si
+902-circolare,902,circolare,8,41.109564,16.767248,10205005,Magnolie (R. Puglia),9,si
+902-circolare,902,circolare,9,41.109581,16.763114,10205105,Magnolie (Merck),8,si
+902-circolare,902,circolare,10,41.106768,16.761511,10180003,Ciclamini (Getrag),13,si
+902-circolare,902,circolare,12,41.105913,16.766346,,,,no
+902-circolare,902,circolare,13,41.101347,16.762803,,,,no
+902-circolare,902,circolare,14,41.102542,16.765608,10431101,Petunie,4,si
+902-circolare,902,circolare,15,41.100909,16.768266,10204102,Consorzio ASI,6,si
+902-circolare,902,circolare,16,41.098153,16.771328,10181001,Gladioli (cinofili),8,si
+902-circolare,902,circolare,17,41.098760,16.781389,,,,no
+902-circolare,902,circolare,18,41.103078,16.778148,10207001,Ortensie (M.Marelli),12,si
+902-circolare,902,circolare,19,41.105774,16.776164,10207002,Ortensie (Bosch),5,si
+902-circolare,902,circolare,20,41.107545,16.774820,10207003,Ortensie (Pimespo),16,si
+902-circolare,902,circolare,22,41.110048,16.781887,10183002,Gerani (Mondo Conv.),23,si
+902-circolare,902,circolare,23,41.106961,16.785195,,,,no
+902-circolare,902,circolare,24,41.104321,16.787210,10177C00,Oleandri (Bosch),13,si
+902-circolare,902,circolare,25,41.103199,16.797113,02200001,Margh. (Firestone),6,si
+902-circolare,902,circolare,26,41.105237,16.807071,02315001,Lindemann-Melisurgo,14,si
+902-circolare,902,circolare,27,41.110185,16.807634,02255001,Ferorelli,24,si
+902-circolare,902,circolare,28,41.110935,16.801896,02150003,De Blasio (C&Carry),319,no
+902-circolare,902,circolare,29,41.108876,16.796743,02202101,Camelie (SKF),4,si
+902-circolare,902,circolare,30,41.107355,16.801340,02202102,Cam. (Italutensili),7,si
+902-circolare,902,circolare,31,41.105896,16.804466,02202103,Pioneri-Melisurgo,4,si
+902-circolare,902,circolare,32,41.104511,16.811904,02200003,Murari (SS.96),8,si
+902-circolare,902,circolare,33,41.109214,16.815290,02327101,Lovri,18,si
+902-circolare,902,circolare,35,41.116353,16.819889,02150007,De Blasio (BariMax),6,si
+902-circolare,902,circolare,35,41.116308,16.820286,02150007,De Blasio (BariMax),35,no
+902-circolare,902,circolare,35,41.116155,16.820867,02150101,De Blasio (CNR),7,si
+902-circolare,902,circolare,36,41.116303,16.812803,02150102,Vitalvernici,8,si
+902-circolare,902,circolare,37,41.115261,16.809234,02150103,De Blasio-Milella,8,si

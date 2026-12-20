@@ -1,0 +1,33 @@
+operatore,stazione,treni_feriale,intervallo_feriale_min,linee_brt_entro_300m,linee_tpl_entro_300m,bike_sharing_piu_vicino,distanza_bike_m
+Ferrotramviaria,Bari,142,6,BLU LILLA ROSSA,301 302 501 502 503 504 601 802 901,Bari Centrale - Piazza Moro,106
+Ferrotramviaria,Francesco Crispi,130,7,,202 203,Via Tommaso Fiore - Cimitero Monumentale,516
+Ferrotramviaria,Quintino Sella,130,6,BLU LILLA ROSSA,301 504 802,Corso Italia - Metro Quintino Sella,48
+Ferrotramviaria,Brigata Bari,93,6,VERDE VERDE RINFORZO,301 802,Mercato Via Ravanas,619
+Ferrotramviaria,Aeroporto,70,43,,201,Fiera Ingresso Monumentale,6061
+Ferrotramviaria,Europa,58,40,,,Fiera Ingresso Monumentale,4736
+Ferrotramviaria,Fesca San Girolamo,48,54,BLU,,Fiera Ingresso Monumentale,1473
+Ferrotramviaria,San Paolo Ospedale,44,54,,201 203,Fiera Ingresso Monumentale,5344
+Ferrotramviaria,San Paolo S.Gabriele,44,54,,202,Fiera Ingresso Monumentale,4660
+Ferrotramviaria,San Paolo Cittadella,44,54,,201 202,Fiera Ingresso Monumentale,3968
+Ferrotramviaria,San Paolo Tesoro,44,54,,202,Fiera Ingresso Monumentale,3118
+Ferrotramviaria,Palese,32,62,,,Fiera Ingresso Monumentale,4994
+Ferrotramviaria,Macchie,32,51,,,Fiera Ingresso Monumentale,5885
+Ferrovie Appulo Lucane,Bari Centrale,42,49,BLU LILLA ROSSA,301 302 501 502 503 504 601 802 901,Bari Centrale - Piazza Moro,142
+Ferrovie Appulo Lucane,Bari Scalo,42,49,VERDE VERDE RINFORZO,301 901,Policlinico di Bari,988
+Ferrovie Appulo Lucane,Bari Policlinico,42,45,VERDE VERDE RINFORZO,302 901,Policlinico di Bari,906
+Ferrovie del Sud Est,BARI CENTRALE (FC),50,43,BLU LILLA ROSSA,301 302 501 502 503 504 601 802 901,Via Capruzzi - Largo Sorrentino,61
+Ferrovie del Sud Est,BARI SUD EST,50,43,,503 504 601 802,Caserma Picca - Piazzetta Sant'Antonio,535
+Ferrovie del Sud Est,MUNGIVACCA,50,43,,504,Ospedale Papa Giovanni XXIII - Campus X,1485
+Ferrovie del Sud Est,BARI CEGLIE-CARBONARA,32,60,,404 405,Via Lucarelli,2905
+Ferrovie del Sud Est,BARI LA FITTA,32,60,,404,Via Lucarelli,3687
+Trenitalia,BARI CENTRALE,283,30,BLU LILLA ROSSA,301 302 501 502 503 504 601 802 901,Bari Centrale - Piazza Moro,59
+Trenitalia,BARI TORRE A MARE,90,30,,,Regione Puglia,7299
+Trenitalia,BARI ZONA INDUSTRIALE,63,30,BLU,,Fiera Ingresso Monumentale,1443
+Trenitalia,Bari Torre Quetta,62,30,,702,Torre Quetta,25
+Trenitalia,BARI PALESE MACCHIE,62,30,,101,Fiera Ingresso Monumentale,6103
+Trenitalia,BARI S.SPIRITO,61,30,,,Fiera Ingresso Monumentale,8050
+Trenitalia,MARCONI,60,30,ROSSA,601 702 802,Bari Marconi,57
+Trenitalia,BARI PARCO SUD,55,30,,601 802,Park&Ride Pane e pomodoro,187
+Trenitalia,Villaggio Lav.,32,60,,902,Via Pappacena,3292
+Trenitalia,LOSETO,32,60,,402 403,Via Lucarelli,5665
+Trenitalia,BARI SANTA RITA,32,60,,402 403,Via Lucarelli,2439

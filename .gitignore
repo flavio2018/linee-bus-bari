@@ -4,3 +4,5 @@ build/
 # dati di partenza pesanti: restano in locale, non nel repository
 dati/pdf/*.pdf
 dati/osm/*.json
+# sorgenti dell'analisi di intermodalità: si riscaricano con intermodalita/scarica.py
+intermodalita/sorgenti/

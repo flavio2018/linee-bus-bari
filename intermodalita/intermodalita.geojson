@@ -1,0 +1,1857 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.86919,
+     41.11836
+    ]
+   },
+   "properties": {
+    "operatore": "Ferrotramviaria",
+    "stazione": "Bari",
+    "direzione_principale": "da Quintino Sella",
+    "treni_feriale": 142,
+    "intervallo_feriale_min": 6,
+    "primo_feriale": "04:43",
+    "ultimo_feriale": "23:59",
+    "treni_sabato": 142,
+    "intervallo_sabato_min": 6,
+    "primo_sabato": "04:43",
+    "ultimo_sabato": "23:59",
+    "treni_festivo": 88,
+    "intervallo_festivo_min": 8,
+    "primo_festivo": "05:05",
+    "ultimo_festivo": "23:50",
+    "validita": "2026-12-16..2027-12-31",
+    "kind": "stazione_treno",
+    "linee_bus_vicine": [
+     "301",
+     "302",
+     "501",
+     "502",
+     "503",
+     "504",
+     "601",
+     "802",
+     "901",
+     "BLU",
+     "LILLA",
+     "ROSSA"
+    ],
+    "bike_sharing_m": 106
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.8464,
+     41.12026
+    ]
+   },
+   "properties": {
+    "operatore": "Ferrotramviaria",
+    "stazione": "Francesco Crispi",
+    "direzione_principale": "verso Brigata Bari",
+    "treni_feriale": 130,
+    "intervallo_feriale_min": 7,
+    "primo_feriale": "04:48",
+    "ultimo_feriale": "23:51",
+    "treni_sabato": 130,
+    "intervallo_sabato_min": 7,
+    "primo_sabato": "04:48",
+    "ultimo_sabato": "23:51",
+    "treni_festivo": 88,
+    "intervallo_festivo_min": 25,
+    "primo_festivo": "05:11",
+    "ultimo_festivo": "23:42",
+    "validita": "2026-12-16..2027-12-31",
+    "kind": "stazione_treno",
+    "linee_bus_vicine": [
+     "202",
+     "203"
+    ],
+    "bike_sharing_m": 516
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.86208,
+     41.1181
+    ]
+   },
+   "properties": {
+    "operatore": "Ferrotramviaria",
+    "stazione": "Quintino Sella",
+    "direzione_principale": "verso Bari",
+    "treni_feriale": 130,
+    "intervallo_feriale_min": 6,
+    "primo_feriale": "04:45",
+    "ultimo_feriale": "23:55",
+    "treni_sabato": 130,
+    "intervallo_sabato_min": 6,
+    "primo_sabato": "04:45",
+    "ultimo_sabato": "23:55",
+    "treni_festivo": 88,
+    "intervallo_festivo_min": 8,
+    "primo_festivo": "05:07",
+    "ultimo_festivo": "23:46",
+    "validita": "2026-12-16..2027-12-31",
+    "kind": "stazione_treno",
+    "linee_bus_vicine": [
+     "301",
+     "504",
+     "802",
+     "BLU",
+     "LILLA",
+     "ROSSA"
+    ],
+    "bike_sharing_m": 48
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.85188,
+     41.1181
+    ]
+   },
+   "properties": {
+    "operatore": "Ferrotramviaria",
+    "stazione": "Brigata Bari",
+    "direzione_principale": "verso Francesco Crispi",
+    "treni_feriale": 93,
+    "intervallo_feriale_min": 6,
+    "primo_feriale": "04:52",
+    "ultimo_feriale": "23:53",
+    "treni_sabato": 93,
+    "intervallo_sabato_min": 6,
+    "primo_sabato": "04:52",
+    "ultimo_sabato": "23:53",
+    "treni_festivo": 88,
+    "intervallo_festivo_min": 8,
+    "primo_festivo": "05:09",
+    "ultimo_festivo": "23:44",
+    "validita": "2026-12-16..2027-12-31",
+    "kind": "stazione_treno",
+    "linee_bus_vicine": [
+     "301",
+     "802",
+     "VERDE",
+     "VERDE RINFORZO"
+    ],
+    "bike_sharing_m": 619
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.76586,
+     41.13242
+    ]
+   },
+   "properties": {
+    "operatore": "Ferrotramviaria",
+    "stazione": "Aeroporto",
+    "direzione_principale": "verso Europa",
+    "treni_feriale": 70,
+    "intervallo_feriale_min": 43,
+    "primo_feriale": "04:59",
+    "ultimo_feriale": "23:31",
+    "treni_sabato": 70,
+    "intervallo_sabato_min": 43,
+    "primo_sabato": "04:59",
+    "ultimo_sabato": "23:31",
+    "treni_festivo": 44,
+    "intervallo_festivo_min": 50,
+    "primo_festivo": "05:33",
+    "ultimo_festivo": "23:27",
+    "validita": "2026-12-16..2027-12-31",
+    "kind": "stazione_treno",
+    "linee_bus_vicine": [
+     "201"
+    ],
+    "bike_sharing_m": 6061
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.78144,
+     41.13536
+    ]
+   },
+   "properties": {
+    "operatore": "Ferrotramviaria",
+    "stazione": "Europa",
+    "direzione_principale": "verso Aeroporto",
+    "treni_feriale": 58,
+    "intervallo_feriale_min": 40,
+    "primo_feriale": "05:02",
+    "ultimo_feriale": "23:36",
+    "treni_sabato": 58,
+    "intervallo_sabato_min": 40,
+    "primo_sabato": "05:02",
+    "ultimo_sabato": "23:36",
+    "treni_festivo": 44,
+    "intervallo_festivo_min": 50,
+    "primo_festivo": "05:30",
+    "ultimo_festivo": "23:32",
+    "validita": "2026-12-16..2027-12-31",
+    "kind": "stazione_treno",
+    "linee_bus_vicine": [],
+    "bike_sharing_m": 4736
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.82365,
+     41.12987
+    ]
+   },
+   "properties": {
+    "operatore": "Ferrotramviaria",
+    "stazione": "Fesca San Girolamo",
+    "direzione_principale": "verso Francesco Crispi",
+    "treni_feriale": 48,
+    "intervallo_feriale_min": 54,
+    "primo_feriale": "04:59",
+    "ultimo_feriale": "23:45",
+    "treni_sabato": 48,
+    "intervallo_sabato_min": 54,
+    "primo_sabato": "04:59",
+    "ultimo_sabato": "23:45",
+    "treni_festivo": 44,
+    "intervallo_festivo_min": 50,
+    "primo_festivo": "05:16",
+    "ultimo_festivo": "23:28",
+    "validita": "2026-12-16..2027-12-31",
+    "kind": "stazione_treno",
+    "linee_bus_vicine": [
+     "BLU"
+    ],
+    "bike_sharing_m": 1473
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.78012,
+     41.11725
+    ]
+   },
+   "properties": {
+    "operatore": "Ferrotramviaria",
+    "stazione": "San Paolo Ospedale",
+    "direzione_principale": "verso San Paolo S.Gabriele",
+    "treni_feriale": 44,
+    "intervallo_feriale_min": 54,
+    "primo_feriale": "05:11",
+    "ultimo_feriale": "23:33",
+    "treni_sabato": 44,
+    "intervallo_sabato_min": 54,
+    "primo_sabato": "05:11",
+    "ultimo_sabato": "23:33",
+    "treni_festivo": 44,
+    "intervallo_festivo_min": 50,
+    "primo_festivo": "05:28",
+    "ultimo_festivo": "23:17",
+    "validita": "2026-12-16..2027-12-31",
+    "kind": "stazione_treno",
+    "linee_bus_vicine": [
+     "201",
+     "203"
+    ],
+    "bike_sharing_m": 5344
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.78528,
+     41.12403
+    ]
+   },
+   "properties": {
+    "operatore": "Ferrotramviaria",
+    "stazione": "San Paolo S.Gabriele",
+    "direzione_principale": "verso San Paolo Cittadella",
+    "treni_feriale": 44,
+    "intervallo_feriale_min": 54,
+    "primo_feriale": "05:09",
+    "ultimo_feriale": "23:35",
+    "treni_sabato": 44,
+    "intervallo_sabato_min": 54,
+    "primo_sabato": "05:09",
+    "ultimo_sabato": "23:35",
+    "treni_festivo": 44,
+    "intervallo_festivo_min": 50,
+    "primo_festivo": "05:26",
+    "ultimo_festivo": "23:19",
+    "validita": "2026-12-16..2027-12-31",
+    "kind": "stazione_treno",
+    "linee_bus_vicine": [
+     "202"
+    ],
+    "bike_sharing_m": 4660
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.79277,
+     41.12678
+    ]
+   },
+   "properties": {
+    "operatore": "Ferrotramviaria",
+    "stazione": "San Paolo Cittadella",
+    "direzione_principale": "verso San Paolo Tesoro",
+    "treni_feriale": 44,
+    "intervallo_feriale_min": 54,
+    "primo_feriale": "05:07",
+    "ultimo_feriale": "23:37",
+    "treni_sabato": 44,
+    "intervallo_sabato_min": 54,
+    "primo_sabato": "05:07",
+    "ultimo_sabato": "23:37",
+    "treni_festivo": 44,
+    "intervallo_festivo_min": 50,
+    "primo_festivo": "05:24",
+    "ultimo_festivo": "23:21",
+    "validita": "2026-12-16..2027-12-31",
+    "kind": "stazione_treno",
+    "linee_bus_vicine": [
+     "201",
+     "202"
+    ],
+    "bike_sharing_m": 3968
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.80216,
+     41.12979
+    ]
+   },
+   "properties": {
+    "operatore": "Ferrotramviaria",
+    "stazione": "San Paolo Tesoro",
+    "direzione_principale": "verso Fesca San Girolamo",
+    "treni_feriale": 44,
+    "intervallo_feriale_min": 54,
+    "primo_feriale": "05:05",
+    "ultimo_feriale": "23:39",
+    "treni_sabato": 44,
+    "intervallo_sabato_min": 54,
+    "primo_sabato": "05:05",
+    "ultimo_sabato": "23:39",
+    "treni_festivo": 44,
+    "intervallo_festivo_min": 50,
+    "primo_festivo": "05:22",
+    "ultimo_festivo": "23:23",
+    "validita": "2026-12-16..2027-12-31",
+    "kind": "stazione_treno",
+    "linee_bus_vicine": [
+     "202"
+    ],
+    "bike_sharing_m": 3118
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.78029,
+     41.14924
+    ]
+   },
+   "properties": {
+    "operatore": "Ferrotramviaria",
+    "stazione": "Palese",
+    "direzione_principale": "verso Macchie",
+    "treni_feriale": 32,
+    "intervallo_feriale_min": 62,
+    "primo_feriale": "04:56",
+    "ultimo_feriale": "22:58",
+    "treni_sabato": 32,
+    "intervallo_sabato_min": 62,
+    "primo_sabato": "04:56",
+    "ultimo_sabato": "22:58",
+    "validita": "2026-12-16..2027-12-31",
+    "kind": "stazione_treno",
+    "linee_bus_vicine": [],
+    "bike_sharing_m": 4994
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.76898,
+     41.14796
+    ]
+   },
+   "properties": {
+    "operatore": "Ferrotramviaria",
+    "stazione": "Macchie",
+    "direzione_principale": "verso Palese",
+    "treni_feriale": 32,
+    "intervallo_feriale_min": 51,
+    "primo_feriale": "04:59",
+    "ultimo_feriale": "23:00",
+    "treni_sabato": 32,
+    "intervallo_sabato_min": 51,
+    "primo_sabato": "04:59",
+    "ultimo_sabato": "23:00",
+    "validita": "2026-12-16..2027-12-31",
+    "kind": "stazione_treno",
+    "linee_bus_vicine": [],
+    "bike_sharing_m": 5885
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.86876,
+     41.11835
+    ]
+   },
+   "properties": {
+    "operatore": "Ferrovie Appulo Lucane",
+    "stazione": "Bari Centrale",
+    "direzione_principale": "verso Bari Scalo",
+    "treni_feriale": 42,
+    "intervallo_feriale_min": 49,
+    "primo_feriale": "04:11",
+    "ultimo_feriale": "23:10",
+    "treni_sabato": 42,
+    "intervallo_sabato_min": 49,
+    "primo_sabato": "04:11",
+    "ultimo_sabato": "23:10",
+    "validita": "2026-09-07..2026-12-31",
+    "kind": "stazione_treno",
+    "linee_bus_vicine": [
+     "301",
+     "302",
+     "501",
+     "502",
+     "503",
+     "504",
+     "601",
+     "802",
+     "901",
+     "BLU",
+     "LILLA",
+     "ROSSA"
+    ],
+    "bike_sharing_m": 142
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.85054,
+     41.11292
+    ]
+   },
+   "properties": {
+    "operatore": "Ferrovie Appulo Lucane",
+    "stazione": "Bari Scalo",
+    "direzione_principale": "verso Bari Policlinico",
+    "treni_feriale": 42,
+    "intervallo_feriale_min": 49,
+    "primo_feriale": "04:20",
+    "ultimo_feriale": "23:04",
+    "treni_sabato": 42,
+    "intervallo_sabato_min": 49,
+    "primo_sabato": "04:20",
+    "ultimo_sabato": "23:04",
+    "validita": "2026-09-07..2026-12-31",
+    "kind": "stazione_treno",
+    "linee_bus_vicine": [
+     "301",
+     "901",
+     "VERDE",
+     "VERDE RINFORZO"
+    ],
+    "bike_sharing_m": 988
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.85174,
+     41.10981
+    ]
+   },
+   "properties": {
+    "operatore": "Ferrovie Appulo Lucane",
+    "stazione": "Bari Policlinico",
+    "direzione_principale": "verso Bari Scalo",
+    "treni_feriale": 42,
+    "intervallo_feriale_min": 45,
+    "primo_feriale": "04:24",
+    "ultimo_feriale": "23:01",
+    "treni_sabato": 42,
+    "intervallo_sabato_min": 45,
+    "primo_sabato": "04:24",
+    "ultimo_sabato": "23:01",
+    "validita": "2026-09-07..2026-12-31",
+    "kind": "stazione_treno",
+    "linee_bus_vicine": [
+     "302",
+     "901",
+     "VERDE",
+     "VERDE RINFORZO"
+    ],
+    "bike_sharing_m": 906
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.87063,
+     41.11723
+    ]
+   },
+   "properties": {
+    "operatore": "Ferrovie del Sud Est",
+    "stazione": "BARI CENTRALE (FC)",
+    "linee": "Linea 1;Linea 1bis",
+    "direzione_principale": "da Bari",
+    "treni_feriale": 50,
+    "intervallo_feriale_min": 43,
+    "primo_feriale": "05:33",
+    "ultimo_feriale": "21:35",
+    "treni_sabato": 50,
+    "intervallo_sabato_min": 43,
+    "primo_sabato": "05:33",
+    "ultimo_sabato": "21:35",
+    "treni_festivo": 24,
+    "intervallo_festivo_min": 48,
+    "primo_festivo": "07:49",
+    "ultimo_festivo": "21:59",
+    "validita": "2026-01-01..2026-12-31",
+    "kind": "stazione_treno",
+    "linee_bus_vicine": [
+     "301",
+     "302",
+     "501",
+     "502",
+     "503",
+     "504",
+     "601",
+     "802",
+     "901",
+     "BLU",
+     "LILLA",
+     "ROSSA"
+    ],
+    "bike_sharing_m": 61
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.87979,
+     41.11743
+    ]
+   },
+   "properties": {
+    "operatore": "Ferrovie del Sud Est",
+    "stazione": "BARI SUD EST",
+    "linee": "Linea 1;Linea 1bis",
+    "direzione_principale": "da Bari",
+    "treni_feriale": 50,
+    "intervallo_feriale_min": 43,
+    "primo_feriale": "05:33",
+    "ultimo_feriale": "21:35",
+    "treni_sabato": 50,
+    "intervallo_sabato_min": 43,
+    "primo_sabato": "05:33",
+    "ultimo_sabato": "21:35",
+    "treni_festivo": 24,
+    "intervallo_festivo_min": 48,
+    "primo_festivo": "07:49",
+    "ultimo_festivo": "21:59",
+    "validita": "2026-01-01..2026-12-31",
+    "kind": "stazione_treno",
+    "linee_bus_vicine": [
+     "503",
+     "504",
+     "601",
+     "802"
+    ],
+    "bike_sharing_m": 535
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.90013,
+     41.09022
+    ]
+   },
+   "properties": {
+    "operatore": "Ferrovie del Sud Est",
+    "stazione": "MUNGIVACCA",
+    "linee": "Linea 1;Linea 1bis",
+    "direzione_principale": "da Bari",
+    "treni_feriale": 50,
+    "intervallo_feriale_min": 43,
+    "primo_feriale": "05:33",
+    "ultimo_feriale": "21:35",
+    "treni_sabato": 50,
+    "intervallo_sabato_min": 43,
+    "primo_sabato": "05:33",
+    "ultimo_sabato": "21:35",
+    "treni_festivo": 24,
+    "intervallo_festivo_min": 48,
+    "primo_festivo": "07:49",
+    "ultimo_festivo": "21:59",
+    "validita": "2026-01-01..2026-12-31",
+    "kind": "stazione_treno",
+    "linee_bus_vicine": [
+     "504"
+    ],
+    "bike_sharing_m": 1485
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.87113,
+     41.06839
+    ]
+   },
+   "properties": {
+    "operatore": "Ferrovie del Sud Est",
+    "stazione": "BARI CEGLIE-CARBONARA",
+    "linee": "Linea 1bis",
+    "direzione_principale": "da Bari",
+    "treni_feriale": 32,
+    "intervallo_feriale_min": 60,
+    "primo_feriale": "05:33",
+    "ultimo_feriale": "21:35",
+    "treni_sabato": 32,
+    "intervallo_sabato_min": 60,
+    "primo_sabato": "05:33",
+    "ultimo_sabato": "21:35",
+    "treni_festivo": 12,
+    "intervallo_festivo_min": 158,
+    "primo_festivo": "08:10",
+    "ultimo_festivo": "21:44",
+    "validita": "2026-01-01..2026-12-31",
+    "kind": "stazione_treno",
+    "linee_bus_vicine": [
+     "404",
+     "405"
+    ],
+    "bike_sharing_m": 2905
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.87178,
+     41.06126
+    ]
+   },
+   "properties": {
+    "operatore": "Ferrovie del Sud Est",
+    "stazione": "BARI LA FITTA",
+    "linee": "Linea 1bis",
+    "direzione_principale": "da Bari",
+    "treni_feriale": 32,
+    "intervallo_feriale_min": 60,
+    "primo_feriale": "05:33",
+    "ultimo_feriale": "21:35",
+    "treni_sabato": 32,
+    "intervallo_sabato_min": 60,
+    "primo_sabato": "05:33",
+    "ultimo_sabato": "21:35",
+    "treni_festivo": 12,
+    "intervallo_festivo_min": 158,
+    "primo_festivo": "08:10",
+    "ultimo_festivo": "21:44",
+    "validita": "2026-01-01..2026-12-31",
+    "kind": "stazione_treno",
+    "linee_bus_vicine": [
+     "404"
+    ],
+    "bike_sharing_m": 3687
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.87027,
+     41.11783
+    ]
+   },
+   "properties": {
+    "operatore": "Trenitalia",
+    "stazione": "BARI CENTRALE",
+    "direzione_principale": "verso BARI ZONA INDUSTRIALE",
+    "treni_feriale": 283,
+    "intervallo_feriale_min": 30,
+    "primo_feriale": "04:15",
+    "ultimo_feriale": "32:10",
+    "treni_sabato": 209,
+    "intervallo_sabato_min": 40,
+    "primo_sabato": "04:15",
+    "ultimo_sabato": "32:10",
+    "treni_festivo": 155,
+    "intervallo_festivo_min": 45,
+    "primo_festivo": "05:20",
+    "ultimo_festivo": "32:10",
+    "validita": "2026-12-19..2027-06-12",
+    "kind": "stazione_treno",
+    "linee_bus_vicine": [
+     "301",
+     "302",
+     "501",
+     "502",
+     "503",
+     "504",
+     "601",
+     "802",
+     "901",
+     "BLU",
+     "LILLA",
+     "ROSSA"
+    ],
+    "bike_sharing_m": 59
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.99439,
+     41.08302
+    ]
+   },
+   "properties": {
+    "operatore": "Trenitalia",
+    "stazione": "BARI TORRE A MARE",
+    "direzione_principale": "verso Bari Torre Quetta",
+    "treni_feriale": 90,
+    "intervallo_feriale_min": 30,
+    "primo_feriale": "05:01",
+    "ultimo_feriale": "23:17",
+    "treni_sabato": 45,
+    "intervallo_sabato_min": 44,
+    "primo_sabato": "05:06",
+    "ultimo_sabato": "23:29",
+    "treni_festivo": 37,
+    "intervallo_festivo_min": 46,
+    "primo_festivo": "05:33",
+    "ultimo_festivo": "23:29",
+    "validita": "2026-12-19..2027-06-12",
+    "kind": "stazione_treno",
+    "linee_bus_vicine": [],
+    "bike_sharing_m": 7299
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.82618,
+     41.12812
+    ]
+   },
+   "properties": {
+    "operatore": "Trenitalia",
+    "stazione": "BARI ZONA INDUSTRIALE",
+    "direzione_principale": "verso BARI PALESE MACCHIE",
+    "treni_feriale": 63,
+    "intervallo_feriale_min": 30,
+    "primo_feriale": "04:21",
+    "ultimo_feriale": "22:21",
+    "treni_sabato": 41,
+    "intervallo_sabato_min": 48,
+    "primo_sabato": "04:21",
+    "ultimo_sabato": "23:58",
+    "treni_festivo": 29,
+    "intervallo_festivo_min": 89,
+    "primo_festivo": "06:45",
+    "ultimo_festivo": "23:58",
+    "validita": "2026-12-19..2027-06-12",
+    "kind": "stazione_treno",
+    "linee_bus_vicine": [
+     "BLU"
+    ],
+    "bike_sharing_m": 1443
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.91581,
+     41.11158
+    ]
+   },
+   "properties": {
+    "operatore": "Trenitalia",
+    "stazione": "Bari Torre Quetta",
+    "direzione_principale": "verso BARI TORRE A MARE",
+    "treni_feriale": 62,
+    "intervallo_feriale_min": 30,
+    "primo_feriale": "05:39",
+    "ultimo_feriale": "23:11",
+    "treni_sabato": 45,
+    "intervallo_sabato_min": 58,
+    "primo_sabato": "05:12",
+    "ultimo_sabato": "23:35",
+    "treni_festivo": 37,
+    "intervallo_festivo_min": 46,
+    "primo_festivo": "06:42",
+    "ultimo_festivo": "23:35",
+    "validita": "2026-12-19..2027-06-12",
+    "kind": "stazione_treno",
+    "linee_bus_vicine": [
+     "702"
+    ],
+    "bike_sharing_m": 25
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.76741,
+     41.15155
+    ]
+   },
+   "properties": {
+    "operatore": "Trenitalia",
+    "stazione": "BARI PALESE MACCHIE",
+    "direzione_principale": "verso BARI S.SPIRITO",
+    "treni_feriale": 62,
+    "intervallo_feriale_min": 30,
+    "primo_feriale": "04:26",
+    "ultimo_feriale": "23:25",
+    "treni_sabato": 42,
+    "intervallo_sabato_min": 48,
+    "primo_sabato": "04:26",
+    "ultimo_sabato": "24:03",
+    "treni_festivo": 30,
+    "intervallo_festivo_min": 89,
+    "primo_festivo": "06:50",
+    "ultimo_festivo": "24:03",
+    "validita": "2026-12-19..2027-06-12",
+    "kind": "stazione_treno",
+    "linee_bus_vicine": [
+     "101"
+    ],
+    "bike_sharing_m": 6103
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.74632,
+     41.15966
+    ]
+   },
+   "properties": {
+    "operatore": "Trenitalia",
+    "stazione": "BARI S.SPIRITO",
+    "direzione_principale": "verso GIOVINAZZO",
+    "treni_feriale": 61,
+    "intervallo_feriale_min": 30,
+    "primo_feriale": "04:29",
+    "ultimo_feriale": "23:22",
+    "treni_sabato": 42,
+    "intervallo_sabato_min": 48,
+    "primo_sabato": "04:29",
+    "ultimo_sabato": "24:06",
+    "treni_festivo": 30,
+    "intervallo_festivo_min": 60,
+    "primo_festivo": "06:53",
+    "ultimo_festivo": "24:06",
+    "validita": "2026-12-19..2027-06-12",
+    "kind": "stazione_treno",
+    "linee_bus_vicine": [],
+    "bike_sharing_m": 8050
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.8868,
+     41.11727
+    ]
+   },
+   "properties": {
+    "operatore": "Trenitalia",
+    "stazione": "MARCONI",
+    "direzione_principale": "verso BARI CENTRALE",
+    "treni_feriale": 60,
+    "intervallo_feriale_min": 30,
+    "primo_feriale": "05:05",
+    "ultimo_feriale": "23:06",
+    "treni_sabato": 46,
+    "intervallo_sabato_min": 57,
+    "primo_sabato": "05:18",
+    "ultimo_sabato": "23:41",
+    "treni_festivo": 38,
+    "intervallo_festivo_min": 46,
+    "primo_festivo": "05:23",
+    "ultimo_festivo": "23:41",
+    "validita": "2026-12-19..2027-06-12",
+    "kind": "stazione_treno",
+    "linee_bus_vicine": [
+     "601",
+     "702",
+     "802",
+     "ROSSA"
+    ],
+    "bike_sharing_m": 57
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.8979,
+     41.11529
+    ]
+   },
+   "properties": {
+    "operatore": "Trenitalia",
+    "stazione": "BARI PARCO SUD",
+    "direzione_principale": "verso MARCONI",
+    "treni_feriale": 55,
+    "intervallo_feriale_min": 30,
+    "primo_feriale": "05:08",
+    "ultimo_feriale": "23:08",
+    "treni_sabato": 45,
+    "intervallo_sabato_min": 58,
+    "primo_sabato": "05:15",
+    "ultimo_sabato": "23:38",
+    "treni_festivo": 37,
+    "intervallo_festivo_min": 46,
+    "primo_festivo": "05:26",
+    "ultimo_festivo": "23:38",
+    "validita": "2026-12-19..2027-06-12",
+    "kind": "stazione_treno",
+    "linee_bus_vicine": [
+     "601",
+     "802"
+    ],
+    "bike_sharing_m": 187
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.81317,
+     41.10297
+    ]
+   },
+   "properties": {
+    "operatore": "Trenitalia",
+    "stazione": "Villaggio Lav.",
+    "direzione_principale": "verso Modugno (new)",
+    "treni_feriale": 32,
+    "intervallo_feriale_min": 60,
+    "primo_feriale": "05:36",
+    "ultimo_feriale": "22:51",
+    "treni_sabato": 32,
+    "intervallo_sabato_min": 70,
+    "primo_sabato": "05:36",
+    "ultimo_sabato": "23:43",
+    "treni_festivo": 16,
+    "intervallo_festivo_min": 110,
+    "primo_festivo": "07:24",
+    "ultimo_festivo": "22:27",
+    "validita": "2026-12-19..2027-06-12",
+    "kind": "stazione_treno",
+    "linee_bus_vicine": [
+     "902"
+    ],
+    "bike_sharing_m": 3292
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.84723,
+     41.04381
+    ]
+   },
+   "properties": {
+    "operatore": "Trenitalia",
+    "stazione": "LOSETO",
+    "direzione_principale": "verso BARI SANTA RITA",
+    "treni_feriale": 32,
+    "intervallo_feriale_min": 60,
+    "primo_feriale": "06:21",
+    "ultimo_feriale": "22:09",
+    "treni_sabato": 32,
+    "intervallo_sabato_min": 60,
+    "primo_sabato": "06:21",
+    "ultimo_sabato": "22:09",
+    "treni_festivo": 14,
+    "intervallo_festivo_min": 120,
+    "primo_festivo": "08:21",
+    "ultimo_festivo": "22:09",
+    "validita": "2026-12-19..2027-06-12",
+    "kind": "stazione_treno",
+    "linee_bus_vicine": [
+     "402",
+     "403"
+    ],
+    "bike_sharing_m": 5665
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.85142,
+     41.07307
+    ]
+   },
+   "properties": {
+    "operatore": "Trenitalia",
+    "stazione": "BARI SANTA RITA",
+    "direzione_principale": "verso BARI CENTRALE",
+    "treni_feriale": 32,
+    "intervallo_feriale_min": 60,
+    "primo_feriale": "06:15",
+    "ultimo_feriale": "22:15",
+    "treni_sabato": 32,
+    "intervallo_sabato_min": 60,
+    "primo_sabato": "06:15",
+    "ultimo_sabato": "22:15",
+    "treni_festivo": 14,
+    "intervallo_festivo_min": 120,
+    "primo_festivo": "08:15",
+    "ultimo_festivo": "22:15",
+    "validita": "2026-12-19..2027-06-12",
+    "kind": "stazione_treno",
+    "linee_bus_vicine": [
+     "402",
+     "403"
+    ],
+    "bike_sharing_m": 2439
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.870457,
+     41.11834
+    ]
+   },
+   "properties": {
+    "kind": "bike_sharing",
+    "nome": "Bari Centrale - Piazza Moro",
+    "operatore": "Vaimoo"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.887461,
+     41.117151
+    ]
+   },
+   "properties": {
+    "kind": "bike_sharing",
+    "nome": "Bari Marconi",
+    "operatore": "Vaimoo"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.852094,
+     41.125261
+    ]
+   },
+   "properties": {
+    "kind": "bike_sharing",
+    "nome": "Brigata Regina - Corso Mazzini",
+    "operatore": "Vaimoo"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.845373,
+     41.136632
+    ]
+   },
+   "properties": {
+    "kind": "bike_sharing",
+    "nome": "C.U.S. Bari",
+    "operatore": "Vaimoo"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.874354,
+     41.119962
+    ]
+   },
+   "properties": {
+    "kind": "bike_sharing",
+    "nome": "Caserma Picca - Piazzetta Sant'Antonio",
+    "operatore": "Vaimoo"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.866001,
+     41.127254
+    ]
+   },
+   "properties": {
+    "kind": "bike_sharing",
+    "nome": "Castello Svevo - Piazza Massari",
+    "operatore": "Vaimoo"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.873272,
+     41.109144
+    ]
+   },
+   "properties": {
+    "kind": "bike_sharing",
+    "nome": "Chiesa Russa",
+    "operatore": "Vaimoo"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.872385,
+     41.124611
+    ]
+   },
+   "properties": {
+    "kind": "bike_sharing",
+    "nome": "Corso Cavour - CCIAA Bari",
+    "operatore": "Vaimoo"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.872541,
+     41.122284
+    ]
+   },
+   "properties": {
+    "kind": "bike_sharing",
+    "nome": "Corso Cavour - Via Dante",
+    "operatore": "Vaimoo"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.862631,
+     41.118205
+    ]
+   },
+   "properties": {
+    "kind": "bike_sharing",
+    "nome": "Corso Italia - Metro Quintino Sella",
+    "operatore": "Vaimoo"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.870668,
+     41.12617
+    ]
+   },
+   "properties": {
+    "kind": "bike_sharing",
+    "nome": "Corso Vittorio Emanuele II - Gironda",
+    "operatore": "Vaimoo"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.837907,
+     41.137627
+    ]
+   },
+   "properties": {
+    "kind": "bike_sharing",
+    "nome": "Fiera Ingresso Monumentale",
+    "operatore": "Vaimoo"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.844057,
+     41.134191
+    ]
+   },
+   "properties": {
+    "kind": "bike_sharing",
+    "nome": "Fiera del Levante - Ingresso Orientale",
+    "operatore": "Vaimoo"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.862887,
+     41.12551
+    ]
+   },
+   "properties": {
+    "kind": "bike_sharing",
+    "nome": "Garibaldi - Corso Vittorio Emanuele II",
+    "operatore": "Vaimoo"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.873249,
+     41.113404
+    ]
+   },
+   "properties": {
+    "kind": "bike_sharing",
+    "nome": "Giardino de Bellis",
+    "operatore": "Vaimoo"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.867337,
+     41.123214
+    ]
+   },
+   "properties": {
+    "kind": "bike_sharing",
+    "nome": "INPS Via Putignani",
+    "operatore": "Vaimoo"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.858884,
+     41.119884
+    ]
+   },
+   "properties": {
+    "kind": "bike_sharing",
+    "nome": "Mercato Via Ravanas",
+    "operatore": "Vaimoo"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.865221,
+     41.108089
+    ]
+   },
+   "properties": {
+    "kind": "bike_sharing",
+    "nome": "Mercato coperto Santa Scolastica",
+    "operatore": "Vaimoo"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.888461,
+     41.100269
+    ]
+   },
+   "properties": {
+    "kind": "bike_sharing",
+    "nome": "Ospedale Papa Giovanni XXIII - Campus X",
+    "operatore": "Vaimoo"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.857442,
+     41.123321
+    ]
+   },
+   "properties": {
+    "kind": "bike_sharing",
+    "nome": "Palazzo di giustizia",
+    "operatore": "Vaimoo"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.892686,
+     41.117556
+    ]
+   },
+   "properties": {
+    "kind": "bike_sharing",
+    "nome": "Pane e Pomodoro",
+    "operatore": "Vaimoo"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.875034,
+     41.100948
+    ]
+   },
+   "properties": {
+    "kind": "bike_sharing",
+    "nome": "Parco 2 Giugno - Viale Einaudi",
+    "operatore": "Vaimoo"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.896911,
+     41.116798
+    ]
+   },
+   "properties": {
+    "kind": "bike_sharing",
+    "nome": "Park&Ride Pane e pomodoro",
+    "operatore": "Vaimoo"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.874848,
+     41.105488
+    ]
+   },
+   "properties": {
+    "kind": "bike_sharing",
+    "nome": "Park&Ride Parco 2 Giugno",
+    "operatore": "Vaimoo"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.853928,
+     41.128095
+    ]
+   },
+   "properties": {
+    "kind": "bike_sharing",
+    "nome": "Park&Ride Vittorio Veneto",
+    "operatore": "Vaimoo"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.867233,
+     41.120537
+    ]
+   },
+   "properties": {
+    "kind": "bike_sharing",
+    "nome": "Piazza Cesare Battisti",
+    "operatore": "Vaimoo"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.878746,
+     41.122482
+    ]
+   },
+   "properties": {
+    "kind": "bike_sharing",
+    "nome": "Piazza Diaz",
+    "operatore": "Vaimoo"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.86734,
+     41.129456
+    ]
+   },
+   "properties": {
+    "kind": "bike_sharing",
+    "nome": "Piazza Federico II di Svevia",
+    "operatore": "Vaimoo"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.861055,
+     41.122752
+    ]
+   },
+   "properties": {
+    "kind": "bike_sharing",
+    "nome": "Piazza Risorgimento - Via Manzoni",
+    "operatore": "Vaimoo"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.869288,
+     41.121325
+    ]
+   },
+   "properties": {
+    "kind": "bike_sharing",
+    "nome": "Piazza Umberto - Via Sparano",
+    "operatore": "Vaimoo"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.864812,
+     41.103525
+    ]
+   },
+   "properties": {
+    "kind": "bike_sharing",
+    "nome": "Piazza dei Papi",
+    "operatore": "Vaimoo"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.872387,
+     41.126742
+    ]
+   },
+   "properties": {
+    "kind": "bike_sharing",
+    "nome": "Piazza del Ferrarese",
+    "operatore": "Vaimoo"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.88648,
+     41.100699
+    ]
+   },
+   "properties": {
+    "kind": "bike_sharing",
+    "nome": "Pietro Sette",
+    "operatore": "Vaimoo"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.862233,
+     41.111788
+    ]
+   },
+   "properties": {
+    "kind": "bike_sharing",
+    "nome": "Policlinico di Bari",
+    "operatore": "Vaimoo"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.883464,
+     41.11044
+    ]
+   },
+   "properties": {
+    "kind": "bike_sharing",
+    "nome": "Politecnico - Ingresso Via Amendola",
+    "operatore": "Vaimoo"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.880121,
+     41.10782
+    ]
+   },
+   "properties": {
+    "kind": "bike_sharing",
+    "nome": "Politecnico di Bari - Ingresso Via Orabona",
+    "operatore": "Vaimoo"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.860244,
+     41.128141
+    ]
+   },
+   "properties": {
+    "kind": "bike_sharing",
+    "nome": "Porto di Bari - Varco Pizzoli",
+    "operatore": "Vaimoo"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.867937,
+     41.126268
+    ]
+   },
+   "properties": {
+    "kind": "bike_sharing",
+    "nome": "Prefettura",
+    "operatore": "Vaimoo"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.913504,
+     41.107377
+    ]
+   },
+   "properties": {
+    "kind": "bike_sharing",
+    "nome": "Regione Puglia",
+    "operatore": "Vaimoo"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.874015,
+     41.124044
+    ]
+   },
+   "properties": {
+    "kind": "bike_sharing",
+    "nome": "Teatro Petruzzelli",
+    "operatore": "Vaimoo"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.91578,
+     41.111806
+    ]
+   },
+   "properties": {
+    "kind": "bike_sharing",
+    "nome": "Torre Quetta",
+    "operatore": "Vaimoo"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.854903,
+     41.096812
+    ]
+   },
+   "properties": {
+    "kind": "bike_sharing",
+    "nome": "Via Camillo Rosalba",
+    "operatore": "Vaimoo"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.870127,
+     41.116831
+    ]
+   },
+   "properties": {
+    "kind": "bike_sharing",
+    "nome": "Via Capruzzi - Largo Sorrentino",
+    "operatore": "Vaimoo"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.864594,
+     41.116564
+    ]
+   },
+   "properties": {
+    "kind": "bike_sharing",
+    "nome": "Via Capruzzi - Viale Salandra",
+    "operatore": "Vaimoo"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.872848,
+     41.117064
+    ]
+   },
+   "properties": {
+    "kind": "bike_sharing",
+    "nome": "Via Capruzzi - Viale Unità d'Italia",
+    "operatore": "Vaimoo"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.867555,
+     41.09659
+    ]
+   },
+   "properties": {
+    "kind": "bike_sharing",
+    "nome": "Via Giulio Petroni",
+    "operatore": "Vaimoo"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.86182,
+     41.093556
+    ]
+   },
+   "properties": {
+    "kind": "bike_sharing",
+    "nome": "Via Lucarelli",
+    "operatore": "Vaimoo"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.85199,
+     41.098435
+    ]
+   },
+   "properties": {
+    "kind": "bike_sharing",
+    "nome": "Via Pappacena",
+    "operatore": "Vaimoo"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.870065,
+     41.125423
+    ]
+   },
+   "properties": {
+    "kind": "bike_sharing",
+    "nome": "Via Sparano - Via Piccinni",
+    "operatore": "Vaimoo"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.847618,
+     41.124809
+    ]
+   },
+   "properties": {
+    "kind": "bike_sharing",
+    "nome": "Via Tommaso Fiore - Cimitero Monumentale",
+    "operatore": "Vaimoo"
+   }
+  }
+ ]
+}
