@@ -444,8 +444,25 @@ for (const chi of ["a", "b"]) {
     imposta(chi, [+r.lat, +r.lon], etichetta(r));
     input.blur();
   };
+  const avviso = html => {   // riga informativa in fondo alla tendina, con link alla spiegazione
+    const li = document.createElement("li");
+    li.className = "vuoto";
+    li.innerHTML = html + " <a href=\"#perche\">Perché?</a>";
+    li.onmousedown = ev => {
+      ev.preventDefault();
+      if (ev.target.tagName !== "A") return;
+      lista.innerHTML = ""; input.blur();
+      const d = document.getElementById("perche");
+      d.open = true; d.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    };
+    lista.appendChild(li);
+  };
   const disegnaLista = () => {
     lista.innerHTML = "";
+    if (!risultati.length && ultima) {   // nessun risultato: un suggerimento al posto della lista vuota
+      avviso("Nessun risultato. Prova solo il nome della via o clicca sulla mappa.");
+      return;
+    }
     risultati.forEach((r, i) => {
       const li = document.createElement("li");
       li.textContent = etichetta(r);
@@ -453,6 +470,9 @@ for (const chi of ["a", "b"]) {
       li.onmousedown = ev => { ev.preventDefault(); scegli(r); };
       lista.appendChild(li);
     });
+    // civico scritto ma assente in OSM: si trova la via, non il numero
+    if (risultati.length && /\b\d+\s*[a-z]?\b/i.test(ultima) && !risultati.some(r => r.address && r.address.house_number))
+      avviso("Numero civico non trovato: scegli la via e trascina il segnaposto nel punto giusto.");
   };
   const interroga = async q => {
     ultima = q;
@@ -466,7 +486,7 @@ for (const chi of ["a", "b"]) {
   input.addEventListener("input", () => {
     clearTimeout(timer);
     const q = input.value.trim();
-    if (q.length < 3) { lista.innerHTML = ""; return; }
+    if (q.length < 3) { lista.innerHTML = ""; risultati = []; ultima = ""; return; }
     timer = setTimeout(() => interroga(q), 450);   // Nominatim: massimo una richiesta al secondo
   });
   input.addEventListener("keydown", ev => {
