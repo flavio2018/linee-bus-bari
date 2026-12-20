@@ -24,7 +24,9 @@ USCITA = ROOT / "webapp" / "rete.js"
 USCITA_PEDONI = ROOT / "webapp" / "pedoni.js"
 RAGGIO_NODO = 30        # m: fermate di linee diverse entro questo raggio = stessa fermata
 RAGGIO_COPPIA_BRT = 45  # m: fermate BRT gemelle, una per lato della strada
-GIRO_CHIUSO = 200       # m: un percorso BRT che finisce entro questa distanza dall'inizio è un giro
+GIRO_CHIUSO = 200       # m: un giro BRT deve finire entro questa distanza dall'inizio
+TRATTINO = 40           # m: gruppo di pezzi attaccati più corto di così = trattino di un tratteggio
+FUORI_PERCORSO = 50     # m: fermata più lontana di così dal percorso (es. su un tratteggio) = esclusa
 PONTE_MAX = 80          # m: buchi fra tratti di percorso colmati automaticamente
 PASSO = 10              # m: densificazione dei percorsi
 
@@ -100,6 +102,47 @@ class GrafoPercorso:
         return dist[t], seq[::-1]
 
 
+def lunghezza(u):
+    return float(np.hypot(*np.diff(u, axis=0).T).sum())
+
+
+def senza_tratteggi(parti):
+    """Toglie dal percorso i tratti tratteggiati, cioè i prolungamenti in progetto non ancora
+    in servizio (es. la BLU verso il parcheggio di Lamasinata).
+
+    Nel PDF ogni trattino è un pezzo a sé (o due attaccati, agli angoli): un gruppo di pezzi
+    che si toccano lungo pochi metri, con altri trattini vicini. Le linee continue sono
+    gruppi lunghi centinaia di metri. Restituisce i pezzi rimasti e quanti trattini ha tolto.
+    """
+    parti = [q for q in parti if len(q) > 1]
+    U = [utm(q) for q in parti]
+    E = np.vstack([u[[0, -1]] for u in U])
+    di = np.repeat(np.arange(len(U)), 2)
+    gruppo = cluster(E, 2)                         # estremi che coincidono
+    unito = list(range(len(U)))                    # union-find dei pezzi attaccati
+
+    def radice(i):
+        while unito[i] != i:
+            i = unito[i]
+        return i
+
+    for g in range(gruppo.max() + 1):
+        pezzi = di[gruppo == g]
+        for j in pezzi[1:]:
+            unito[radice(j)] = radice(pezzi[0])
+    comp = np.array([radice(i) for i in range(len(U))])
+    lung = defaultdict(float)
+    for i, u in enumerate(U):
+        lung[comp[i]] += lunghezza(u)
+    corto = np.array([lung[c] < TRATTINO for c in comp])
+    albero = cKDTree(E)
+    trattino = corto.copy()
+    for i in np.flatnonzero(corto):
+        vicini = {di[j] for e in (2 * i, 2 * i + 1) for j in albero.query_ball_point(E[e], TRATTINO)}
+        trattino[i] = any(corto[j] and comp[j] != comp[i] for j in vicini)
+    return [q for q, t in zip(parti, trattino) if not t], int(trattino.sum())
+
+
 def catena(parti):
     """Concatena i tratti di un percorso BRT in un unico giro orientato.
 
@@ -121,30 +164,23 @@ def catena(parti):
     return densifica(np.vstack(giro))
 
 
-def giro_brt(f, S):
-    """Fermate di una linea BRT nell'ordine di marcia, con le tratte e se va nei due sensi.
+def giro_brt(parti, S):
+    """Fermate di una linea BRT nell'ordine di marcia, le tratte e il punto in cui comincia il giro.
 
     Le BRT vanno da un capolinea all'altro e tornano, in parte sulle stesse strade (con una
     fermata per lato) e in parte su strade diverse (anelli a senso unico). Ogni fermata va
     sul passaggio del giro che la lascia sul lato destro; una fermata senza gemella
     sull'altro lato serve tutti i passaggi che le scorrono accanto.
     """
-    C = catena(f["geometry"]["coordinates"])
+    C = catena(parti)
+    if np.hypot(*(C[-1] - C[0])) > GIRO_CHIUSO:
+        print(f"attenzione: il giro non si chiude ({np.hypot(*(C[-1] - C[0])):.0f} m fra inizio e fine)")
     s = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(C, axis=0).T))])
     T = np.gradient(C, axis=0)
     albero = cKDTree(C)
     coppia = cluster(S, RAGGIO_COPPIA_BRT)
     gemelle = np.bincount(coppia)[coppia] > 1
-    if np.hypot(*(C[-1] - C[0])) > GIRO_CHIUSO:
-        # tracciato disegnato una volta sola (BLU): stesse strade nei due sensi,
-        # una fermata per coppia, in ordine lungo il tracciato
-        P = np.array([S[coppia == k].mean(0) for k in range(coppia.max() + 1)])
-        i = np.sort(albero.query(P)[1])
-        P = P[np.argsort(albero.query(P)[1])]
-        tratte = [{"m": round(float(s[b] - s[a])), "g": wgs(np.vstack([P[n], C[a:b + 1:3], C[b], P[n + 1]]))}
-                  for n, (a, b) in enumerate(zip(i[:-1], i[1:]))]
-        return P, tratte, True
-    voci = []
+    voci, accanto = [], defaultdict(list)       # accanto[coppia]: passaggi entro 25 m (i, distanza, fermata)
     for k, p in enumerate(S):
         vicini = sorted(albero.query_ball_point(p, 40)) or [int(albero.query(p)[1])]
         passaggi = []                                   # gruppi di punti contigui del giro
@@ -160,11 +196,19 @@ def giro_brt(f, S):
             migliori.append((i, float(np.hypot(*v)), float(T[i][0] * v[1] - T[i][1] * v[0])))
         if gemelle[k]:
             scelti = [i for i, d, lato in migliori if lato < 0 or d < 3]   # a destra del senso di marcia
+            accanto[coppia[k]] += [(i, d, k) for i, d, _ in migliori if d < 25]
         else:
             scelti = [i for i, d, _ in migliori if d < 25]
         if not scelti:
             scelti = [min(migliori, key=lambda m: m[1])[0]]
         voci += [(int(i), k) for i in scelti]
+    # una coppia ha una fermata per lato, quindi serve ogni passaggio che le scorre accanto: se il
+    # lato non basta a sceglierla (es. BLU: simboli disegnati entrambi sulla linea dell'andata),
+    # il passaggio rimasto scoperto prende la fermata della coppia più vicina
+    for gruppo in accanto.values():
+        for i, d, k in sorted(gruppo, key=lambda x: x[1]):
+            if not any(abs(s[i] - s[j]) < 60 for j, kk in voci if coppia[kk] == coppia[k]):
+                voci.append((int(i), k))
     voci.sort()
     ordinate = []
     for i, k in voci:                                   # una sola fermata ogni 15 m di giro
@@ -179,38 +223,23 @@ def giro_brt(f, S):
             chiusura = float(np.hypot(*(C[-1] - C[0])))
             lung, geo = s[-1] - s[i] + chiusura + s[j], np.vstack([C[i:], C[:j + 1]])
         tratte.append({"m": round(float(lung)), "g": wgs(np.vstack([geo[::3], geo[-1:]]))})
-    # direzione: verso il capolinea opposto fino alla fermata più lontana dalla partenza, poi ritorno
-    return P, tratte, False
+    return P, tratte, C[0]
 
 
-PAROLE_GENERICHE = {"piazza", "via", "viale", "corso", "parco", "largo", "lido", "ospedale"}
+def versi_brt(P, inizio, capi):
+    """Direzione da annunciare a ogni fermata di un giro BRT ("A > B > A").
 
-
-def versi_brt(P, nomi, capi, bidir):
-    """Direzione da annunciare a ogni fermata di una BRT ("A > B > A").
-
-    I capolinea sono le due fermate più lontane fra loro; quale sia A e quale B si capisce
-    dai nomi delle strade vicine (es. MARATONA -> "Via di Maratona"). Nel giro si va verso
-    il capolinea che viene dopo; una linea nei due sensi ha una direzione per senso.
+    I capolinea sono le due fermate più lontane fra loro. Nel PDF il giro è disegnato nel
+    senso di marcia a partire da A (verificato su tutte le BRT), quindi A è il capolinea più
+    vicino all'inizio del disegno. Da A fino a B (escluso) si va verso B, poi si torna verso A;
+    il giro è circolare, quindi gli indici si contano a partire da A.
     """
     D = np.hypot(*(P[:, None] - P[None]).transpose(2, 0, 1))
-    t1, t2 = sorted(np.unravel_index(np.argmax(D), D.shape)) if not bidir else (0, len(P) - 1)
-    nomi = [x.lower() for x in nomi]
-
-    def capo(i):
-        vicine = " ".join(nomi[max(0, i - 2):i + 3])
-        for c in (0, 1):
-            if any(w in vicine for w in capi[c].lower().split() if len(w) > 3 and w not in PAROLE_GENERICHE):
-                return c
-        return None
-
-    c1, c2 = capo(t1), capo(t2)
-    if c1 is None or c1 == c2:
-        c1 = 1 - c2 if c2 is not None else 0
-    c2 = 1 - c1
-    if bidir:
-        return [capi[c2]] * len(P), [capi[c1]] * len(P)
-    return [capi[c2] if t1 <= n < t2 else capi[c1] for n in range(len(P))], None
+    a, b = np.unravel_index(np.argmax(D), D.shape)
+    if np.hypot(*(P[a] - inizio)) > np.hypot(*(P[b] - inizio)):
+        a, b = b, a
+    n = len(P)
+    return [capi[1] if (k - a) % n < (b - a) % n else capi[0] for k in range(n)]
 
 
 def cluster(pts, raggio):
@@ -305,11 +334,16 @@ def main():
             fermate[f["properties"]["id"]].append(f)
 
     # 1. sequenza di fermate (in UTM) per ogni linea
-    sequenze, brt = {}, {}
+    sequenze, brt, parti = {}, {}, {}
     for lid, f in percorsi.items():
+        parti[lid], n = senza_tratteggi(f["geometry"]["coordinates"])
         P = utm([s["geometry"]["coordinates"] for s in fermate[lid]])
+        d, _ = cKDTree(np.vstack([densifica(utm(q)) for q in parti[lid]])).query(P)
+        if n or (d > FUORI_PERCORSO).any():
+            print(f"{lid}: tolti {n} trattini e {(d > FUORI_PERCORSO).sum()} fermate fuori dal percorso")
+        P = P[d <= FUORI_PERCORSO]
         if f["properties"]["tipo"] == "BRT":
-            P, *brt[lid] = giro_brt(f, P)
+            P, *brt[lid] = giro_brt(parti[lid], P)
         sequenze[lid] = P
 
     # 2. fermate fisiche condivise fra linee
@@ -328,13 +362,12 @@ def main():
         P = sequenze[lid]
         nodi = [int(x) for x in et[pos:pos + len(P)]]
         pos += len(P)
-        tratte, bidir = brt.get(lid, ([], False))
-        versi = ritorno = None
+        tratte, inizio = brt.get(lid, ([], None))
+        versi = None
         if lid in brt:
-            capi = [x.strip() for x in p["descrizione"].split(">")]
-            versi, ritorno = versi_brt(P, [nome_fermata[k] for k in nodi], capi, bidir)
+            versi = versi_brt(P, inizio, [x.strip() for x in p["descrizione"].split(">")])
         approx = 0
-        g = GrafoPercorso(f["geometry"]["coordinates"])
+        g = GrafoPercorso(parti[lid])
         _, vert = g.albero.query(P)
         for i in range(len(P) - 1 if lid not in brt else 0):
             retta = float(np.hypot(*(P[i + 1] - P[i])))
@@ -345,15 +378,15 @@ def main():
             else:
                 geo = np.vstack([P[i], g.P[seq][::3], g.P[seq[-1]], P[i + 1]])
             tratte.append({"m": round(lung), "g": wgs(geo)})
-        circolare = p["direzione"] == "circolare" or (lid in brt and not bidir)
+        circolare = p["direzione"] == "circolare" or lid in brt
         tot = sum(t["m"] for t in tratte) / 1000
         diagnosi.append((lid, len(P), round(tot, 1), p["lunghezza_km"], approx))
         linee.append({
             "id": lid, "linea": p["linea"], "dir": p["direzione"], "tipo": p["tipo"],
             "colore": p["colore"], "descr": p["descrizione"],
-            "circolare": circolare, "bidir": bidir, "versi": versi, "versi_ritorno": ritorno,
+            "circolare": circolare, "versi": versi,
             "fermate": nodi, "tratte": tratte,
-            "geo": [[[round(y, 6), round(x, 6)] for x, y in parte] for parte in f["geometry"]["coordinates"]],
+            "geo": [[[round(y, 6), round(x, 6)] for x, y in parte] for parte in parti[lid]],
         })
 
     pedoni = grafo_pedonale()

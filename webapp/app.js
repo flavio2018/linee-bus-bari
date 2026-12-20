@@ -37,8 +37,7 @@ const KX = 111320 * Math.cos(41.1 * Math.PI / 180), KY = 110950;
 const dist = (a, b) => Math.hypot((a[0] - b[0]) * KY, (a[1] - b[1]) * KX);   // [lat,lon] -> m
 
 // ---------- rete: varianti di linea ----------
-// Le TPL hanno un senso solo (andata e ritorno sono linee distinte); le BRT sono giri
-// A > B > A; solo la BLU, disegnata una volta sola, si percorre nei due sensi.
+// Le TPL hanno un senso solo (andata e ritorno sono linee distinte); le BRT sono giri A > B > A.
 // versi[i] = direzione indicata a chi sale alla i-esima fermata.
 const FERMATE = RETE.fermate;
 const S = FERMATE.length;
@@ -46,19 +45,13 @@ const VAR = [];
 for (const L of RETE.linee) {
   const base = { L, tipo: L.tipo, colore: L.colore, nome: L.linea };
   const capi = L.descr.split(">").map(x => x.trim());
-  if (L.bidir) {
-    VAR.push({ ...base, fermate: L.fermate, tratte: L.tratte, versi: L.versi });
-    VAR.push({ ...base, fermate: [...L.fermate].reverse(), versi: L.versi_ritorno,
-      tratte: L.tratte.map(t => ({ m: t.m, g: [...t.g].reverse() })).reverse() });
-  } else {
-    const tratte = [...L.tratte];
-    if (L.circolare && tratte.length < L.fermate.length) {   // il giro prosegue: dall'ultima fermata alla prima
-      const a = FERMATE[L.fermate[L.fermate.length - 1]].pos, b = FERMATE[L.fermate[0]].pos;
-      tratte.push({ m: Math.round(dist(a, b) * TORTUOSITA), g: [a, b] });
-    }
-    const verso = L.dir === "circolare" ? "circolare" : capi[capi.length - 1];
-    VAR.push({ ...base, fermate: L.fermate, tratte, versi: L.versi || L.fermate.map(() => verso) });
+  const tratte = [...L.tratte];
+  if (L.circolare && tratte.length < L.fermate.length) {   // il giro prosegue: dall'ultima fermata alla prima
+    const a = FERMATE[L.fermate[L.fermate.length - 1]].pos, b = FERMATE[L.fermate[0]].pos;
+    tratte.push({ m: Math.round(dist(a, b) * TORTUOSITA), g: [a, b] });
   }
+  const verso = L.dir === "circolare" ? "circolare" : capi[capi.length - 1];
+  VAR.push({ ...base, fermate: L.fermate, tratte, versi: L.versi || L.fermate.map(() => verso) });
 }
 
 // nodi: 0..S-1 fermate fisiche, poi una per ogni (variante, posizione), infine O e D
