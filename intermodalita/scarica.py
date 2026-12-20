@@ -7,11 +7,15 @@ Fonti:
 - confine comunale di Bari (OpenStreetMap, via Nominatim)
 - pagina del bike sharing Vaimoo di Bari, che contiene le coordinate delle postazioni
 - GTFS AMTAB della rete attuale, servito da BusOne (gratuito solo per uso non commerciale)
+- binari ferroviari da OpenStreetMap (Overpass), per disegnare i tratti in treno nella webapp
 
 Uso: python intermodalita/scarica.py [--forza]
 """
+import json
 import os
 import sys
+import time
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
@@ -53,11 +57,41 @@ def scarica(nome, url, forza=False):
     print(f"  {nome}: {len(dati) / 1024:.0f} kB")
 
 
+OVERPASS = ["https://overpass-api.de/api/interpreter",
+            "https://overpass.kumi.systems/api/interpreter",
+            "https://maps.mail.ru/osm/tools/overpass/api/interpreter"]
+QUERY_BINARI = ('[out:json][timeout:180];'
+                'way["railway"~"^(rail|light_rail|subway|narrow_gauge)$"][!"service"]'
+                '(41.02,16.70,41.19,17.03);out geom;')
+
+
+def scarica_binari(forza=False):
+    dest = SORGENTI / "ferrovie_osm.json"
+    if dest.exists() and not forza:
+        print("  ferrovie_osm.json: già presente")
+        return
+    corpo = urllib.parse.urlencode({"data": QUERY_BINARI}).encode()
+    for tentativo in range(6):
+        for url in OVERPASS:
+            try:
+                req = urllib.request.Request(url, data=corpo, headers={"User-Agent": "linee-bus-bari/1.0"})
+                dati = urllib.request.urlopen(req, timeout=200).read()
+                json.loads(dati)   # Overpass sovraccarico risponde con una pagina HTML
+                dest.write_bytes(dati)
+                print(f"  ferrovie_osm.json: {len(dati) / 1024:.0f} kB da {url}")
+                return
+            except Exception as e:
+                print(f"  ferrovie_osm.json: errore da {url}: {e}")
+        time.sleep(20 * (tentativo + 1))
+    raise SystemExit("impossibile scaricare i binari da Overpass")
+
+
 def main():
     forza = "--forza" in sys.argv
     SORGENTI.mkdir(exist_ok=True)
     for nome, url in FILE.items():
         scarica(nome, url, forza)
+    scarica_binari(forza)
 
 
 if __name__ == "__main__":

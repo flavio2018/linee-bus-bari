@@ -112,6 +112,10 @@ body.articolo { height: auto; background: #f7f8fa; }
 .quando { display: flex; align-items: center; gap: 8px; font-size: 13px; margin: 0 0 10px 30px; }
 .quando input { font: inherit; padding: 4px 6px; border: 1px solid var(--bordo); border-radius: 6px; }
 .quando #fascia { font-size: 12px; color: var(--tenue); }
+.quando select { font: inherit; padding: 3px 4px; border: 1px solid var(--bordo); border-radius: 6px; }
+.quando[hidden] { display: none; }
+.inter { display: flex; align-items: center; gap: 7px; font-size: 13px; margin: 0 0 10px 30px; cursor: pointer; }
+.inter input { margin: 0; accent-color: var(--accento); }
 .opz .orari { font-size: 12px; color: var(--tenue); margin-top: 1px; }
 
 /* "perché non trovo l'indirizzo esatto?": discreto, si apre solo a richiesta */

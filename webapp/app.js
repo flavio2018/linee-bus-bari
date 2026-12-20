@@ -22,12 +22,23 @@ const SOSTA = 0.3;                                   // min persi a ogni fermata
 const TORTUOSITA = 1.3;                              // percorso / linea d'aria, dove manca la rete stradale
 const MAX_CAMBIO_PIEDI = 500;                        // m a piedi fra due fermate per un cambio
 const VIEWBOX = "16.70,41.20,17.05,40.98";           // area di ricerca indirizzi
+// Treni e bike sharing (intermodale.js), usati solo con "Includi treni e bike sharing".
+// Treni: orari reali di un giorno tipo. Bici: nessun dato sulla disponibilità, si assume che ci sia
+// una bici alla partenza e un posto all'arrivo.
+const VEL_BICI = 15000 / 60;                         // m/min
+const SBLOCCO_BICI = 2;                              // min per sbloccare e riconsegnare la bici
+const ORARIO_BICI = [6.5, 24];                       // Vaimoo: 6:30-24 nei feriali (fino alle 2 nel weekend)
+const MAX_BICI = 8000;                               // m: tratta in bici più lunga considerata
+const COLORE_BICI = "#0b8a6f";
+const GIORNO_DI_OGGI = ["d", "f", "f", "f", "f", "f", "s"][new Date().getDay()];
 
 const opz = () => ({
   piedi: +document.getElementById("opt-piedi").value,
   passo: +document.getElementById("opt-passo").value,
   cambio: +document.getElementById("opt-cambi").value,
   ora: minutiDi(document.getElementById("opt-ora").value),   // minuti dalla mezzanotte
+  inter: document.getElementById("opt-inter").checked,
+  giorno: document.getElementById("opt-giorno").value,
 });
 const minutiDi = hhmm => { const [h, m] = hhmm.split(":").map(Number); return h * 60 + m; };
 const hhmm = min => { const x = Math.round(((min % 1440) + 1440) % 1440); return `${Math.floor(x / 60)}:${String(x % 60).padStart(2, "0")}`; };
@@ -41,6 +52,15 @@ const dist = (a, b) => Math.hypot((a[0] - b[0]) * KY, (a[1] - b[1]) * KX);   // 
 // versi[i] = direzione indicata a chi sale alla i-esima fermata.
 const FERMATE = RETE.fermate;
 const S = FERMATE.length;
+// nodi fisici: fermate bus (0..S-1), poi stazioni ferroviarie, poi postazioni del bike sharing
+const OPERATORI = INTERMODALE.operatori;
+const ST0 = S, BI0 = S + INTERMODALE.stazioni.length;
+const NODI = [
+  ...FERMATE.map(f => ({ ...f, tipo: "bus" })),
+  ...INTERMODALE.stazioni.map(s => ({ nome: `Stazione ${s.nome} (${OPERATORI[s.op].nome})`, pos: s.pos, tipo: "treno", op: s.op })),
+  ...INTERMODALE.bici.map(b => ({ nome: `Bike sharing ${b.nome}`, pos: b.pos, tipo: "bici" })),
+];
+const P = NODI.length;
 const VAR = [];
 for (const L of RETE.linee) {
   const base = { L, tipo: L.tipo, colore: L.colore, nome: L.linea };
@@ -53,25 +73,36 @@ for (const L of RETE.linee) {
   const verso = L.dir === "circolare" ? "circolare" : capi[capi.length - 1];
   VAR.push({ ...base, fermate: L.fermate, tratte, versi: L.versi || L.fermate.map(() => verso) });
 }
+// treni: una variante per ogni sequenza di fermate nel comune, con gli orari di passaggio
+for (const t of INTERMODALE.treni) {
+  VAR.push({
+    treno: true, op: t.op, tipo: "TRENO", colore: OPERATORI[t.op].colore, nome: OPERATORI[t.op].nome,
+    fermate: t.fermate.map(i => ST0 + i), versi: t.fermate.map(() => t.verso),
+    tratte: t.tratte.map(x => ({ min: x.min, g: x.g })), passaggi: t.passaggi,
+    sale: t.sale, scende: t.scende, stimato: !!t.stimato,
+  });
+}
 
-// nodi: 0..S-1 fermate fisiche, poi una per ogni (variante, posizione), infine O e D
+// nodi: 0..P-1 nodi fisici, poi uno per ogni (variante, posizione), infine O e D.
+// Gli archi di treni e bici hanno x: 1 e si ignorano se l'utente non li include.
 const BASE = [];
-let N = S;
+let N = P;
 for (const v of VAR) { BASE.push(N); N += v.fermate.length; }
 const O = N, D = N + 1;
 const ADJ = Array.from({ length: N + 2 }, () => []);
 VAR.forEach((v, vi) => {
-  const n = v.fermate.length;
+  const n = v.fermate.length, x = v.treno ? 1 : 0;
   v.fermate.forEach((f, i) => {
-    ADJ[f].push({ to: BASE[vi] + i, k: "sali", v: vi });
-    ADJ[BASE[vi] + i].push({ to: f, k: "scendi" });
+    if (!v.treno || v.sale[i]) ADJ[f].push({ to: BASE[vi] + i, k: "sali", v: vi, x });
+    if (!v.treno || v.scende[i]) ADJ[BASE[vi] + i].push({ to: f, k: "scendi", x });
   });
-  v.tratte.forEach((t, i) => ADJ[BASE[vi] + i].push({ to: BASE[vi] + (i + 1) % n, k: "viaggio", v: vi, t: i }));
+  v.tratte.forEach((t, i) => ADJ[BASE[vi] + i].push({ to: BASE[vi] + (i + 1) % n, k: "viaggio", v: vi, t: i, x }));
 });
 // cambi a piedi fra fermate, lungo le strade
-const FN = FERMATE.map(f => Piedi.aggancia(f.pos));   // nodo stradale più vicino a ogni fermata
+const FN = NODI.map(f => Piedi.aggancia(f.pos));   // nodo stradale più vicino a ogni nodo fisico
 const FERMATE_DEL_NODO = new Map();
-FN.forEach((a, i) => { if (a) FERMATE_DEL_NODO.set(a.n, [...(FERMATE_DEL_NODO.get(a.n) || []), i]); });
+const registra = i => { if (FN[i]) FERMATE_DEL_NODO.set(FN[i].n, [...(FERMATE_DEL_NODO.get(FN[i].n) || []), i]); };
+for (let i = 0; i < S; i++) registra(i);
 for (let i = 0; i < S; i++) {
   if (FN[i]) {
     Piedi.esplora(FN[i].n, FN[i].d, MAX_CAMBIO_PIEDI, (x, dx) => {
@@ -88,15 +119,74 @@ for (let i = 0; i < S; i++) {
   }
 }
 
+// Treni e bici: i cammini a piedi verso stazioni e postazioni e le tratte in bici costano qualche
+// centinaio di esplorazioni del grafo stradale, quindi si calcolano solo la prima volta che servono.
+let intermodalePronto = false;
+function preparaIntermodale() {
+  if (intermodalePronto) return;
+  intermodalePronto = true;
+  for (let i = S; i < P; i++) registra(i);
+  for (let i = S; i < P; i++) {
+    if (FN[i]) {
+      Piedi.esplora(FN[i].n, FN[i].d, MAX_CAMBIO_PIEDI, (x, dx) => {
+        for (const j of FERMATE_DEL_NODO.get(x) || []) {
+          const d = dx + FN[j].d;
+          if (j === i || d > MAX_CAMBIO_PIEDI) continue;
+          ADJ[i].push({ to: j, k: "piedi", d, x: 1 });
+          if (j < S) ADJ[j].push({ to: i, k: "piedi", d, x: 1 });   // le fermate bus non le hanno esplorate
+        }
+      });
+    } else {
+      for (let j = 0; j < P; j++) {
+        const d = dist(NODI[i].pos, NODI[j].pos) * TORTUOSITA;
+        if (j !== i && d <= MAX_CAMBIO_PIEDI) { ADJ[i].push({ to: j, k: "piedi", d, x: 1 }); ADJ[j].push({ to: i, k: "piedi", d, x: 1 }); }
+      }
+    }
+  }
+  // bici da una postazione all'altra, sulla stessa rete stradale dei pedoni
+  for (let i = BI0; i < P; i++) {
+    if (!FN[i]) continue;
+    Piedi.esplora(FN[i].n, FN[i].d, MAX_BICI, (x, dx) => {
+      for (const j of FERMATE_DEL_NODO.get(x) || []) {
+        if (j >= BI0 && j !== i) ADJ[i].push({ to: j, k: "bici", d: dx + FN[j].d, x: 1 });
+      }
+    });
+  }
+}
+
 // ---------- ricerca ----------
+// minuti di attesa del prossimo treno della variante alla posizione i, all'ora `min`
+function attesaTreno(v, i, min, giorno) {
+  const p = v.passaggi[giorno][i];
+  let lo = 0, hi = p.length;
+  while (lo < hi) { const m = (lo + hi) >> 1; if (p[m] < min) lo = m + 1; else hi = m; }
+  return lo < p.length ? p[lo] - min : Infinity;
+}
+const biciAttiva = min => oraDelGiorno(min) >= ORARIO_BICI[0] && oraDelGiorno(min) < ORARIO_BICI[1];
+
 // t = minuti trascorsi dalla partenza quando si percorre l'arco (conta solo per l'attesa)
 function tempoArco(e, o, t = 0) {
   switch (e.k) {
     case "piedi": return e.d / o.passo;
-    case "sali": return attesa(VAR[e.v].tipo, o.ora + t);
-    case "viaggio": return VAR[e.v].tratte[e.t].m / VEL[VAR[e.v].tipo] + SOSTA;
+    case "sali": {
+      const v = VAR[e.v];
+      return v.treno ? attesaTreno(v, e.to - BASE[e.v], o.ora + t, o.giorno) : attesa(v.tipo, o.ora + t);
+    }
+    case "viaggio": {
+      const v = VAR[e.v];
+      return v.treno ? v.tratte[e.t].min : v.tratte[e.t].m / VEL[v.tipo] + SOSTA;
+    }
+    case "bici": return e.d / VEL_BICI + SBLOCCO_BICI;
     default: return 0;
   }
+}
+// si può prendere il mezzo dell'arco all'ora `min`?
+function utilizzabile(e, o, min, vietate) {
+  if (e.k === "bici") return !vietate.has("bici") && biciAttiva(min);
+  if (e.k !== "sali") return true;
+  const v = VAR[e.v];
+  if (vietate.has(v.treno ? "treno:" + v.op : e.v)) return false;
+  return v.treno ? attesaTreno(v, e.to - BASE[e.v], min, o.giorno) < Infinity : disponibile(v, min);
 }
 
 // distanza a piedi da un punto (sorgente dell'albero T) a una fermata agganciata in f
@@ -106,41 +196,54 @@ const aPiedi = (T, f, p, q) => T ? (f && T.d.has(f.n) ? T.d.get(f.n) + f.d : Inf
 function contesto(a, b, o) {
   const sa = Piedi.aggancia(a), sb = Piedi.aggancia(b);
   const diretta = dist(a, b);
-  const TA = sa && Piedi.albero(sa.n, sa.d, Math.max(o.piedi, Math.min(diretta * 2, 8000)));
-  const TB = sb && Piedi.albero(sb.n, sb.d, o.piedi);
+  let TA = sa && Piedi.albero(sa.n, sa.d, Math.max(o.piedi, Math.min(diretta * 2, 8000)));
+  let TB = sb && Piedi.albero(sb.n, sb.d, o.piedi);
+  const nodi = o.inter ? P : S;
+  const vicini = (T, p) => {
+    const d = [];
+    for (let i = 0; i < nodi; i++) d[i] = aPiedi(T, FN[i], p, NODI[i].pos);
+    return d;
+  };
+  let dA = vicini(TA, a), dB = vicini(TB, b);
+  // punto agganciato a un pezzo di rete pedonale isolato (es. dentro l'aeroporto): linea d'aria
+  if (TA && !dA.some(d => d <= o.piedi)) { TA = null; dA = vicini(null, a); }
+  if (TB && !dB.some(d => d <= o.piedi)) { TB = null; dB = vicini(null, b); }
   const accesso = [], daD = [];
-  for (let i = 0; i < S; i++) {
-    const da = aPiedi(TA, FN[i], a, FERMATE[i].pos), db = aPiedi(TB, FN[i], b, FERMATE[i].pos);
-    if (da <= o.piedi) accesso.push({ to: i, k: "piedi", d: da });
-    if (db <= o.piedi) daD[i] = { to: D, k: "piedi", d: db };
+  for (let i = 0; i < nodi; i++) {
+    if (dA[i] <= o.piedi) accesso.push({ to: i, k: "piedi", d: dA[i] });
+    if (dB[i] <= o.piedi) daD[i] = { to: D, k: "piedi", d: dB[i] };
   }
   const diretto = TA && sb && TA.d.has(sb.n) ? TA.d.get(sb.n) + sb.d : diretta * TORTUOSITA;
   return { a, b, sb, TA, TB, accesso, daD, diretto };
 }
 
-// Dijkstra su stati (nodo, già salito su un bus?): la destinazione si raggiunge solo dopo
-// almeno una tratta in bus, altrimenti camminare di fermata in fermata vincerebbe e
-// nasconderebbe le alternative col bus (il solo-a-piedi è calcolato a parte).
+// Dijkstra su stati (nodo, già salito su un mezzo?): la destinazione si raggiunge solo dopo
+// almeno una tratta in bus (o treno, o bici), altrimenti camminare di fermata in fermata
+// vincerebbe e nasconderebbe le alternative (il solo-a-piedi è calcolato a parte).
 function dijkstra(ctx, o, vietate) {
   const { accesso, daD } = ctx;
   const M = N + 2;                                  // stato = nodo + M se si è già saliti
   const costo = new Float64Array(2 * M).fill(Infinity);
+  const tempo = new Float64Array(2 * M);            // minuti reali dalla partenza (senza penalità)
   const prec = new Array(2 * M);
   const heap = [[0, O]];
   costo[O] = 0;
-  const archi = u => u === O ? accesso : (u < S && daD[u] ? [...ADJ[u], daD[u]] : ADJ[u]);
+  const archi = u => u === O ? accesso : (u < P && daD[u] ? [...ADJ[u], daD[u]] : ADJ[u]);
   while (heap.length) {
     const [c, x] = heapPop(heap);
     if (c > costo[x]) continue;
     if (x === D + M) break;
-    const u = x % M, salito = x >= M;
+    const u = x % M, salito = x >= M, t = tempo[x];
     for (const e of archi(u)) {
-      if (e.k === "sali" && (vietate.has(e.v) || !disponibile(VAR[e.v], o.ora + c))) continue;
+      if (e.x && !o.inter) continue;
+      if (!utilizzabile(e, o, o.ora + t, vietate)) continue;
       if (e.to === D && !salito) continue;
-      const y = e.to + (salito || e.k === "sali" ? M : 0);
-      // cambiare linea costa più del solo tempo: la penalità orienta verso meno cambi
-      const nc = c + tempoArco(e, o, c) + (e.k === "sali" ? o.cambio : 0);
-      if (nc < costo[y]) { costo[y] = nc; prec[y] = { da: u, x, e }; heapPush(heap, [nc, y]); }
+      const mezzo = e.k === "sali" || e.k === "bici";
+      const y = e.to + (salito || mezzo ? M : 0);
+      const dt = tempoArco(e, o, t);
+      // cambiare mezzo costa più del solo tempo: la penalità orienta verso meno cambi
+      const nc = c + dt + (mezzo ? o.cambio : 0);
+      if (nc < costo[y]) { costo[y] = nc; tempo[y] = t + dt; prec[y] = { da: u, x, e }; heapPush(heap, [nc, y]); }
     }
   }
   if (!prec[D + M]) return null;
@@ -173,7 +276,16 @@ function heapPop(h) {
   return top;
 }
 
-const posNodo = (u, a, b) => u === O ? a : u === D ? b : FERMATE[u].pos;
+const posNodo = (u, a, b) => u === O ? a : u === D ? b : NODI[u].pos;
+
+// geometria di una tratta in bici fra due postazioni, lungo le strade
+function geoBici(da, to, m) {
+  if (FN[da] && FN[to]) {
+    const T = Piedi.albero(FN[da].n, FN[da].d, m + 50);
+    if (T.d.has(FN[to].n)) return [NODI[da].pos, ...Piedi.versoSorgente(T, FN[to].n).reverse(), NODI[to].pos];
+  }
+  return [NODI[da].pos, NODI[to].pos];
+}
 
 // geometria di un tratto a piedi lungo le strade (linea retta dove la rete stradale manca)
 function geoPiedi(c, da, to) {
@@ -201,9 +313,13 @@ function componi(passi, ctx, o, costo) {
       cur.m += e.d;
       cur.punti.push(...geoPiedi(ctx, da, e.to));
       cur.a = e.to;
+    } else if (e.k === "bici") {
+      cur = { tipo: "bici", m: e.d, da, a: e.to, punti: geoBici(da, e.to, e.d), min: dt };
+      tratti.push(cur);
+      cur = null;
     } else if (e.k === "sali") {
       const v = VAR[e.v];
-      cur = { tipo: "bus", v: e.v, da: e.to - BASE[e.v], verso: v.versi[e.to - BASE[e.v]], fermate: [v.fermate[e.to - BASE[e.v]]], punti: [], viaggio: 0, attesa: dt, punta: inPunta(o.ora + t - dt) };
+      cur = { tipo: v.treno ? "treno" : "bus", v: e.v, da: e.to - BASE[e.v], verso: v.versi[e.to - BASE[e.v]], fermate: [v.fermate[e.to - BASE[e.v]]], punti: [], viaggio: 0, attesa: dt, punta: inPunta(o.ora + t - dt), parte: o.ora + t };
       tratti.push(cur);
     } else if (e.k === "viaggio") {
       const v = VAR[e.v], t = v.tratte[e.t];
@@ -214,14 +330,18 @@ function componi(passi, ctx, o, costo) {
       cur = null;
     }
   }
-  for (const t of tratti) t.min = t.tipo === "piedi" ? t.m / o.passo : t.attesa + t.viaggio;
-  const bus = tratti.filter(t => t.tipo === "bus");
+  for (const t of tratti) {
+    if (t.tipo === "piedi") t.min = t.m / o.passo;
+    else if (t.tipo !== "bici") t.min = t.attesa + t.viaggio;
+  }
+  const mezzi = tratti.filter(t => t.tipo !== "piedi");
   return {
     tratti, costo, partenza: o.ora,
     min: tratti.reduce((s, t) => s + t.min, 0),
     piedi: tratti.filter(t => t.tipo === "piedi").reduce((s, t) => s + t.m, 0),
-    cambi: Math.max(0, bus.length - 1),
-    firma: bus.map(t => t.v).join(","),
+    cambi: Math.max(0, mezzi.length - 1),
+    // per i treni conta dove si sale e si scende, non quale corsa: due corse diverse non sono alternative
+    firma: mezzi.map(t => t.tipo === "bici" ? "bici" : t.tipo === "treno" ? `${t.fermate[0]}-${t.fermate.at(-1)}` : t.v).join(","),
   };
 }
 
@@ -234,13 +354,16 @@ function soloPiedi(ctx, o) {
 // la soluzione migliore più alternative ottenute vietando, una alla volta, le linee già usate
 function cerca(a, b) {
   const o = opz();
+  if (o.inter) preparaIntermodale();
   const ctx = contesto(a, b, o);
   const trovate = new Map();
   const aggiungi = r => { if (r && r.firma && !trovate.has(r.firma)) trovate.set(r.firma, r); };
   const migliore = dijkstra(ctx, o, new Set());
   aggiungi(migliore);
   if (migliore) {
-    const usate = migliore.tratti.filter(t => t.tipo === "bus").map(t => t.v);
+    // le alternative escludono, una alla volta, le linee bus, la compagnia ferroviaria o la bici già usate
+    const usate = [...new Set(migliore.tratti.filter(t => t.tipo !== "piedi")
+      .map(t => t.tipo === "bici" ? "bici" : t.tipo === "treno" ? "treno:" + VAR[t.v].op : t.v))];
     for (const v of usate) aggiungi(dijkstra(ctx, o, new Set([v])));
     if (usate.length > 1) aggiungi(dijkstra(ctx, o, new Set(usate)));
   }
@@ -260,6 +383,26 @@ L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {   // desaturate 
 const sfondo = L.layerGroup().addTo(mappa);
 for (const l of RETE.linee) L.polyline(l.geo, { color: l.colore, weight: 3, opacity: 0.35, interactive: false }).addTo(sfondo);
 mappa.fitBounds(L.featureGroup(sfondo.getLayers()).getBounds(), { padding: [10, 10] });
+const livelloInter = L.layerGroup();   // treni e bike sharing, visibile solo se inclusi
+mappa.createPane("inter").style.zIndex = 390;   // sotto il percorso scelto (overlayPane: 400)
+{
+  const pane = "inter";
+  const visti = new Set();
+  for (const v of VAR.filter(v => v.treno)) v.tratte.forEach((t, i) => {
+    const k = [v.op, ...[v.fermate[i], v.fermate[i + 1]].sort()].join("-");
+    if (visti.has(k)) return;
+    visti.add(k);
+    L.polyline(t.g, { pane, color: v.colore, weight: 4, opacity: 0.55, dashArray: "10 5", interactive: false }).addTo(livelloInter);
+  });
+  for (let i = ST0; i < BI0; i++) {
+    L.circleMarker(NODI[i].pos, { pane, radius: 5, color: OPERATORI[NODI[i].op].colore, weight: 2.5, fillColor: "#fff", fillOpacity: 1 })
+      .bindTooltip(NODI[i].nome, { direction: "top", offset: [0, -6] }).addTo(livelloInter);
+  }
+  for (let i = BI0; i < P; i++) {
+    L.circleMarker(NODI[i].pos, { pane, radius: 4, color: "#fff", weight: 1.5, fillColor: COLORE_BICI, fillOpacity: 1 })
+      .bindTooltip(NODI[i].nome, { direction: "top", offset: [0, -4] }).addTo(livelloInter);
+  }
+}
 const strato = L.layerGroup().addTo(mappa);
 
 const icona = (lettera, colore) => L.divIcon({
@@ -331,7 +474,7 @@ function mostra() {
     const o = opz();
     const tardi = !inServizio("TPL", o.ora) || !inServizio("BRT", o.ora + 60);   // bus fermi, o lo saranno a breve
     box.insertAdjacentHTML("beforeend", `<div class="stato">${tardi ? `Partendo alle ${hhmm(o.ora)} i bus non sono in servizio o terminano prima che il viaggio finisca (BRT 6–23, altre linee 6–24).`
-      : `Nessuna linea utile entro ${fmtM(o.piedi)} a piedi da partenza e arrivo.`}</div>`);
+      : `Nessuna linea utile entro ${fmtM(o.piedi)} a piedi da partenza e arrivo.`}${o.inter ? "" : " Puoi provare a includere treni e bike sharing."}</div>`);
   }
   soluzioni.forEach((s, i) => {
     const el = document.createElement("div");
@@ -355,14 +498,18 @@ const ICONA = {
   piedi: svg("M13.5 5.5c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zM9.8 8.9 7 23h2.1l1.8-8 2.1 2v6h2v-7.5l-2.1-2 .6-3C14.8 12 16.8 13 19 13v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1L6 8.3V13h2V9.6l1.8-.7"),
   bus: svg("M4 16c0 .88.39 1.67 1 2.22V20c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h8v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1.78c.61-.55 1-1.34 1-2.22V6c0-3.5-3.58-4-8-4s-8 .5-8 4v10zm3.5 1c-.83 0-1.5-.67-1.5-1.5S6.67 14 7.5 14s1.5.67 1.5 1.5S8.33 17 7.5 17zm9 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm1.5-6H6V6h12v5z"),
 };
+ICONA.treno = svg("M12 2c-4 0-8 .5-8 4v9.5C4 17.43 5.57 19 7.5 19L6 20.5v.5h2.23l2-2H14l2 2h2v-.5L16.5 19c1.93 0 3.5-1.57 3.5-3.5V6c0-3.5-3.58-4-8-4zM7.5 17c-.83 0-1.5-.67-1.5-1.5S6.67 14 7.5 14s1.5.67 1.5 1.5S8.33 17 7.5 17zm3.5-7H6V6h5v4zm2 0V6h5v4h-5zm3.5 7c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z");
+ICONA.bici = svg("M15.5 5.5c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zM5 12c-2.8 0-5 2.2-5 5s2.2 5 5 5 5-2.2 5-5-2.2-5-5-5zm0 8.5c-1.9 0-3.5-1.6-3.5-3.5s1.6-3.5 3.5-3.5 3.5 1.6 3.5 3.5-1.6 3.5-3.5 3.5zm5.8-10 2.4-2.4.8.8c1.3 1.3 3 2.1 5.1 2.1V9c-1.5 0-2.7-.6-3.6-1.5l-1.9-1.9c-.5-.4-1-.6-1.6-.6s-1.1.2-1.4.6L7.8 8.4c-.4.4-.6.9-.6 1.4 0 .6.2 1.1.6 1.4L11 14v5h2v-6.2l-2.2-2.3zM19 12c-2.8 0-5 2.2-5 5s2.2 5 5 5 5-2.2 5-5-2.2-5-5-5zm0 8.5c-1.9 0-3.5-1.6-3.5-3.5s1.6-3.5 3.5-3.5 3.5 1.6 3.5 3.5-1.6 3.5-3.5 3.5z");
 const minuti = min => `${Math.max(1, Math.round(min))}′`;
 
 // riepilogo compatto di una tratta: icona del mezzo e tempo
 function pillola(t) {
   if (t.tipo === "piedi") return `<span class="pill piedi" title="A piedi, ${fmtM(t.m)}">${ICONA.piedi}<b>${minuti(t.min)}</b></span>`;
+  if (t.tipo === "bici") return `<span class="pill bus" style="--c:${COLORE_BICI}" title="Bike sharing, ${fmtM(t.m)}">${ICONA.bici}<b>${minuti(t.min)}</b></span>`;
   const v = VAR[t.v];
-  return `<span class="pill bus" style="--c:${v.colore}" title="Linea ${esc(v.nome)} → ${esc(t.verso)}">${ICONA.bus}` +
-    `<span class="nome">${esc(v.nome)}</span><b>${minuti(t.min)}</b></span>`;
+  const titolo = v.treno ? `Treno ${v.nome} → ${t.verso}` : `Linea ${v.nome} → ${t.verso}`;
+  return `<span class="pill bus" style="--c:${v.colore}" title="${esc(titolo)}">${v.treno ? ICONA.treno : ICONA.bus}` +
+    `<span class="nome">${esc(v.treno ? v.op : v.nome)}</span><b>${minuti(t.min)}</b></span>`;
 }
 
 // sequenza verticale: luoghi (in secondo piano) alternati a tratte (icona e tempo in evidenza)
@@ -377,16 +524,24 @@ function dettaglio(s) {
       html += `<li class="tratta piedi"><span class="ico">${ICONA.piedi}</span><div class="corpo">
         <div class="prima"><b class="tempo">${fmt(t.min)}</b><span class="modo">a piedi</span></div>
         <div class="seconda">${fmtM(t.m)}</div></div></li>`;
-      if (t.a !== D) html += luogo(esc(FERMATE[t.a].nome));
+      if (t.a !== D) html += luogo(esc(NODI[t.a].nome));
+    } else if (t.tipo === "bici") {
+      html += `<li class="tratta bus" style="--c:${COLORE_BICI}"><span class="ico">${ICONA.bici}</span><div class="corpo">
+        <div class="prima"><b class="tempo">${fmt(t.min)}</b><span class="modo">in bike sharing</span></div>
+        <div class="seconda">${fmtM(t.m)} · ${SBLOCCO_BICI} min per prendere e lasciare la bici inclusi</div></div></li>`;
+      html += luogo(esc(NODI[t.a].nome));
     } else {
       const v = VAR[t.v], n = t.fermate.length - 1;
-      const intermedie = t.fermate.slice(1, -1).map(f => `<li>${esc(FERMATE[f].nome)}</li>`).join("");
-      html += `<li class="tratta bus" style="--c:${v.colore}"><span class="ico">${ICONA.bus}</span><div class="corpo">
-        <div class="prima"><b class="tempo">${fmt(t.min)}</b><span class="badge">${esc(v.nome)}</span><span class="verso">→ ${esc(t.verso)}</span></div>
-        <div class="seconda">${n} ${n === 1 ? "fermata" : "fermate"} · attesa ~${Math.round(t.attesa)} min inclusa (${t.punta ? "ora di punta" : "fuori punta"})</div>
+      const intermedie = t.fermate.slice(1, -1).map(f => `<li>${esc(NODI[f].nome)}</li>`).join("");
+      const seconda = v.treno
+        ? `parte alle ${hhmm(t.parte)} · attesa ${Math.round(t.attesa)} min inclusa · ${n} ${n === 1 ? "fermata" : "fermate"}${v.stimato ? " · orari intermedi stimati" : ""}`
+        : `${n} ${n === 1 ? "fermata" : "fermate"} · attesa ~${Math.round(t.attesa)} min inclusa (${t.punta ? "ora di punta" : "fuori punta"})`;
+      html += `<li class="tratta bus" style="--c:${v.colore}"><span class="ico">${v.treno ? ICONA.treno : ICONA.bus}</span><div class="corpo">
+        <div class="prima"><b class="tempo">${fmt(t.min)}</b><span class="badge">${esc(v.treno ? "Treno " + v.op : v.nome)}</span><span class="verso">→ ${esc(t.verso)}</span></div>
+        <div class="seconda">${seconda}</div>
         ${intermedie ? `<details class="elenco"><summary>fermate intermedie</summary><ol>${intermedie}</ol></details>` : ""}
         </div></li>`;
-      html += luogo(esc(FERMATE[t.fermate[n]].nome));
+      html += luogo(esc(NODI[t.fermate[n]].nome));
     }
   }
   html += luogo(nomeIn("b"), "capo fine");
@@ -400,14 +555,21 @@ function disegna(s) {
   for (const t of s.tratti) {
     if (t.tipo === "piedi") {
       L.polyline(t.punti, { color: "#555", weight: 4, dashArray: "2 8", lineCap: "round" }).addTo(strato);
+    } else if (t.tipo === "bici") {
+      L.polyline(t.punti, { color: "#fff", weight: 8, opacity: 0.9 }).addTo(strato);
+      L.polyline(t.punti, { color: COLORE_BICI, weight: 5 }).bindTooltip(`Bike sharing, ${fmtM(t.m)}`, { sticky: true }).addTo(strato);
+      for (const f of [t.da, t.a]) {
+        L.circleMarker(NODI[f].pos, { radius: 6, color: COLORE_BICI, weight: 2, fillColor: "#fff", fillOpacity: 1 })
+          .bindTooltip(NODI[f].nome, { permanent: true, direction: "top", offset: [0, -6] }).addTo(strato);
+      }
     } else {
       const v = VAR[t.v];
       L.polyline(t.punti, { color: "#fff", weight: 9, opacity: 0.9 }).addTo(strato);
-      L.polyline(t.punti, { color: v.colore, weight: 6 }).bindTooltip(`Linea ${v.nome} → ${t.verso}`, { sticky: true }).addTo(strato);
+      L.polyline(t.punti, { color: v.colore, weight: 6 }).bindTooltip(`${v.treno ? "Treno " + v.nome : "Linea " + v.nome} → ${t.verso}`, { sticky: true }).addTo(strato);
       t.fermate.forEach((f, i) => {
         const estremo = i === 0 || i === t.fermate.length - 1;
-        L.circleMarker(FERMATE[f].pos, { radius: estremo ? 6 : 3, color: v.colore, weight: 2, fillColor: "#fff", fillOpacity: 1 })
-          .bindTooltip(FERMATE[f].nome, { permanent: estremo, direction: "top", offset: [0, -6] }).addTo(strato);
+        L.circleMarker(NODI[f].pos, { radius: estremo ? 6 : 3, color: v.colore, weight: 2, fillColor: "#fff", fillOpacity: 1 })
+          .bindTooltip(NODI[f].nome, { permanent: estremo, direction: "top", offset: [0, -6] }).addTo(strato);
       });
     }
   }
@@ -518,6 +680,18 @@ document.getElementById("scambia").onclick = () => {
   calcola();
 };
 document.getElementById("opzioni").addEventListener("change", calcola);
+{   // treni e bike sharing: livello sulla mappa, scelta del giorno, ricalcolo
+  const casella = document.getElementById("opt-inter"), giorno = document.getElementById("opt-giorno");
+  giorno.value = GIORNO_DI_OGGI;
+  const applica = () => {
+    if (casella.checked) livelloInter.addTo(mappa); else livelloInter.remove();
+    document.getElementById("riga-giorno").hidden = !casella.checked;
+  };
+  casella.addEventListener("change", () => { applica(); aggiornaUrl(); calcola(); });
+  giorno.addEventListener("change", calcola);
+  casella.checked = new URLSearchParams(location.hash.slice(1)).get("m") === "1";
+  applica();
+}
 {   // ora di partenza: adesso, arrotondata ai 5 minuti
   const campo = document.getElementById("opt-ora");
   const adesso = new Date(), m = Math.round((adesso.getHours() * 60 + adesso.getMinutes()) / 5) * 5;
@@ -534,6 +708,7 @@ document.getElementById("opzioni").addEventListener("change", calcola);
 // ---------- stato nell'indirizzo della pagina (link condivisibili) ----------
 function aggiornaUrl() {
   const parti = ["a", "b"].filter(chi => punti[chi]).map(chi => chi + "=" + punti[chi].map(x => x.toFixed(5)).join(","));
+  if (document.getElementById("opt-inter").checked) parti.push("m=1");
   history.replaceState(null, "", "#" + parti.join("&"));
   document.getElementById("come").href = "come-e-fatta.html" + location.hash;   // al ritorno si ritrova il percorso
 }

@@ -44,6 +44,9 @@
     </details>
     <label class="quando">Partenza alle <input type="time" id="opt-ora" step="300">
       <span id="fascia"></span></label>
+    <label class="inter"><input type="checkbox" id="opt-inter"> Includi treni e bike sharing</label>
+    <label class="quando" id="riga-giorno" hidden>Orari dei treni di un giorno
+      <select id="opt-giorno"><option value="f">feriale</option><option value="s">sabato</option><option value="d">festivo</option></select></label>
 
     <details id="opzioni">
       <summary>Opzioni</summary>
@@ -59,6 +62,9 @@
 
     <p class="nota">Tempi <b>stimati</b>: gli orari della nuova rete non sono disponibili, quindi si assumono
       velocità medie (BRT ~18,5 km/h fermate incluse, come da progetto; altre linee 16 km/h) e un'attesa media pari a metà della frequenza annunciata dal Comune: in punta BRT ogni 6 min e altre linee ogni 15, fuori punta altre linee ogni 30 (BRT ogni 10, stima). Le fasce di punta non sono pubblicate: si assumono 7–10, 12–15 e 17–20. Servizio: BRT 6–23, altre linee 6–24.
+      Con treni e bike sharing inclusi: treni Trenitalia, Ferrotramviaria, FAL e FSE con gli orari reali di un giorno tipo
+      (fonte: Punto di Accesso Nazionale e Regione Puglia; per FSE gli orari alle fermate intermedie sono stimati); bici Vaimoo a 15 km/h
+      fra due postazioni, senza sapere se ci sono bici o posti liberi.
       Percorsi a piedi calcolati sulle strade e i percorsi pedonali di OpenStreetMap. Ricerca indirizzi: © OpenStreetMap / Nominatim.
       <a id="come" href="come-e-fatta.html">Com'è fatta: dati, calcolo e limiti delle stime →</a></p>
   </aside>
@@ -67,6 +73,7 @@
 <script src="rete.js"></script>
 <script src="pedoni.js"></script>
 <script src="piedi.js"></script>
+<script src="intermodale.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

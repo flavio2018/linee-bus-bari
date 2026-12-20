@@ -14,6 +14,7 @@ python treni.py        # stazioni_treno.csv
 python bike_sharing.py # bike_sharing_vaimoo.csv
 python amtab.py        # fermate_nuova_rete_nomi.csv, linee_amtab_attuali.csv
 python nodi.py         # nodi_interscambio.csv, intermodalita.geojson
+python genera_webapp.py  # ../webapp/intermodale.js
 ```
 
 Solo libreria standard di Python. I giorni analizzati si cambiano con `--feriale`, `--sabato`, `--festivo`.
@@ -28,6 +29,19 @@ Solo libreria standard di Python. I giorni analizzati si cambiano con `--feriale
 | `intermodalita.geojson` | Stazioni (con i dati di servizio) e postazioni bike sharing come punti WGS84, pronti per la mappa |
 | `fermate_nuova_rete_nomi.csv` | Per ogni fermata di `../linee_bari.geojson`: la fermata AMTAB attuale più vicina, col nome e la distanza; `affidabile=si` entro 30 m (984 fermate su 1.246) |
 | `linee_amtab_attuali.csv` | Rete AMTAB di oggi: corse e intervallo mediano per linea e direzione, feriale e festivo |
+
+## Per la webapp
+
+`genera_webapp.py` scrive `../webapp/intermodale.js`, usato dal calcolatore di percorsi quando si
+attiva "Includi treni e bike sharing":
+
+- treni ridotti alle fermate nel comune e raggruppati in varianti (stessa sequenza di fermate), con gli
+  orari di passaggio di un feriale, un sabato e un festivo tipo (TI e FNB a gennaio 2027; FAL e FSE,
+  che scadono il 31/12/2026, la settimana prima di Natale) e i tempi di percorrenza mediani;
+- per FSE i passaggi alle fermate intermedie sono stimati dalla distanza (45 km/h più 1 minuto di sosta);
+- geometria dei tratti lungo i binari OSM (`sorgenti/ferrovie_osm.json`, scaricato da `scarica.py`
+  con Overpass), in linea retta dove i binari scaricati non collegano le due stazioni;
+- le 50 postazioni Vaimoo di `bike_sharing_vaimoo.csv`.
 
 ## Fonti
 

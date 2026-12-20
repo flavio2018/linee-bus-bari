@@ -81,7 +81,29 @@
       soluzione migliore (e poi tutte insieme). Si tengono le più convenienti, scartando quelle molto peggiori.</li>
   </ul>
 
-  <h2>4. Perché i tempi sono stime</h2>
+  <h2>4. Treni e bike sharing (facoltativi)</h2>
+  <p>Con la casella <b>«Includi treni e bike sharing»</b>, spenta di base, la ricerca usa anche i treni che fermano
+    dentro il comune di Bari e le bici in condivisione. Si accende anche un livello della mappa con le linee
+    ferroviarie (tratteggiate, nel colore della compagnia), le 32 stazioni e le 50 postazioni delle bici.</p>
+  <ul>
+    <li><b>Treni.</b> Trenitalia, Ferrotramviaria (FNB, metropolitana per San Paolo e aeroporto), Ferrovie Appulo Lucane
+      e Ferrovie del Sud Est. A differenza dei bus, qui ci sono gli <b>orari reali</b>: l'attesa è il tempo fino al
+      prossimo treno che ferma in quella stazione, e la durata è quella dell'orario. Si usano gli orari di un giorno
+      tipo, feriale, sabato o festivo, scelto in base a oggi e modificabile. Trenitalia e FNB: 12, 16 e 17 gennaio 2027.
+      FAL e FSE pubblicano orari validi fino al 31/12/2026, quindi per loro si usa la settimana prima di Natale.
+      FSE indica solo partenza e arrivo di ogni treno: i passaggi alle stazioni intermedie di Bari (Sud Est,
+      Mungivacca, Ceglie-Carbonara, La Fitta) sono stimati dalla distanza.</li>
+    <li><b>Bike sharing.</b> Le postazioni sono quelle del servizio Vaimoo. Una tratta in bici va da una postazione
+      all'altra lungo le strade, a 15 km/h, più 2 minuti per prendere e lasciare la bici, fino a 8 km.
+      Si assume l'orario 6:30–24 (nel fine settimana il servizio arriva fino alle 2). Non si sa se in un dato momento
+      ci sono bici o posti liberi: la disponibilità in tempo reale non è pubblica.</li>
+    <li>Stazioni, postazioni e fermate dei bus a meno di 500 m a piedi l'una dall'altra sono collegate, come per i cambi
+      fra bus. Ogni mezzo preso, bici compresa, conta come un cambio per la penalità.</li>
+    <li>Per le alternative si vieta, una alla volta, ogni linea bus, l'intera compagnia ferroviaria o la bici
+      usate dalla soluzione migliore: due treni diversi fra le stesse stazioni non contano come alternative.</li>
+  </ul>
+
+  <h2>5. Perché i tempi sono stime</h2>
   <p>Gli orari della nuova rete non sono disponibili: si conoscono solo le frequenze e gli orari di servizio annunciati dal Comune.
     Le attese sono quindi medie, e in un momento preciso si può aspettare molto meno o molto di più. Inoltre:</p>
   <ul>
@@ -90,7 +112,7 @@
     <li>gli orari di arrivo mostrati sono la somma di queste stime, non quelli di una corsa reale.</li>
   </ul>
 
-  <h2>5. Limiti noti</h2>
+  <h2>6. Limiti noti</h2>
   <ul>
     <li>I nomi delle fermate sono quelli della strada più vicina, non i nomi ufficiali.</li>
     <li>La linea 703 è nell'elenco del Comune ma non ha una pagina nel PDF, quindi manca.</li>
@@ -108,6 +130,12 @@
       <a href="https://www.comune.bari.it/-/brt-bus-rapid-transit-al-via-luned%C3%AC-il-cantiere-della-linea-verde-approvato-stralcio-del-progetto-esecutivo">«BRT - Bus Rapid Transit: al via lunedì il cantiere della linea verde»</a> (08/10/2025).</li>
     <li>Velocità commerciale della BRT (18,5 km/h, dato di progetto): <a href="https://www.borderline24.com/2023/07/30/ok-al-brt-a-bari-arrivano-bus-elettrici-e-corsie-riservate/">Borderline24</a> (28/07/2023);
       non è stata trovata nei comunicati del Comune.</li>
+    <li>Orari di Trenitalia, Ferrotramviaria e FAL e posizione delle stazioni: dati NeTEx del
+      Punto di Accesso Nazionale, nella versione normalizzata di
+      <a href="https://github.com/LordMarte-A669/dati-trasporti">dati-trasporti</a> (CC BY 4.0 per FNB e FAL).</li>
+    <li>Programma di esercizio di Ferrovie del Sud Est 2026: Regione Puglia, <a href="https://dati.puglia.it/ckan/dataset/fse-programma-di-esercizio-ferroviario-2026">dati.puglia.it</a> (CC BY 4.0).</li>
+    <li>Postazioni del bike sharing: <a href="https://www.vaimoo.app/it/bari-bike-sharing/">Vaimoo, Bari bike sharing</a>.</li>
+    <li>Binari ferroviari: OpenStreetMap.</li>
     <li>Strade, sentieri e mappa: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL).</li>
     <li>Ricerca indirizzi: <a href="https://nominatim.org">Nominatim</a>.</li>
     <li>Mappa: <a href="https://leafletjs.com">Leaflet</a>. Icone: Material Design (Apache 2.0).</li>
