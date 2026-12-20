@@ -4,7 +4,7 @@
    script/genera_rete.py. Nessun orario: i tempi sono stime. */
 
 // ---------- parametri ----------
-const VEL = { BRT: 20000 / 60, TPL: 16000 / 60 };   // m/min
+const VEL = { BRT: 23000 / 60, TPL: 16000 / 60 };   // m/min (BRT: con le soste dà ~18,5 km/h commerciali, dato di progetto)
 // Frequenze annunciate dal Comune: BRT ogni 6' e altre linee ogni 15' in punta, altre linee
 // ogni 30' fuori punta; la BRT fuori punta non è dichiarata (stima: ogni 10').
 // Le fasce di punta (9 ore su 18) non sono pubblicate: ipotesi 7-10, 12-15, 17-20.
