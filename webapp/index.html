@@ -11,63 +11,68 @@
 <body>
 <div id="app">
   <aside id="pannello">
-    <h1>Come ci arrivo?</h1>
-    <p class="sotto">Nuova rete BRT e TPL di Bari · <a id="novita" href="cambiamenti.html">Cambiamenti</a></p>
+    <header>
+      <h1>Come ci arrivo?</h1>
+      <p class="sotto">Nuova rete BRT e TPL di Bari</p>
+    </header>
 
-    <div class="campi">
-      <div class="campo">
-        <span class="pallino a">A</span>
-        <input id="in-a" placeholder="Partenza: indirizzo o luogo" autocomplete="off">
-        <button class="icona" id="gps" title="Usa la mia posizione">◎</button>
-        <ul class="sugg" id="sugg-a"></ul>
+    <section class="ricerca" aria-label="Ricerca del percorso">
+      <div class="campi">
+        <div class="campo a">
+          <span class="pallino a">A</span>
+          <input id="in-a" placeholder="Partenza: indirizzo o luogo" aria-label="Partenza" autocomplete="off">
+          <button class="icona" id="gps" title="Usa la mia posizione" aria-label="Usa la mia posizione"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.5"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button>
+          <ul class="sugg" id="sugg-a"></ul>
+        </div>
+        <div class="campo b">
+          <span class="pallino b">B</span>
+          <input id="in-b" placeholder="Arrivo: indirizzo o luogo" aria-label="Arrivo" autocomplete="off">
+          <ul class="sugg" id="sugg-b"></ul>
+        </div>
+        <button class="icona" id="scambia" title="Inverti partenza e arrivo" aria-label="Inverti partenza e arrivo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 20V4M4 8l4-4 4 4M16 4v16M12 16l4 4 4-4"/></svg></button>
       </div>
-      <div class="campo">
-        <span class="pallino b">B</span>
-        <input id="in-b" placeholder="Arrivo: indirizzo o luogo" autocomplete="off">
-        <button class="icona" id="scambia" title="Inverti partenza e arrivo">⇅</button>
-        <ul class="sugg" id="sugg-b"></ul>
-      </div>
-    </div>
-    <p class="aiuto">Oppure clicca sulla mappa. I segnaposto si possono trascinare.</p>
-    <details class="perche" id="perche">
-      <summary>Non hai trovato l'indirizzo?</summary>
-      <div>
-        <p>La ricerca usa <b>OpenStreetMap</b>, una mappa libera fatta da volontari: in molte vie di Bari
-          i <b>numeri civici</b> non sono ancora stati inseriti, quindi spesso si trova la via ma non il numero.
-          Si cercano solo luoghi nell'area di Bari e il nome deve somigliare a quello sulla mappa
-          (gli errori di battitura non vengono corretti).</p>
-        <p class="consigli">Cosa fare: scrivi solo il nome della via o di un luogo vicino
-          (<i>Policlinico</i>, <i>Stazione Centrale</i>, <i>piazza Umberto</i>), poi trascina il segnaposto
-          nel punto preciso, oppure clicca direttamente sulla mappa.
-          Per tempi stimati qualche decina di metri non cambia nulla.</p>
-      </div>
-    </details>
-    <div class="quando"><label for="opt-ora">Partenza</label>
-      <select id="opt-giorno" aria-label="Giorno"><option value="f">feriale</option><option value="s">sabato</option><option value="d">festivo</option></select>
-      <input type="time" id="opt-ora" step="300" aria-label="Ora">
-      <span id="fascia"></span></div>
-    <label class="inter"><input type="checkbox" id="opt-inter"> Includi treni e bike sharing</label>
+      <details class="perche" id="perche">
+        <summary>Non hai trovato l'indirizzo?</summary>
+        <div>
+          <p>La ricerca usa <b>OpenStreetMap</b>, una mappa libera fatta da volontari: in molte vie di Bari
+            i <b>numeri civici</b> non sono ancora stati inseriti, quindi spesso si trova la via ma non il numero.
+            Si cercano solo luoghi nell'area di Bari e il nome deve somigliare a quello sulla mappa
+            (gli errori di battitura non vengono corretti).</p>
+          <p class="consigli">Cosa fare: scrivi solo il nome della via o di un luogo vicino
+            (<i>Policlinico</i>, <i>Stazione Centrale</i>, <i>piazza Umberto</i>), poi trascina il segnaposto
+            nel punto preciso, oppure clicca direttamente sulla mappa.
+            Per tempi stimati qualche decina di metri non cambia nulla.</p>
+        </div>
+      </details>
 
-    <details id="opzioni">
-      <summary>Opzioni</summary>
-      <label>Massimo a piedi per raggiungere una fermata
-        <select id="opt-piedi"><option value="500">500 m</option><option value="800">800 m</option><option value="1200" selected>1,2 km</option><option value="2000">2 km</option></select></label>
-      <label>Andatura a piedi
-        <select id="opt-passo"><option value="60">lenta (3,6 km/h)</option><option value="75" selected>normale (4,5 km/h)</option><option value="90">svelta (5,4 km/h)</option></select></label>
-      <label>Cambi
-        <select id="opt-cambi"><option value="0">indifferente</option><option value="4" selected>meglio pochi</option><option value="10">il meno possibile</option></select></label>
-    </details>
+      <div class="quando">
+        <label for="opt-ora">Quando</label>
+        <select id="opt-giorno" aria-label="Giorno"><option value="f">feriale</option><option value="s">sabato</option><option value="d">festivo</option></select>
+        <input type="time" id="opt-ora" step="300" aria-label="Ora di partenza">
+        <span id="fascia"></span>
+      </div>
+      <label class="inter"><input type="checkbox" id="opt-inter"> Includi treni e bike sharing</label>
+      <details id="opzioni">
+        <summary>Opzioni</summary>
+        <label>Massimo a piedi fino alla fermata
+          <select id="opt-piedi"><option value="500">500 m</option><option value="800">800 m</option><option value="1200" selected>1,2 km</option><option value="2000">2 km</option></select></label>
+        <label>Andatura a piedi
+          <select id="opt-passo"><option value="60">lenta (3,6 km/h)</option><option value="75" selected>normale (4,5 km/h)</option><option value="90">svelta (5,4 km/h)</option></select></label>
+        <label>Cambi
+          <select id="opt-cambi"><option value="0">indifferente</option><option value="4" selected>meglio pochi</option><option value="10">il meno possibile</option></select></label>
+      </details>
+    </section>
 
     <div id="risultati"></div>
 
-    <p class="nota">Tempi <b>stimati</b>: gli orari della nuova rete non sono disponibili, quindi si assumono
-      velocità medie (BRT ~18,5 km/h fermate incluse, come da progetto; altre linee ~18 km/h fermate incluse, come i bus AMTAB di oggi) e un'attesa media pari a metà della frequenza annunciata dal Comune: in punta BRT ogni 6 min e altre linee ogni 15, fuori punta altre linee ogni 30 (BRT ogni 10, stima). Le fasce di punta non sono pubblicate: si assumono 7–10, 12–15 e 17–20, sabato compreso; nei festivi si assume la frequenza fuori punta per tutto il giorno. Servizio: BRT 6–23, altre linee 6–24.
-      Con treni e bike sharing inclusi: treni Trenitalia, Ferrotramviaria, FAL e FSE con gli orari reali di un giorno tipo
-      (fonte: Punto di Accesso Nazionale e Regione Puglia; per FSE gli orari alle fermate intermedie sono stimati); bici Vaimoo a 15 km/h
-      fra due postazioni, senza sapere se ci sono bici o posti liberi.
-      Percorsi a piedi calcolati sulle strade e i percorsi pedonali di OpenStreetMap. Ricerca indirizzi: © OpenStreetMap / Nominatim.
-      <a id="come" href="come-e-fatta.html">Com'è fatta: dati, calcolo e limiti delle stime →</a>
-      <span id="codice"><a href="https://github.com/flavio2018/linee-bus-bari" target="_blank" rel="noopener">Codice aperto su GitHub</a> • <a href="https://github.com/flavio2018/linee-bus-bari/pulls" target="_blank" rel="noopener">Apri una PR</a></span></p>
+    <footer>
+      <p>I tempi sono <b>stime</b>: gli orari della nuova rete non sono ancora disponibili.
+        <a id="come" href="come-e-fatta.html">Dati, calcolo e limiti</a></p>
+      <p class="link"><a id="novita" href="cambiamenti.html">Cambiamenti</a>
+        <a href="https://github.com/flavio2018/linee-bus-bari" target="_blank" rel="noopener">Codice su GitHub</a>
+        <a href="https://github.com/flavio2018/linee-bus-bari/pulls" target="_blank" rel="noopener">Apri una PR</a></p>
+      <p>Indirizzi e percorsi a piedi: © OpenStreetMap / Nominatim</p>
+    </footer>
   </aside>
   <div id="mappa"></div>
 </div>

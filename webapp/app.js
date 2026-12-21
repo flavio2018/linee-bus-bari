@@ -418,7 +418,7 @@ const marcatori = { a: null, b: null };
 function imposta(chi, pos, testo) {
   punti[chi] = pos;
   if (!marcatori[chi]) {
-    marcatori[chi] = L.marker(pos, { draggable: true, icon: icona(chi.toUpperCase(), chi === "a" ? "#2e7d32" : "#c62828") }).addTo(mappa);
+    marcatori[chi] = L.marker(pos, { draggable: true, title: "Trascina per spostare", icon: icona(chi.toUpperCase(), chi === "a" ? "#2e7d32" : "#c62828") }).addTo(mappa);
     marcatori[chi].on("dragend", ev => {
       const p = ev.target.getLatLng();
       imposta(chi, [p.lat, p.lng]);
@@ -460,7 +460,7 @@ function calcola() {
   const box = document.getElementById("risultati");
   strato.clearLayers();
   if (!punti.a || !punti.b) {
-    box.innerHTML = `<div class="stato">Indica ${!punti.a ? "la partenza" : "l'arrivo"}.</div>`;
+    box.innerHTML = `<div class="stato">Indica ${!punti.a ? "la partenza" : "l'arrivo"}: scrivi un indirizzo o clicca sulla mappa.</div>`;
     return;
   }
   soluzioni = cerca(punti.a, punti.b);
