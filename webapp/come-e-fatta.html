@@ -66,8 +66,13 @@
     <tr><td>BRT</td><td>ogni 6 min → attesa 3 min</td><td>ogni 10 min → attesa 5 min</td><td>6–23</td></tr>
     <tr><td>Altre linee</td><td>ogni 15 min → attesa 7,5 min</td><td>ogni 30 min → attesa 15 min</td><td>6–24</td></tr>
   </table>
+  <p>Il <b>giorno</b> (feriale, sabato o festivo) si sceglie accanto all'ora e vale per tutti i mezzi. Il Comune non ha
+    pubblicato frequenze diverse per giorno, quindi per i bus si segue l'andamento della rete AMTAB attuale
+    (<a href="https://proxy.busone.app/amtab/readme">GTFS di BusOne</a>, dicembre 2026): il sabato le linee principali hanno le stesse corse dei
+    feriali, nei festivi circa il 37% in meno. Perciò il sabato vale come un feriale, mentre nei festivi si
+    usa la frequenza fuori punta tutto il giorno, che per le linee non BRT dà circa un terzo di corse in meno.</p>
   <p>La <b>Verde di rinforzo</b> (Di Vittorio – Marisabella) raddoppia le corse della Verde sul tratto centrale
-    e circola solo nelle ore di punta: fuori punta non viene proposta.</p>
+    e circola solo nelle ore di punta: fuori punta e nei festivi non viene proposta.</p>
   <p>Il percorso migliore è quello di costo minimo, trovato con l'<b>algoritmo di Dijkstra</b>. Al tempo si aggiunge
     una penalità per ogni linea su cui si sale, regolabile dalle opzioni («Cambi»): a parità di minuti, meglio
     un cambio in meno. Alcuni dettagli:</p>
@@ -89,7 +94,7 @@
     <li><b>Treni.</b> Trenitalia, Ferrotramviaria (FNB, metropolitana per San Paolo e aeroporto), Ferrovie Appulo Lucane
       e Ferrovie del Sud Est. A differenza dei bus, qui ci sono gli <b>orari reali</b>: l'attesa è il tempo fino al
       prossimo treno che ferma in quella stazione, e la durata è quella dell'orario. Si usano gli orari di un giorno
-      tipo, feriale, sabato o festivo, scelto in base a oggi e modificabile. Trenitalia e FNB: 12, 16 e 17 gennaio 2027.
+      tipo, feriale, sabato o festivo, Trenitalia e FNB: 12, 16 e 17 gennaio 2027.
       FAL e FSE pubblicano orari validi fino al 31/12/2026, quindi per loro si usa la settimana prima di Natale.
       FSE indica solo partenza e arrivo di ogni treno: i passaggi alle stazioni intermedie di Bari (Sud Est,
       Mungivacca, Ceglie-Carbonara, La Fitta) sono stimati dalla distanza.</li>
@@ -108,6 +113,7 @@
     Le attese sono quindi medie, e in un momento preciso si può aspettare molto meno o molto di più. Inoltre:</p>
   <ul>
     <li>il Comune indica 9 ore di punta su 18 ma non dice quali: si assumono 7–10, 12–15 e 17–20;</li>
+    <li>le frequenze del sabato e dei festivi sono un'ipotesi basata sulla rete attuale;</li>
     <li>le velocità sono medie e non tengono conto del traffico, delle corsie riservate o dell'ora;</li>
     <li>gli orari di arrivo mostrati sono la somma di queste stime, non quelli di una corsa reale.</li>
   </ul>

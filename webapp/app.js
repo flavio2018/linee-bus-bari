@@ -12,12 +12,14 @@ const FASCE_PUNTA = [[7, 10], [12, 15], [17, 20]];
 const FREQ = { BRT: { punta: 6, morbida: 10 }, TPL: { punta: 15, morbida: 30 } };   // min fra due corse
 const SERVIZIO = { BRT: [6, 23], TPL: [6, 24] };    // ore di inizio e fine servizio
 const oraDelGiorno = min => ((min % 1440) + 1440) % 1440 / 60;
-const inPunta = min => FASCE_PUNTA.some(([a, b]) => oraDelGiorno(min) >= a && oraDelGiorno(min) < b);
+// giorno: "f" feriale, "s" sabato, "d" festivo. Il Comune non distingue i giorni: come nella rete AMTAB
+// attuale, il sabato vale un feriale e nei festivi non c'è punta (corse circa -35%).
+const inPunta = (min, giorno) => giorno !== "d" && FASCE_PUNTA.some(([a, b]) => oraDelGiorno(min) >= a && oraDelGiorno(min) < b);
 const inServizio = (tipo, min) => oraDelGiorno(min) >= SERVIZIO[tipo][0] && oraDelGiorno(min) < SERVIZIO[tipo][1];
 // La Verde di rinforzo corre solo nelle ore di punta (comunicato del Comune, 08/10/2025).
 const SOLO_PUNTA = new Set(["VERDE RINFORZO"]);
-const disponibile = (v, min) => inServizio(v.tipo, min) && (!SOLO_PUNTA.has(v.nome) || inPunta(min));
-const attesa = (tipo, min) => FREQ[tipo][inPunta(min) ? "punta" : "morbida"] / 2;   // attesa media: mezza frequenza
+const disponibile = (v, min, giorno) => inServizio(v.tipo, min) && (!SOLO_PUNTA.has(v.nome) || inPunta(min, giorno));
+const attesa = (tipo, min, giorno) => FREQ[tipo][inPunta(min, giorno) ? "punta" : "morbida"] / 2;   // attesa media: mezza frequenza
 const SOSTA = 0.3;                                   // min persi a ogni fermata intermedia
 const TORTUOSITA = 1.3;                              // percorso / linea d'aria, dove manca la rete stradale
 const MAX_CAMBIO_PIEDI = 500;                        // m a piedi fra due fermate per un cambio
@@ -170,7 +172,7 @@ function tempoArco(e, o, t = 0) {
     case "piedi": return e.d / o.passo;
     case "sali": {
       const v = VAR[e.v];
-      return v.treno ? attesaTreno(v, e.to - BASE[e.v], o.ora + t, o.giorno) : attesa(v.tipo, o.ora + t);
+      return v.treno ? attesaTreno(v, e.to - BASE[e.v], o.ora + t, o.giorno) : attesa(v.tipo, o.ora + t, o.giorno);
     }
     case "viaggio": {
       const v = VAR[e.v];
@@ -186,7 +188,7 @@ function utilizzabile(e, o, min, vietate) {
   if (e.k !== "sali") return true;
   const v = VAR[e.v];
   if (vietate.has(v.treno ? "treno:" + v.op : e.v)) return false;
-  return v.treno ? attesaTreno(v, e.to - BASE[e.v], min, o.giorno) < Infinity : disponibile(v, min);
+  return v.treno ? attesaTreno(v, e.to - BASE[e.v], min, o.giorno) < Infinity : disponibile(v, min, o.giorno);
 }
 
 // distanza a piedi da un punto (sorgente dell'albero T) a una fermata agganciata in f
@@ -319,7 +321,7 @@ function componi(passi, ctx, o, costo) {
       cur = null;
     } else if (e.k === "sali") {
       const v = VAR[e.v];
-      cur = { tipo: v.treno ? "treno" : "bus", v: e.v, da: e.to - BASE[e.v], verso: v.versi[e.to - BASE[e.v]], fermate: [v.fermate[e.to - BASE[e.v]]], punti: [], viaggio: 0, attesa: dt, punta: inPunta(o.ora + t - dt), parte: o.ora + t };
+      cur = { tipo: v.treno ? "treno" : "bus", v: e.v, da: e.to - BASE[e.v], verso: v.versi[e.to - BASE[e.v]], fermate: [v.fermate[e.to - BASE[e.v]]], punti: [], viaggio: 0, attesa: dt, punta: inPunta(o.ora + t - dt, o.giorno), parte: o.ora + t };
       tratti.push(cur);
     } else if (e.k === "viaggio") {
       const v = VAR[e.v], t = v.tratte[e.t];
@@ -535,7 +537,7 @@ function dettaglio(s) {
       const intermedie = t.fermate.slice(1, -1).map(f => `<li>${esc(NODI[f].nome)}</li>`).join("");
       const seconda = v.treno
         ? `parte alle ${hhmm(t.parte)} · attesa ${Math.round(t.attesa)} min inclusa · ${n} ${n === 1 ? "fermata" : "fermate"}${v.stimato ? " · orari intermedi stimati" : ""}`
-        : `${n} ${n === 1 ? "fermata" : "fermate"} · attesa ~${Math.round(t.attesa)} min inclusa (${t.punta ? "ora di punta" : "fuori punta"})`;
+        : `${n} ${n === 1 ? "fermata" : "fermate"} · attesa ~${Math.round(t.attesa)} min inclusa (${t.punta ? "ora di punta" : opz().giorno === "d" ? "festivo" : "fuori punta"})`;
       html += `<li class="tratta bus" style="--c:${v.colore}"><span class="ico">${v.treno ? ICONA.treno : ICONA.bus}</span><div class="corpo">
         <div class="prima"><b class="tempo">${fmt(t.min)}</b><span class="badge">${esc(v.treno ? "Treno " + v.op : v.nome)}</span><span class="verso">→ ${esc(t.verso)}</span></div>
         <div class="seconda">${seconda}</div>
@@ -680,35 +682,32 @@ document.getElementById("scambia").onclick = () => {
   calcola();
 };
 document.getElementById("opzioni").addEventListener("change", calcola);
-{   // treni e bike sharing: livello sulla mappa, scelta del giorno, ricalcolo
-  const casella = document.getElementById("opt-inter"), giorno = document.getElementById("opt-giorno");
-  giorno.value = GIORNO_DI_OGGI;
+{   // treni e bike sharing: livello sulla mappa e ricalcolo
+  const casella = document.getElementById("opt-inter");
   const applica = () => {
     if (casella.checked) livelloInter.addTo(mappa); else livelloInter.remove();
-    document.getElementById("riga-giorno").hidden = !casella.checked;
   };
-  casella.addEventListener("change", () => { applica(); aggiornaUrl(); calcola(); });
-  giorno.addEventListener("change", calcola);
-  casella.checked = new URLSearchParams(location.hash.slice(1)).get("m") === "1";
+  casella.addEventListener("change", () => { applica(); calcola(); });
+  casella.checked = false;   // sempre spenta all'apertura, anche se il browser ricorda lo stato del modulo
   applica();
 }
-{   // ora di partenza: adesso, arrotondata ai 5 minuti
-  const campo = document.getElementById("opt-ora");
+{   // giorno e ora di partenza: oggi e adesso, arrotondato ai 5 minuti
+  const campo = document.getElementById("opt-ora"), giorno = document.getElementById("opt-giorno");
+  giorno.value = GIORNO_DI_OGGI;
   const adesso = new Date(), m = Math.round((adesso.getHours() * 60 + adesso.getMinutes()) / 5) * 5;
   campo.value = hhmm(m).padStart(5, "0");
   const fascia = () => {
     const x = minutiDi(campo.value);
     document.getElementById("fascia").textContent =
-      !inServizio("TPL", x) ? "bus fermi" : inPunta(x) ? "ora di punta" : "fuori punta";
+      !inServizio("TPL", x) ? "bus fermi" : giorno.value === "d" ? "orario festivo" : inPunta(x) ? "ora di punta" : "fuori punta";
   };
   fascia();
-  campo.addEventListener("change", () => { fascia(); calcola(); });
+  for (const c of [campo, giorno]) c.addEventListener("change", () => { fascia(); calcola(); });
 }
 
 // ---------- stato nell'indirizzo della pagina (link condivisibili) ----------
 function aggiornaUrl() {
   const parti = ["a", "b"].filter(chi => punti[chi]).map(chi => chi + "=" + punti[chi].map(x => x.toFixed(5)).join(","));
-  if (document.getElementById("opt-inter").checked) parti.push("m=1");
   history.replaceState(null, "", "#" + parti.join("&"));
   document.getElementById("come").href = "come-e-fatta.html" + location.hash;   // al ritorno si ritrova il percorso
 }
