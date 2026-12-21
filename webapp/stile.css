@@ -95,6 +95,8 @@ details select { font: inherit; }
 /* link alla pagina "com'è fatta" nella nota in coda */
 #come { display: block; margin-top: 6px; color: var(--accento); text-decoration: none; }
 #come:hover { text-decoration: underline; }
+#codice { display: block; margin-top: 6px; }
+#codice a { color: var(--accento); }
 
 /* pagina "com'è fatta" */
 body.articolo { height: auto; background: #f7f8fa; }
