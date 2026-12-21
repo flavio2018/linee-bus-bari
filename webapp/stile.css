@@ -98,11 +98,15 @@ details select { font: inherit; }
 #codice { display: block; margin-top: 6px; }
 #codice a { color: var(--accento); }
 
-/* pagina "com'è fatta" */
+#novita { color: var(--accento); }
+
+/* pagine "com'è fatta" e "cambiamenti" */
 body.articolo { height: auto; background: #f7f8fa; }
 .articolo main { max-width: 720px; margin: 0 auto; padding: 24px 20px 48px; background: #fff; line-height: 1.55; font-size: 15px; }
 .articolo h1 { font-size: 26px; }
 .articolo h2 { font-size: 18px; margin: 28px 0 8px; }
+.articolo h3 { font-size: 15px; margin: 20px 0 4px; }
+.articolo h3 + p { margin-top: 0; }
 .articolo li { margin: 4px 0; }
 .articolo a { color: var(--accento); }
 .articolo .torna { font-size: 13px; margin: 0 0 16px; }

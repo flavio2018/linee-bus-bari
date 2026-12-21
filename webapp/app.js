@@ -4,7 +4,8 @@
    script/genera_rete.py. Nessun orario: i tempi sono stime. */
 
 // ---------- parametri ----------
-const VEL = { BRT: 23000 / 60, TPL: 16000 / 60 };   // m/min (BRT: con le soste dà ~18,5 km/h commerciali, dato di progetto)
+const VEL = { BRT: 23000 / 60, TPL: 23200 / 60 };   // m/min, soste escluse (BRT: con le soste ~18 km/h, vicino ai 18,5 di progetto;
+// TPL: con le soste 18,1 km/h, la media degli orari AMTAB del 22/12/2026, corse in partenza fra le 8 e le 12)
 // Frequenze annunciate dal Comune: BRT ogni 6' in punta e 10' fuori punta (comunicato 08/10/2025),
 // altre linee ogni 15' in punta e 30' fuori punta (comunicato 15/12/2026, fonti in come-e-fatta.html).
 // Le fasce di punta (9 ore su 18) non sono pubblicate: ipotesi 7-10, 12-15, 17-20.
@@ -710,6 +711,7 @@ function aggiornaUrl() {
   const parti = ["a", "b"].filter(chi => punti[chi]).map(chi => chi + "=" + punti[chi].map(x => x.toFixed(5)).join(","));
   history.replaceState(null, "", "#" + parti.join("&"));
   document.getElementById("come").href = "come-e-fatta.html" + location.hash;   // al ritorno si ritrova il percorso
+  document.getElementById("novita").href = "cambiamenti.html" + location.hash;
 }
 {
   const p = new URLSearchParams(location.hash.slice(1));

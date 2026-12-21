@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Cambiamenti – Come ci arrivo?</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="stile.css">
+</head>
+<body class="articolo">
+<main>
+  <p class="torna"><a href="index.html">← Torna al calcolo dei percorsi</a></p>
+  <h1>Cambiamenti</h1>
+  <p class="sotto">Che cosa è cambiato nell'app, quando e perché</p>
+
+  <h2>21 dicembre 2026</h2>
+  <h3>Tempi più brevi per le linee non BRT</h3>
+  <p><b>Che cosa cambia.</b> I viaggi sulle linee normali (tutte tranne le BRT) ora risultano più brevi, perché
+    l'app considera i bus più veloci: circa 18 km/h in media, fermate comprese, invece di circa 13.
+    Su 300 viaggi di prova il tempo stimato scende in media di circa 8 minuti; in alcuni casi cambia anche il
+    percorso consigliato.</p>
+  <p><b>Perché.</b> Non si sa ancora quanto andranno veloci i nuovi bus. Finora l'app usava una stima, che si è
+    rivelata troppo prudente: secondo gli orari, i bus AMTAB di oggi sono più veloci. Ora la stima parte da quelli.
+    Il dato resta incerto: in centro il viaggio potrebbe durare un po' di più, verso la periferia un po' di meno.</p>
+
+  <h3>Si può scegliere il giorno</h3>
+  <p><b>Che cosa cambia.</b> Accanto all'ora si sceglie se si viaggia in un giorno feriale, di sabato o in un festivo.</p>
+  <p><b>Perché.</b> Oggi nei festivi passano meno bus, e probabilmente sarà così anche con la nuova rete:
+    l'attesa prevista è quindi più lunga.</p>
+
+  <h3>Treni e bike sharing</h3>
+  <p><b>Che cosa cambia.</b> Con la casella «Includi treni e bike sharing» l'app propone anche i treni che fermano a Bari
+    e le bici condivise. All'apertura la casella è sempre spenta.</p>
+  <p><b>Perché.</b> Per alcuni spostamenti il treno o la bici, da soli o insieme al bus, sono più comodi.</p>
+
+  <h2>20 dicembre 2026</h2>
+  <h3>Linee BRT corrette</h3>
+  <p><b>Che cosa cambia.</b> La linea Blu ora viaggia nella direzione giusta e non passa più da un tratto non ancora
+    in servizio. Sulle linee Verde e Rossa sono state aggiunte alcune fermate che mancavano. La Verde di rinforzo
+    viene proposta solo nelle ore di punta.</p>
+  <p><b>Perché.</b> Alcuni disegni del documento del Comune erano stati letti male, e la Verde di rinforzo
+    è prevista solo nelle ore di punta.</p>
+
+  <h3>Aiuto per trovare gli indirizzi</h3>
+  <p><b>Che cosa cambia.</b> Se un indirizzo o un numero civico non si trova, l'app lo dice e spiega come fare.</p>
+  <p><b>Perché.</b> Sulla mappa usata dall'app mancano molti numeri civici di Bari.</p>
+
+  <h2>19 dicembre 2026</h2>
+  <h3>L'app è online</h3>
+  <p>Prima versione: si scelgono partenza e arrivo e l'app suggerisce come spostarsi con la nuova rete di bus di Bari.</p>
+
+  <p>Vuoi sapere come si calcolano i tempi? Leggi <a class="pagina" href="come-e-fatta.html">Com'è fatta</a>.</p>
+  <p class="torna"><a href="index.html">← Torna al calcolo dei percorsi</a></p>
+</main>
+<script>/* torna al percorso che si stava guardando (partenza e arrivo sono nell'indirizzo) */
+for (const a of document.querySelectorAll(".torna a, a.pagina")) a.href = a.getAttribute("href") + location.hash;</script>
+</body>
+</html>
