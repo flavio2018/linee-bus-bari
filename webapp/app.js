@@ -23,6 +23,9 @@ const disponibile = (v, min, giorno) => inServizio(v.tipo, min) && (!SOLO_PUNTA.
 const attesa = (tipo, min, giorno) => FREQ[tipo][inPunta(min, giorno) ? "punta" : "morbida"] / 2;   // attesa media: mezza frequenza
 const SOSTA = 0.3;                                   // min persi a ogni fermata intermedia
 const TORTUOSITA = 1.3;                              // percorso / linea d'aria, dove manca la rete stradale
+// Un minuto a piedi pesa come due in bus o di attesa: meglio un viaggio un po' più lungo, o con un cambio,
+// che tanta strada a piedi. Conta solo per scegliere e ordinare i percorsi, non nei tempi mostrati.
+const PESO_PIEDI = 2;
 const MAX_CAMBIO_PIEDI = 500;                        // m a piedi fra due fermate per un cambio
 const VIEWBOX = "16.70,41.20,17.05,40.98";           // area di ricerca indirizzi
 // Treni e bike sharing (intermodale.js), usati solo con "Includi treni e bike sharing".
@@ -220,16 +223,19 @@ function contesto(a, b, o) {
   return { a, b, sb, TA, TB, accesso, daD, diretto };
 }
 
-// Dijkstra su stati (nodo, già viaggiato su un mezzo?): la destinazione si raggiunge solo dopo
+// Dijkstra su stati (nodo, livello). Livelli: 0 = nessun mezzo ancora preso, 1 = già viaggiato,
+// 2 = già viaggiato e appena arrivato a piedi da un'altra fermata. La destinazione si raggiunge solo dopo
 // almeno una tratta in bus (o treno, o bici), altrimenti camminare di fermata in fermata
 // vincerebbe e nasconderebbe le alternative (il solo-a-piedi è calcolato a parte).
 // Conta la tratta percorsa, non la salita: salire e scendere alla stessa fermata non basta.
+// Due tratti a piedi non si possono concatenare: altrimenti un cambio "a vuoto" (a piedi fino a un'altra
+// fermata, senza salirci) allungherebbe la camminata oltre il massimo scelto nelle opzioni.
 function dijkstra(ctx, o, vietate) {
   const { accesso, daD } = ctx;
-  const M = N + 2;                                  // stato = nodo + M se si è già viaggiato
-  const costo = new Float64Array(2 * M).fill(Infinity);
-  const tempo = new Float64Array(2 * M);            // minuti reali dalla partenza (senza penalità)
-  const prec = new Array(2 * M);
+  const M = N + 2;                                  // stato = nodo + livello * M
+  const costo = new Float64Array(3 * M).fill(Infinity);
+  const tempo = new Float64Array(3 * M);            // minuti reali dalla partenza (senza penalità)
+  const prec = new Array(3 * M);
   const heap = [[0, O]];
   costo[O] = 0;
   const archi = u => u === O ? accesso : (u < P && daD[u] ? [...ADJ[u], daD[u]] : ADJ[u]);
@@ -238,15 +244,18 @@ function dijkstra(ctx, o, vietate) {
     if (c > costo[x]) continue;
     if (x === D + M) break;
     const u = x % M, viaggiato = x >= M, t = tempo[x];
+    // alle fermate del livello 0 si arriva sempre a piedi dalla partenza
+    const appenaCamminato = u !== O && (!viaggiato || x >= 2 * M);
     for (const e of archi(u)) {
       if (e.x && !o.inter) continue;
       if (!utilizzabile(e, o, o.ora + t, vietate)) continue;
-      if (e.to === D && !viaggiato) continue;
+      if (e.k === "piedi" && appenaCamminato) continue;
       const mezzo = e.k === "sali" || e.k === "bici";
-      const y = e.to + (viaggiato || e.k === "viaggio" || e.k === "bici" ? M : 0);
+      const livello = !viaggiato && e.k !== "viaggio" && e.k !== "bici" ? 0 : e.k === "piedi" && e.to !== D ? 2 : 1;
+      const y = e.to + livello * M;
       const dt = tempoArco(e, o, t);
-      // cambiare mezzo costa più del solo tempo: la penalità orienta verso meno cambi
-      const nc = c + dt + (mezzo ? o.cambio : 0);
+      // camminare e cambiare mezzo costano più del solo tempo
+      const nc = c + dt * (e.k === "piedi" ? PESO_PIEDI : 1) + (mezzo ? o.cambio : 0);
       if (nc < costo[y]) { costo[y] = nc; tempo[y] = t + dt; prec[y] = { da: u, x, e }; heapPush(heap, [nc, y]); }
     }
   }
@@ -352,7 +361,7 @@ function componi(passi, ctx, o, costo) {
 function soloPiedi(ctx, o) {
   const m = ctx.diretto;
   return { tratti: [{ tipo: "piedi", m, punti: geoPiedi(ctx, O, D), da: O, a: D, min: m / o.passo }],
-    min: m / o.passo, costo: m / o.passo, piedi: m, cambi: 0, firma: "piedi", partenza: o.ora };
+    min: m / o.passo, costo: m / o.passo * PESO_PIEDI, piedi: m, cambi: 0, firma: "piedi", partenza: o.ora };
 }
 
 // la soluzione migliore più alternative ottenute vietando, una alla volta, le linee già usate

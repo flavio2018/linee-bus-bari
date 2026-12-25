@@ -73,12 +73,16 @@
     usa la frequenza fuori punta tutto il giorno, che per le linee non BRT dà circa un terzo di corse in meno.</p>
   <p>La <b>Verde di rinforzo</b> (Di Vittorio – Marisabella) raddoppia le corse della Verde sul tratto centrale
     e circola solo nelle ore di punta: fuori punta e nei festivi non viene proposta.</p>
-  <p>Il percorso migliore è quello di costo minimo, trovato con l'<b>algoritmo di Dijkstra</b>. Al tempo si aggiunge
-    una penalità per ogni linea su cui si sale, regolabile dalle opzioni («Cambi»): a parità di minuti, meglio
-    un cambio in meno. Alcuni dettagli:</p>
+  <p>Il percorso migliore è quello di costo minimo, trovato con l'<b>algoritmo di Dijkstra</b>. Il costo parte dal tempo,
+    con due correzioni: ogni minuto a piedi conta il doppio di un minuto in bus o di attesa, e per ogni linea su cui
+    si sale si aggiunge una penalità, regolabile dalle opzioni («Cambi», 4 minuti di base). Così un cambio o un
+    viaggio un po' più lungo sono preferiti a tanta strada a piedi. Le correzioni servono solo a scegliere e ordinare
+    i percorsi: i tempi mostrati non le comprendono. Il peso doppio è una scelta nostra, non un dato misurato.
+    Alcuni dettagli:</p>
   <ul>
     <li>si considerano solo le fermate raggiungibili a piedi entro la distanza scelta nelle opzioni (1,2 km di base)
-      dalla partenza e dall'arrivo; per i cambi si cammina al massimo 500 m;</li>
+      dalla partenza e dall'arrivo; per i cambi si cammina al massimo 500 m.
+      Un cambio a piedi vale solo se poi si sale su un mezzo: non può allungare la camminata iniziale o finale;</li>
     <li>l'arrivo si può raggiungere solo dopo aver preso almeno un mezzo: altrimenti un tragitto tutto a piedi,
       di fermata in fermata, potrebbe nascondere le soluzioni con il bus. Il percorso solo a piedi è calcolato a parte
       e viene mostrato quando è competitivo o breve;</li>
