@@ -220,12 +220,13 @@ function contesto(a, b, o) {
   return { a, b, sb, TA, TB, accesso, daD, diretto };
 }
 
-// Dijkstra su stati (nodo, già salito su un mezzo?): la destinazione si raggiunge solo dopo
+// Dijkstra su stati (nodo, già viaggiato su un mezzo?): la destinazione si raggiunge solo dopo
 // almeno una tratta in bus (o treno, o bici), altrimenti camminare di fermata in fermata
 // vincerebbe e nasconderebbe le alternative (il solo-a-piedi è calcolato a parte).
+// Conta la tratta percorsa, non la salita: salire e scendere alla stessa fermata non basta.
 function dijkstra(ctx, o, vietate) {
   const { accesso, daD } = ctx;
-  const M = N + 2;                                  // stato = nodo + M se si è già saliti
+  const M = N + 2;                                  // stato = nodo + M se si è già viaggiato
   const costo = new Float64Array(2 * M).fill(Infinity);
   const tempo = new Float64Array(2 * M);            // minuti reali dalla partenza (senza penalità)
   const prec = new Array(2 * M);
@@ -236,13 +237,13 @@ function dijkstra(ctx, o, vietate) {
     const [c, x] = heapPop(heap);
     if (c > costo[x]) continue;
     if (x === D + M) break;
-    const u = x % M, salito = x >= M, t = tempo[x];
+    const u = x % M, viaggiato = x >= M, t = tempo[x];
     for (const e of archi(u)) {
       if (e.x && !o.inter) continue;
       if (!utilizzabile(e, o, o.ora + t, vietate)) continue;
-      if (e.to === D && !salito) continue;
+      if (e.to === D && !viaggiato) continue;
       const mezzo = e.k === "sali" || e.k === "bici";
-      const y = e.to + (salito || mezzo ? M : 0);
+      const y = e.to + (viaggiato || e.k === "viaggio" || e.k === "bici" ? M : 0);
       const dt = tempoArco(e, o, t);
       // cambiare mezzo costa più del solo tempo: la penalità orienta verso meno cambi
       const nc = c + dt + (mezzo ? o.cambio : 0);
@@ -371,7 +372,8 @@ function cerca(a, b) {
     if (usate.length > 1) aggiungi(dijkstra(ctx, o, new Set(usate)));
   }
   const piedi = soloPiedi(ctx, o);
-  const bus = [...trovate.values()].sort((x, y) => x.costo - y.costo).slice(0, 3)
+  // un mezzo che fa camminare almeno quanto andare direttamente a piedi non serve
+  const bus = [...trovate.values()].filter(r => r.piedi < ctx.diretto).sort((x, y) => x.costo - y.costo).slice(0, 3)
     .filter(r => r.costo <= (migliore ? migliore.costo : 0) * 1.6 + 10);
   const tutti = [...bus];
   if (!bus.length || piedi.min <= bus[0].min * 1.5 || piedi.m < 1500) tutti.push(piedi);
